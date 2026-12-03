@@ -16,13 +16,13 @@
 
 ## 📡 Latest Report (IPFS — Immutable)
 
-**Current CID:** `QmW15Yo1dDxqAPbVwRwtthgKwfuoSNxc8QEkFnRNb2JUxt`
+**Current CID:** `QmSAfJzwYeZxvrjkiUHSvZRvn69PV8Mp1AhyaSx1tu4Qhe`
 
 | Gateway | Link |
 |---------|------|
-| ipfs.io | [Open report](https://ipfs.io/ipfs/QmW15Yo1dDxqAPbVwRwtthgKwfuoSNxc8QEkFnRNb2JUxt) |
-| dweb.link | [Open report](https://dweb.link/ipfs/QmW15Yo1dDxqAPbVwRwtthgKwfuoSNxc8QEkFnRNb2JUxt) |
-| inbrowser.link (recommended) | [Open report](https://bafybeidr3h3rygw6tph3lv4rmigysyefywranmtjcfxsqlkwypc5lcuuvu.ipfs.inbrowser.link/) |
+| ipfs.io | [Open report](https://ipfs.io/ipfs/QmSAfJzwYeZxvrjkiUHSvZRvn69PV8Mp1AhyaSx1tu4Qhe) |
+| dweb.link | [Open report](https://dweb.link/ipfs/QmSAfJzwYeZxvrjkiUHSvZRvn69PV8Mp1AhyaSx1tu4Qhe) |
+| inbrowser.link (recommended) | [Open report](https://bafybeiby36pk5k4txhypcibedmihnt4eusrwsjph67rftxv3brp4m24are.ipfs.inbrowser.link/) |
 
 > 🔗 **Permanent link, always current (no IPFS needed):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
@@ -39,7 +39,6 @@
 |--------|--------|
 | annas-archive.gd | ✅ Active |
 | annas-archive.gl | ✅ Active |
-| annas-archive.li | ✅ Active |
 | annas-archive.pk | ✅ Active |
 
 ### Libgen (related service)
@@ -50,12 +49,6 @@
 | libgen.gl | ✅ Active |
 | libgen.la | ✅ Active |
 | libgen.vg | ✅ Active |
-
-### Z-Library (related service)
-
-| Domain | Status |
-|--------|--------|
-| welib.gl | ✅ Active |
 
 > ⚠️ Z-Library mirrors z-lib.gl, go-to-library.sk, z-lib.gd, z-library.sk, 1lib.sk require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).
 > 🌍 Domains are verified from GitHub servers (USA). Your ISP/country may block some (e.g. `.gd`/`.li` in Spain): try another.
