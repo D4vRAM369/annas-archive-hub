@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-03T14:35:46.387418",
+  "timestamp": "2026-12-04T13:07:34.310033",
   "active_auto": [
-    "https://annas-archive.gd/",
     "https://annas-archive.gl/",
-    "https://annas-archive.pk/"
+    "https://annas-archive.pk/",
+    "https://annas-archive.gd/"
   ],
   "related_services": {
     "libgen": [
       "https://libgen.la/",
-      "https://libgen.vg/",
       "https://libgen.bz/",
+      "https://libgen.vg/",
       "https://libgen.gl/"
     ],
     "zlibrary": [
