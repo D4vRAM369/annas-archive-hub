@@ -14,13 +14,13 @@
 
 ## 📡 Último Reporte (IPFS — Inmutable)
 
-**CID actual:** `QmRDUwW8TdFnLVjajybfLWRjoLTUPGtVNaWPpPSsHAA49K`
+**CID actual:** `QmbB3trquU2V7riVznegw2SFXuJT6pnhca4KzQDDDwG6MH`
 
 | Gateway | Enlace |
 |---------|--------|
-| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmRDUwW8TdFnLVjajybfLWRjoLTUPGtVNaWPpPSsHAA49K) |
-| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmRDUwW8TdFnLVjajybfLWRjoLTUPGtVNaWPpPSsHAA49K) |
-| inbrowser.link (recommended) | [Abrir reporte](https://bafybeibkxtzqc4bvfu2yqnexhqs7od2wk2wyvzohy34mmlwf7qwthhipiy.ipfs.inbrowser.link/) |
+| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmbB3trquU2V7riVznegw2SFXuJT6pnhca4KzQDDDwG6MH) |
+| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmbB3trquU2V7riVznegw2SFXuJT6pnhca4KzQDDDwG6MH) |
+| inbrowser.link (recommended) | [Abrir reporte](https://bafybeif6wjlhqwfttwguhtzbvqn7uuic4dg2bcaqmjgwjg6o2wazsronqq.ipfs.inbrowser.link/) |
 
 > 🔗 **Enlace permanente, siempre actualizado (sin IPFS):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
@@ -48,12 +48,6 @@
 | libgen.gl | ✅ Activo |
 | libgen.la | ✅ Activo |
 | libgen.vg | ✅ Activo |
-
-### Z-Library (servicio relacionado)
-
-| Dominio | Estado |
-|--------|--------|
-| welib.gl | ✅ Activo |
 
 > ⚠️ Los espejos de Z-Library z-lib.gl, go-to-library.sk, z-lib.gd, z-library.sk, 1lib.sk requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).
 > 🌍 Los dominios se verifican desde servidores de GitHub (EE.UU.). Tu ISP/país puede bloquear alguno (p. ej. `.gd`/`.li` en España): prueba otro.
