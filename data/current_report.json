@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T02:30:41.874586",
+  "timestamp": "2026-12-11T05:24:32.153470",
   "active_auto": [
     "https://annas-archive.gd/",
     "https://annas-archive.pk/",
@@ -8,9 +8,9 @@
   ],
   "related_services": {
     "libgen": [
-      "https://libgen.bz/",
       "https://libgen.la/",
       "https://libgen.gl/",
+      "https://libgen.bz/",
       "https://libgen.vg/"
     ],
     "zlibrary": [
