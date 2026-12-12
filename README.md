@@ -16,13 +16,13 @@
 
 ## 📡 Latest Report (IPFS — Immutable)
 
-**Current CID:** `QmZJpzNefk1sMF9F1FJEQLJQSRB3mJsE2siXMPVryuWFCp`
+**Current CID:** `Qmag1S8GG9rSsk2MujTXUa2GJS6QLsNutf4NMWhBWYTjPW`
 
 | Gateway | Link |
 |---------|------|
-| ipfs.io | [Open report](https://ipfs.io/ipfs/QmZJpzNefk1sMF9F1FJEQLJQSRB3mJsE2siXMPVryuWFCp) |
-| dweb.link | [Open report](https://dweb.link/ipfs/QmZJpzNefk1sMF9F1FJEQLJQSRB3mJsE2siXMPVryuWFCp) |
-| inbrowser.link (recommended) | [Open report](https://bafybeifc7ecmyijln5j7bhndluisca6k5pjk2b5jrmeouqa5cdvknzpjvu.ipfs.inbrowser.link/) |
+| ipfs.io | [Open report](https://ipfs.io/ipfs/Qmag1S8GG9rSsk2MujTXUa2GJS6QLsNutf4NMWhBWYTjPW) |
+| dweb.link | [Open report](https://dweb.link/ipfs/Qmag1S8GG9rSsk2MujTXUa2GJS6QLsNutf4NMWhBWYTjPW) |
+| inbrowser.link (recommended) | [Open report](https://bafybeifxig3dheljzwlnxh56lhuiaetldffr7u74pktiy4xi2fdcptrque.ipfs.inbrowser.link/) |
 
 > 🔗 **Permanent link, always current (no IPFS needed):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
