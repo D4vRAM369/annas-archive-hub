@@ -14,13 +14,13 @@
 
 ## 📡 Último Reporte (IPFS — Inmutable)
 
-**CID actual:** `QmY5meUkSepUMLZVbJS55GCRke9sxto9ZfzK3kaoKby7fG`
+**CID actual:** `QmYS4Fk8PJGrwdtWrVcS7vy4z5UqYZCqQPG5CXG9ywjmDi`
 
 | Gateway | Enlace |
 |---------|--------|
-| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmY5meUkSepUMLZVbJS55GCRke9sxto9ZfzK3kaoKby7fG) |
-| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmY5meUkSepUMLZVbJS55GCRke9sxto9ZfzK3kaoKby7fG) |
-| inbrowser.link (recommended) | [Abrir reporte](https://bafybeieqyuafph2jvcmubdc43fcvhmrfr547txfnwhga5nihbgdcl7t2um.ipfs.inbrowser.link/) |
+| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmYS4Fk8PJGrwdtWrVcS7vy4z5UqYZCqQPG5CXG9ywjmDi) |
+| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmYS4Fk8PJGrwdtWrVcS7vy4z5UqYZCqQPG5CXG9ywjmDi) |
+| inbrowser.link (recommended) | [Abrir reporte](https://bafybeiev65sxdnf64cznp7bptznar4zcrkbn4lw2uvn2gbgin4yw5hx7qe.ipfs.inbrowser.link/) |
 
 > 🔗 **Enlace permanente, siempre actualizado (sin IPFS):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
@@ -35,7 +35,10 @@
 
 | Dominio | Estado |
 |--------|--------|
+| annas-archive.gd | ✅ Activo |
+| annas-archive.gl | ✅ Activo |
 | annas-archive.li | ✅ Activo |
+| annas-archive.pk | ✅ Activo |
 
 ### Libgen (servicio relacionado)
 
