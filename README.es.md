@@ -50,13 +50,13 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Último Reporte (IPFS — Inmutable)
 
-**CID actual:** `QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8`
+**CID actual:** `QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf`
 
 | Gateway | Enlace |
 |---------|--------|
-| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8) |
-| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8) |
-| inbrowser.link (recommended) | [Abrir reporte](https://bafybeifgrllpxnrr23wjfobuwaz2j7r2tkzxdkgiuuou64nekco2ie4nwm.ipfs.inbrowser.link/) |
+| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf) |
+| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf) |
+| inbrowser.link (recommended) | [Abrir reporte](https://bafybeih46euo3tr3ulbnzevadqf4rqqjptgg5nkh7p7xaqddve32zrtima.ipfs.inbrowser.link/) |
 
 > 🔗 **Enlace permanente, siempre actualizado (sin IPFS):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
@@ -69,12 +69,7 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 <!-- DOMAINS:START -->
 ### Anna's Archive
 
-| Dominio | Estado |
-|--------|--------|
-| annas-archive.gd | ✅ Activo |
-| annas-archive.gl | ✅ Activo |
-| annas-archive.li | ✅ Activo |
-| annas-archive.pk | ✅ Activo |
+> ⛔ Ningún dominio funciona ahora mismo: los que aún responden solo muestran un aviso de cierre o una página aparcada con publicidad, así que no se listan. Anna's Archive cerró el 16 de diciembre de 2026 (ver el aviso de arriba).
 
 ### Libgen (servicio relacionado)
 
@@ -82,7 +77,6 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 |--------|--------|
 | libgen.bz | ✅ Activo |
 | libgen.gl | ✅ Activo |
-| libgen.la | ✅ Activo |
 | libgen.vg | ✅ Activo |
 
 > ⚠️ Los espejos de Z-Library z-lib.gl, go-to-library.sk, z-lib.gd, z-library.sk, 1lib.sk requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).

@@ -52,13 +52,13 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Latest Report (IPFS — Immutable)
 
-**Current CID:** `QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8`
+**Current CID:** `QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf`
 
 | Gateway | Link |
 |---------|------|
-| ipfs.io | [Open report](https://ipfs.io/ipfs/QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8) |
-| dweb.link | [Open report](https://dweb.link/ipfs/QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8) |
-| inbrowser.link (recommended) | [Open report](https://bafybeifgrllpxnrr23wjfobuwaz2j7r2tkzxdkgiuuou64nekco2ie4nwm.ipfs.inbrowser.link/) |
+| ipfs.io | [Open report](https://ipfs.io/ipfs/QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf) |
+| dweb.link | [Open report](https://dweb.link/ipfs/QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf) |
+| inbrowser.link (recommended) | [Open report](https://bafybeih46euo3tr3ulbnzevadqf4rqqjptgg5nkh7p7xaqddve32zrtima.ipfs.inbrowser.link/) |
 
 > 🔗 **Permanent link, always current (no IPFS needed):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
@@ -71,12 +71,7 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 <!-- DOMAINS:START -->
 ### Anna's Archive
 
-| Domain | Status |
-|--------|--------|
-| annas-archive.gd | ✅ Active |
-| annas-archive.gl | ✅ Active |
-| annas-archive.li | ✅ Active |
-| annas-archive.pk | ✅ Active |
+> ⛔ No working domain right now: the ones that still answer only show a shutdown notice or a parked/ad page, so they are not listed. Anna's Archive shut down on December 16, 2026 (see the notice above).
 
 ### Libgen (related service)
 
@@ -84,7 +79,6 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 |--------|--------|
 | libgen.bz | ✅ Active |
 | libgen.gl | ✅ Active |
-| libgen.la | ✅ Active |
 | libgen.vg | ✅ Active |
 
 > ⚠️ Z-Library mirrors z-lib.gl, go-to-library.sk, z-lib.gd, z-library.sk, 1lib.sk require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).
