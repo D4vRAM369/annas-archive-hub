@@ -46,3 +46,81 @@ def test_render_domains_skips_empty_service():
     import run
     out = run.render_domains({"annas_archive": ["https://annas-archive.gl/"]}, ["z-lib.gl"], "en")
     assert "Libgen" not in out and "### Z-Library" not in out and "z-lib.gl" in out
+
+
+# ── Detección de la página de cierre (Anna's Archive, 2026-12-16) ─────────────
+from core.domain_tester import is_shutdown_page, shutdown_reason, DomainTester
+
+LIVE_HOME = ('<title>Anna’s Archive</title><form action="/search" method="get">'
+             '<input name="q"></form><a href="/md5/0123abcd">Book</a>')
+GOODBYE = ("<title>Anna’s Archive</title><h1>Goodbye</h1>"
+           "<p>This will likely be the end of Anna's Archive.</p>")
+
+
+def test_live_homepage_is_not_shutdown():
+    assert not is_shutdown_page("annas_archive", LIVE_HOME)
+
+def test_absolute_search_link_counts_as_live():
+    assert not is_shutdown_page("annas_archive", '<a href="https://annas-archive.gl/search?q=x">s</a>')
+
+def test_goodbye_page_is_shutdown():
+    assert is_shutdown_page("annas_archive", GOODBYE)
+    assert shutdown_reason(GOODBYE) == "página de despedida"
+
+def test_page_without_search_is_shutdown_even_without_phrases():
+    html = "<title>Anna’s Archive</title><p>Maintenance</p>"
+    assert is_shutdown_page("annas_archive", html)
+    assert shutdown_reason(html) == "sin buscador"
+
+def test_other_services_never_flagged():
+    assert not is_shutdown_page("libgen", "<title>Library Genesis</title>")
+    assert not is_shutdown_page("zlibrary", "")
+
+
+class _Resp:
+    def __init__(self, url, text, status=200):
+        self.url, self.text, self.status_code = url, text, status
+
+
+def _tester_with(monkeypatch, pages):
+    import core.domain_tester as dt
+    monkeypatch.setattr(dt.requests, "get", lambda url, **kw: pages[url])
+    return DomainTester()
+
+def test_tester_discards_goodbye_and_records_it(monkeypatch):
+    t = _tester_with(monkeypatch, {
+        "https://annas-archive.li": _Resp("https://annas-archive.li/", GOODBYE),
+        "https://annas-archive.gl": _Resp("https://annas-archive.gl/", LIVE_HOME),
+    })
+    active = t.test_multiple(["annas-archive.li", "annas-archive.gl"])
+    assert active == ["https://annas-archive.gl/"]
+    assert t.by_service == {"annas_archive": ["https://annas-archive.gl/"]}
+    assert t.shutdown == {"annas_archive": ["https://annas-archive.li/"]}
+
+
+def test_render_lists_shutdown_domains_as_closed():
+    import run
+    out = run.render_domains({"libgen": ["https://libgen.la/"]}, ["z-lib.gl"], "es",
+                             {"annas_archive": ["https://annas-archive.li/"]})
+    assert "### Anna's Archive" in out
+    assert "| annas-archive.li | ⚰️ Cerrado" in out
+    assert "✅ Activo" in out  # libgen sigue activo
+
+def test_readme_updates_when_annas_only_has_shutdown(tmp_path, monkeypatch):
+    import run
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "README.md").write_text(
+        "x\n<!-- DOMAINS:START -->\n| annas-archive.li | ✅ Active |\n<!-- DOMAINS:END -->\n",
+        encoding="utf-8")
+    run.update_readme_domains({}, ["z-lib.gl"], {"annas_archive": ["https://annas-archive.li/"]})
+    text = (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert "✅ Active" not in text.split("DOMAINS:START")[1].split("### ")[1]
+    assert "| annas-archive.li | ⚰️ Closed" in text
+
+def test_readme_untouched_without_any_annas_response(tmp_path, monkeypatch):
+    import run
+    monkeypatch.chdir(tmp_path)
+    original = "<!-- DOMAINS:START -->\nold\n<!-- DOMAINS:END -->\n"
+    (tmp_path / "README.md").write_text(original, encoding="utf-8")
+    run.update_readme_domains({"libgen": ["https://libgen.la/"]}, [], {})
+    assert (tmp_path / "README.md").read_text(encoding="utf-8") == original
