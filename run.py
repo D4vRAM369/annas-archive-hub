@@ -60,11 +60,11 @@ def update_readme(cid):
 
 
 _T = {
-    "en": dict(d="Domain", s="Status", ok="✅ Active", dead="⚰️ Closed (shutdown notice only)", libgen="Libgen (related service)",
+    "en": dict(d="Domain", s="Status", ok="✅ Active", dead="> ⛔ No working domain right now: the ones that still answer only show a shutdown notice or a parked/ad page, so they are not listed. Anna's Archive shut down on December 16, 2026 (see the notice above).", libgen="Libgen (related service)",
                zl="Z-Library (related service)",
                man="> ⚠️ Z-Library mirrors {m} require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).",
                geo="> 🌍 Domains are verified from GitHub servers (USA). Your ISP/country may block some (e.g. `.gd`/`.li` in Spain): try another."),
-    "es": dict(d="Dominio", s="Estado", ok="✅ Activo", dead="⚰️ Cerrado (solo aviso de cierre)", libgen="Libgen (servicio relacionado)",
+    "es": dict(d="Dominio", s="Estado", ok="✅ Activo", dead="> ⛔ Ningún dominio funciona ahora mismo: los que aún responden solo muestran un aviso de cierre o una página aparcada con publicidad, así que no se listan. Anna's Archive cerró el 16 de diciembre de 2026 (ver el aviso de arriba).", libgen="Libgen (servicio relacionado)",
                zl="Z-Library (servicio relacionado)",
                man="> ⚠️ Los espejos de Z-Library {m} requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).",
                geo="> 🌍 Los dominios se verifican desde servidores de GitHub (EE.UU.). Tu ISP/país puede bloquear alguno (p. ej. `.gd`/`.li` en España): prueba otro."),
@@ -74,8 +74,10 @@ _T = {
 def render_domains(by_service, manual, lang, shutdown=None):
     """Markdown de las tablas por servicio. Los z-lib de manual_verify se suman a Z-Library.
 
-    `shutdown` (servicio -> [url]) son dominios que responden pero solo con un aviso
-    de cierre: se listan como cerrados, después de los activos.
+    `shutdown` (servicio -> [url]) son dominios que responden pero no como biblioteca
+    (aviso de cierre o dominio aparcado con publicidad). NO se listan: enlazarlos podría
+    mandar al lector a anuncios o algo peor. Si un servicio solo tiene de esos, su tabla
+    se sustituye por un aviso.
     """
     t = _T[lang]
     shutdown = shutdown or {}
@@ -83,11 +85,11 @@ def render_domains(by_service, manual, lang, shutdown=None):
 
     def table(title, service, urls):
         active = sorted({host(u) for u in urls})
-        dead = sorted({host(u) for u in shutdown.get(service, [])} - set(active))
-        if not active and not dead:
+        if not active:
+            if shutdown.get(service):
+                return f"### {title}\n\n{t['dead']}\n\n"
             return ""  # sin filas no hay tabla (la nota de manual_verify sigue abajo)
         rows = "".join(f"| {h} | {t['ok']} |\n" for h in active)
-        rows += "".join(f"| {h} | {t['dead']} |\n" for h in dead)
         return f"### {title}\n\n| {t['d']} | {t['s']} |\n|--------|--------|\n{rows}\n"
 
     zl = list(by_service.get("zlibrary", []))

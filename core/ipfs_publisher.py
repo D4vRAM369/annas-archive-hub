@@ -144,8 +144,9 @@ class IPFSPublisher:
             "active_auto": (by_service or {}).get("annas_archive", active_domains if by_service is None else []),
             "related_services": self._related(by_service, manual_domains),
             "manual_verify": manual_domains,
-            # Responden pero solo muestran un aviso de cierre (p. ej. Anna's Archive desde 2026-12-16)
-            "shutdown": {k: list(v) for k, v in (shutdown or {}).items()},
+            # Responden pero NO como biblioteca: aviso de cierre o dominio aparcado con
+            # publicidad (p. ej. Anna's Archive desde 2026-12-16). No abrirlos.
+            "not_working": {k: list(v) for k, v in (shutdown or {}).items()},
             "gateways": [gw.split("/ipfs/")[0] for gw in PUBLIC_GATEWAYS],
             "reachability_note": "Dominios verificados desde servidores de GitHub (EE.UU.). "
                                  "Pueden estar bloqueados por tu ISP/país (p. ej. España): prueba otro.",

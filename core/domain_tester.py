@@ -61,17 +61,20 @@ _LIVE_MARKERS = {
     "annas_archive": r"""(?:href|action)\s*=\s*["'](?:https?://[^"'/]+)?/(?:search|md5/)""",
 }
 
-# Frases típicas de un aviso de cierre: solo sirven para etiquetar el motivo en
-# el log; la decisión la toma la ausencia de _LIVE_MARKERS.
+# Solo para etiquetar el motivo en el log; la decisión la toma la ausencia de _LIVE_MARKERS.
 _SHUTDOWN_PHRASES = (
     r"end of Anna|goodbye|farewell|shut(?:ting)?\s*down|has\s+closed|"
     r"no longer (?:available|operat)|signed announcement"
 )
+# Dominio caducado/aparcado que sirve publicidad (visto en annas-archive.li el
+# 2026-12-18: "Click here to enter" + scripts de una red de anuncios de terceros).
+_PARKED_PHRASES = r"click here to enter|[?&]tr_uuid=|domain (?:is )?for sale|parked"
 
 
 def is_shutdown_page(service, text):
     """True si `service` tiene marcadores de sitio vivo y la página no muestra ninguno.
 
+    Cubre tanto avisos de cierre como dominios aparcados con publicidad.
     Servicios sin marcadores definidos (libgen, zlibrary) nunca se descartan aquí.
     """
     marker = _LIVE_MARKERS.get(service)
@@ -81,7 +84,9 @@ def is_shutdown_page(service, text):
 
 
 def shutdown_reason(text):
-    """Texto corto para el log: 'página de despedida' o 'sin buscador'."""
+    """Texto corto para el log: por qué la página no es una biblioteca que funciona."""
+    if re.search(_PARKED_PHRASES, text or "", re.I):
+        return "dominio aparcado/publicidad"
     if re.search(_SHUTDOWN_PHRASES, text or "", re.I):
         return "página de despedida"
     return "sin buscador"
@@ -98,7 +103,7 @@ class DomainTester:
         self.inactive_domains = []
         # servicio -> [url activa]; solo dominios cuyo contenido/host se reconoce
         self.by_service = {}
-        # servicio -> [url]; responden pero solo con un aviso de cierre
+        # servicio -> [url]; responden pero no como biblioteca (aviso de cierre, dominio aparcado...)
         self.shutdown = {}
 
     def test_domain(self, domain, retries=2):
@@ -132,7 +137,7 @@ class DomainTester:
                         return None
                     if is_shutdown_page(service, response.text):
                         reason = shutdown_reason(response.text)
-                        print(f"  ⚰️ {domain} -> {response.status_code} ({service}, {reason}: cerrado, descartado)")
+                        print(f"  ⚰️ {domain} -> {response.status_code} ({service}, {reason}: no funciona, descartado)")
                         self.shutdown.setdefault(service, []).append(response.url)
                         return None
                     print(f"  ✅ {domain} -> {response.status_code} ({service})")

@@ -20,7 +20,7 @@ On **December 16, 2026** Anna's Archive went offline after its volunteer team lo
 
 - 🗄️ **The data:** the operators say most of the collection was backed up by volunteers and "a small number of companies".
 - 🚨 **Scams:** the team warns that, **until a signed announcement appears**, anyone claiming to speak for Anna's Archive (a "new official domain", a "relaunch", a donation request) should be treated as a **fraud**.
-- ⚠️ **About the "Active" table below:** the checker only verifies that a domain answers over HTTP. A domain that only serves the goodbye page still counts as "active", so treat those entries as *reachable*, not as a working library.
+- ⚠️ **Lapsed domains:** some old Anna's Archive domains now show a parked page with ads ("Click here to enter") instead of the library. Don't click through. The checker detects them and leaves them out of the table below.
 
 Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews](https://cybernews.com/privacy/annas-archive-shutdown/) · [The Bookseller](https://thebookseller.com/news/pirate-site-annas-archive-shut-down) · [BetaNews](https://betanews.com/article/annas-archive-shuts-down-server-lockout/)
 

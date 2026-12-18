@@ -72,6 +72,16 @@ def test_page_without_search_is_shutdown_even_without_phrases():
     assert is_shutdown_page("annas_archive", html)
     assert shutdown_reason(html) == "sin buscador"
 
+PARKED = ('<html><head><title>annas-archive.li</title></head><body>'
+          '<a href="https://annas-archive.li/?tr_uuid=2026-x&amp;sig=abc">Click here to enter</a>'
+          '<script src="https://ads.example/x.js"></script></body></html>')
+
+def test_parked_ad_page_is_flagged_as_parked():
+    from core.domain_tester import classify
+    assert classify("https://annas-archive.li/", PARKED) == "annas_archive"
+    assert is_shutdown_page("annas_archive", PARKED)
+    assert shutdown_reason(PARKED) == "dominio aparcado/publicidad"
+
 def test_other_services_never_flagged():
     assert not is_shutdown_page("libgen", "<title>Library Genesis</title>")
     assert not is_shutdown_page("zlibrary", "")
@@ -98,13 +108,20 @@ def test_tester_discards_goodbye_and_records_it(monkeypatch):
     assert t.shutdown == {"annas_archive": ["https://annas-archive.li/"]}
 
 
-def test_render_lists_shutdown_domains_as_closed():
+def test_render_hides_not_working_domains_and_shows_notice():
     import run
     out = run.render_domains({"libgen": ["https://libgen.la/"]}, ["z-lib.gl"], "es",
                              {"annas_archive": ["https://annas-archive.li/"]})
-    assert "### Anna's Archive" in out
-    assert "| annas-archive.li | ⚰️ Cerrado" in out
-    assert "✅ Activo" in out  # libgen sigue activo
+    assert "### Anna's Archive" in out and "Ningún dominio funciona" in out
+    assert "annas-archive.li" not in out  # no se enlaza un dominio aparcado
+    assert "| libgen.la | ✅ Activo |" in out
+
+def test_render_ignores_not_working_when_service_has_active():
+    import run
+    out = run.render_domains({"annas_archive": ["https://annas-archive.gl/"]}, [], "en",
+                             {"annas_archive": ["https://annas-archive.li/"]})
+    assert "| annas-archive.gl | ✅ Active |" in out
+    assert "annas-archive.li" not in out and "No working domain" not in out
 
 def test_readme_updates_when_annas_only_has_shutdown(tmp_path, monkeypatch):
     import run
@@ -114,8 +131,8 @@ def test_readme_updates_when_annas_only_has_shutdown(tmp_path, monkeypatch):
         encoding="utf-8")
     run.update_readme_domains({}, ["z-lib.gl"], {"annas_archive": ["https://annas-archive.li/"]})
     text = (tmp_path / "README.md").read_text(encoding="utf-8")
-    assert "✅ Active" not in text.split("DOMAINS:START")[1].split("### ")[1]
-    assert "| annas-archive.li | ⚰️ Closed" in text
+    assert "annas-archive.li" not in text
+    assert "No working domain" in text
 
 def test_readme_untouched_without_any_annas_response(tmp_path, monkeypatch):
     import run

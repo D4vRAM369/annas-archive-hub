@@ -18,7 +18,7 @@ El **16 de diciembre de 2026** Anna's Archive quedó fuera de línea después de
 
 - 🗄️ **Los datos:** los operadores dicen que la mayor parte de la colección la respaldaron voluntarios y "un pequeño número de empresas".
 - 🚨 **Estafas:** el equipo avisa de que, **mientras no aparezca un anuncio firmado**, cualquiera que diga hablar en nombre de Anna's Archive (un "nuevo dominio oficial", un "relanzamiento", una petición de donaciones) debe considerarse un **fraude**.
-- ⚠️ **Sobre la tabla de "Activos" de abajo:** el verificador solo comprueba que un dominio responde por HTTP. Un dominio que solo muestra la página de despedida sigue contando como "activo", así que tómalos como *accesibles*, no como una biblioteca que funcione.
+- ⚠️ **Dominios caducados:** algunos dominios antiguos de Anna's Archive muestran ahora una página aparcada con publicidad ("Click here to enter") en vez de la biblioteca. No hagas clic. El verificador los detecta y los deja fuera de la tabla de abajo.
 
 Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews](https://cybernews.com/privacy/annas-archive-shutdown/) · [The Bookseller](https://thebookseller.com/news/pirate-site-annas-archive-shut-down) · [BetaNews](https://betanews.com/article/annas-archive-shuts-down-server-lockout/)
 
