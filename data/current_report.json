@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-18T17:56:55.623404",
+  "timestamp": "2026-12-18T18:03:24.168669",
   "annas_archive_notice": {
     "status": "shut_down",
     "date": "2026-12-16",
-    "summary": "Anna's Archive went offline after its volunteer team lost access to its servers (suspected enforcement action). Its goodbye note says this will likely be the end of Anna's Archive; no return date has been announced.",
-    "scam_warning": "Until a signed announcement appears, treat anyone claiming to speak for Anna's Archive (new 'official' domain, relaunch, donation request) as a fraud.",
-    "lapsed_domains_warning": "Some old Anna's Archive domains now show a parked page with ads ('Click here to enter'). Do not click through.",
+    "summary": "Anna's Archive quedó fuera de línea después de que su equipo de voluntarios perdiera el acceso a sus servidores, algo que atribuyen a una posible acción judicial o policial. Su nota de despedida dice que probablemente este sea el final de Anna's Archive, y no hay fecha anunciada de vuelta.",
+    "scam_warning": "Mientras no aparezca un anuncio firmado, cualquiera que diga hablar en nombre de Anna's Archive (un 'nuevo dominio oficial', un relanzamiento, una petición de donaciones) debe considerarse un fraude.",
+    "lapsed_domains_warning": "Algunos dominios antiguos de Anna's Archive muestran ahora una página aparcada con publicidad ('Click here to enter'). No hagas clic.",
     "sources": [
       "https://en.wikipedia.org/wiki/Anna's_Archive",
       "https://cybernews.com/privacy/annas-archive-shutdown/",
@@ -17,9 +17,9 @@
   "related_services": {
     "libgen": [
       "https://libgen.gl/",
-      "https://libgen.vg/",
+      "https://libgen.la/",
       "https://libgen.bz/",
-      "https://libgen.la/"
+      "https://libgen.vg/"
     ],
     "zlibrary": [
       "https://z-lib.gl/",
