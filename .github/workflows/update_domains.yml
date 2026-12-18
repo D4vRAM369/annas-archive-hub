@@ -47,10 +47,10 @@ jobs:
         env:
           GH_PAT: ${{ secrets.MY_PAT }}
         run: |
-          # Web del repo = GitHub Pages: URL estable (el CID de IPFS cambia cada 12 h
+          # Web del repo = reporte legible en GitHub Pages (report.html): URL estable (el CID de IPFS cambia cada 12 h
           # y sigue publicado en el README). Se fija en cada ejecución por si alguien la cambia.
           OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
-          NEW_URL="https://${OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          NEW_URL="https://${OWNER}.github.io/${GITHUB_REPOSITORY#*/}/report.html"
           echo "Fijando la web del repo a: $NEW_URL"
 
           # GH_PAT necesita permiso de Administration
