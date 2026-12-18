@@ -156,6 +156,10 @@ def test_report_includes_notice_and_legal_libraries(tmp_path):
     names = [lib["name"] for lib in r["legal_libraries"]]
     assert "Project Gutenberg" in names and len(names) == 7
     assert all(u.startswith("https://") for lib in r["legal_libraries"] for u in lib["urls"])
+    # bilingüe: español por defecto, inglés aparte
+    assert all(lib["content"] and lib["content_en"] for lib in r["legal_libraries"])
+    n = r["annas_archive_notice"]
+    assert n["summary"].startswith("Anna's Archive quedó") and n["en"]["summary"].startswith("Anna's Archive went")
     assert r["status_trackers"] == ["https://open-slum.org", "https://open-slum.pages.dev"]
     assert r["not_working"] == {"annas_archive": ["https://annas-archive.li/"]}
 

@@ -49,6 +49,11 @@
   .cf-top { border-top: 2px solid var(--amber); }
   .cid { font-family: var(--mono); font-size: 12px; color: var(--green); word-break: break-all; margin: 6px 0 10px; }
   .note { font-size: 12px; color: var(--text-dim); margin-top: 10px; }
+  .top { display: flex; align-items: flex-start; gap: 16px; }
+  .top h1 { flex: 1; }
+  #lang-toggle { background: var(--bg2); color: var(--text); border: 1px solid var(--border);
+                 font-family: var(--mono); font-size: 12px; padding: 4px 10px; cursor: pointer; }
+  #lang-toggle:hover { border-color: var(--blue); }
   #status { color: var(--text-dim); font-family: var(--mono); font-size: 12px; }
   footer { border-top: 1px solid var(--border); padding-top: 16px; font-family: var(--mono);
            font-size: 11px; color: var(--text-dim); }
@@ -57,53 +62,117 @@
 <body>
 
 <header>
-  <h1>📡 Anna's Archive Hub — último reporte</h1>
+  <div class="top">
+    <h1 data-i18n="h1">📡 Anna's Archive Hub — último reporte</h1>
+    <button id="lang-toggle" type="button" aria-label="Cambiar idioma / Change language">EN</button>
+  </div>
   <div class="meta" id="generated">Cargando reporte…</div>
   <div class="meta links">
-    <a href="data/current_report.json">JSON original</a>
-    <a href="anna-hub-infographic.html">Infografía: cómo funciona</a>
-    <a href="https://github.com/D4vRAM369/annas-archive-hub">Repositorio</a>
+    <a href="data/current_report.json" data-i18n="raw">JSON original</a>
+    <a href="anna-hub-infographic.html" data-i18n="infographic">Infografía: cómo funciona</a>
+    <a href="https://github.com/D4vRAM369/annas-archive-hub" data-i18n="repo">Repositorio</a>
   </div>
 </header>
 
-<noscript><p class="note">Esta página necesita JavaScript para leer el reporte. Puedes abrir el <a href="data/current_report.json">JSON original</a>.</p></noscript>
+<noscript><p class="note">Esta página necesita JavaScript para leer el reporte · This page needs JavaScript to read the report: <a href="data/current_report.json">JSON</a></p></noscript>
 <p id="status"></p>
 
 <main id="report" hidden>
   <section id="sec-notice"></section>
 
   <section>
-    <h2>Dominios verificados</h2>
+    <h2 data-i18n="h_domains">Dominios verificados</h2>
     <div class="grid" id="sec-domains"></div>
-    <p class="note" id="reach-note"></p>
+    <p class="note" data-i18n="reach">Verificados desde servidores de GitHub (EE. UU.). Tu proveedor o tu país pueden bloquear alguno: prueba otro. Nunca sigas una "verificación" que te pida pegar un comando en PowerShell o en la terminal.</p>
   </section>
 
   <section>
-    <h2>Rastreadores de estado</h2>
-    <div class="card"><p>Páginas de la comunidad que indican qué mirrors funcionan.</p>
+    <h2 data-i18n="h_trackers">Rastreadores de estado</h2>
+    <div class="card"><p data-i18n="trackers">Páginas de la comunidad que indican qué mirrors funcionan.</p>
       <div class="links" id="sec-trackers"></div></div>
   </section>
 
   <section>
-    <h2>Bibliotecas gratuitas y legales</h2>
+    <h2 data-i18n="h_libraries">Bibliotecas gratuitas y legales</h2>
     <div class="grid" id="sec-libraries"></div>
   </section>
 
   <section>
-    <h2>Copia en IPFS (respaldo)</h2>
+    <h2 data-i18n="h_ipfs">Copia en IPFS (respaldo)</h2>
     <div class="card">
-      <p>Este mismo reporte, publicado de forma inmutable en IPFS. Cambia cada 12 h.</p>
+      <p data-i18n="ipfs">Este mismo reporte, publicado de forma inmutable en IPFS. Cambia cada 12 h.</p>
       <div class="cid" id="ipfs-cid">—</div>
       <div class="links" id="ipfs-links"></div>
     </div>
   </section>
 </main>
 
-<footer>anna-archive-hub · esta página lee <code>data/current_report.json</code> en cada visita</footer>
+<footer data-i18n="footer">anna-archive-hub · esta página lee data/current_report.json en cada visita</footer>
 
 <script>
 (function () {
   "use strict";
+
+  // ── Idioma: ?lang= > elección guardada > idioma del navegador/sistema ──────
+  var T = {
+    es: {
+      title: "Anna's Archive Hub — Último reporte",
+      h1: "📡 Anna's Archive Hub — último reporte",
+      loading: "Cargando reporte…",
+      generated: "Generado el {t} (UTC) · se actualiza cada 12 h",
+      every12: "Se actualiza cada 12 h",
+      raw: "JSON original", infographic: "Infografía: cómo funciona (en español)", repo: "Repositorio",
+      h_domains: "Dominios verificados", h_trackers: "Rastreadores de estado",
+      h_libraries: "Bibliotecas gratuitas y legales", h_ipfs: "Copia en IPFS (respaldo)",
+      reach: "Verificados desde servidores de GitHub (EE. UU.). Tu proveedor o tu país pueden bloquear alguno: prueba otro. Nunca sigas una \"verificación\" que te pida pegar un comando en PowerShell o en la terminal.",
+      trackers: "Páginas de la comunidad que indican qué mirrors funcionan.",
+      ipfs: "Este mismo reporte, publicado de forma inmutable en IPFS. Cambia cada 12 h.",
+      footer: "anna-archive-hub · esta página lee data/current_report.json en cada visita",
+      closed: "⚰️ Anna's Archive ha cerrado — {d}",
+      sources: "Fuentes:",
+      no_annas: "Ningún dominio funciona. Los que aún responden solo muestran un aviso de cierre o una página aparcada con anuncios, y no se enlazan.",
+      active: "activo", cf: "Cloudflare",
+      cf_note: "Los marcados como Cloudflare no se pueden verificar automáticamente: ábrelos en el navegador.",
+      recommended: "inbrowser.link (recomendado)",
+      error: "No se pudo leer el reporte ({e}). ", open_raw: "Abrir el JSON original",
+      toggle: "EN", toggle_label: "Switch to English"
+    },
+    en: {
+      title: "Anna's Archive Hub — Latest report",
+      h1: "📡 Anna's Archive Hub — latest report",
+      loading: "Loading report…",
+      generated: "Generated {t} (UTC) · updated every 12 h",
+      every12: "Updated every 12 h",
+      raw: "Raw JSON", infographic: "Infographic: how it works (in Spanish)", repo: "Repository",
+      h_domains: "Verified domains", h_trackers: "Status trackers",
+      h_libraries: "Free and legal libraries", h_ipfs: "IPFS copy (backup)",
+      reach: "Verified from GitHub servers (USA). Your ISP or country may block some: try another. Never follow a \"verification\" that asks you to paste a command into PowerShell or a terminal.",
+      trackers: "Community pages that list which mirrors are up.",
+      ipfs: "This same report, published immutably on IPFS. Changes every 12 h.",
+      footer: "anna-archive-hub · this page reads data/current_report.json on every visit",
+      closed: "⚰️ Anna's Archive has shut down — {d}",
+      sources: "Sources:",
+      no_annas: "No working domain. The ones that still answer only show a shutdown notice or a parked page with ads, and they are not linked.",
+      active: "active", cf: "Cloudflare",
+      cf_note: "Domains marked Cloudflare can't be checked automatically: open them in your browser.",
+      recommended: "inbrowser.link (recommended)",
+      error: "Could not read the report ({e}). ", open_raw: "Open the raw JSON",
+      toggle: "ES", toggle_label: "Cambiar a español"
+    }
+  };
+  function detectLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "es" || q === "en") return q;
+    try { var s = localStorage.getItem("hub-lang"); if (s === "es" || s === "en") return s; } catch (e) {}
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    return /^es\b/i.test(prefs[0] || "") ? "es" : "en";   // español si el sistema está en español; si no, inglés
+  }
+  var lang = detectLang();
+  function t(key, vars) {
+    var s = (T[lang] && T[lang][key]) || T.es[key] || key;
+    Object.keys(vars || {}).forEach(function (k) { s = s.replace("{" + k + "}", vars[k]); });
+    return s;
+  }
 
   // Los dominios vienen en parte de crawlers: solo se enlaza https:// a un host válido.
   function safeUrl(u) {
@@ -126,6 +195,7 @@
                 : el("span", { text: text || String(href) });
   }
   function hostOf(u) { try { return new URL(u).hostname; } catch (e) { return String(u); } }
+  function clear(id) { var n = document.getElementById(id); n.textContent = ""; return n; }
 
   function domainList(urls, cls, tag) {
     var ul = el("ul", { "class": "domains" });
@@ -156,37 +226,40 @@
   }
   window.v0ToV1 = v0ToV1;
 
+  // Textos del reporte: el inglés va en n.en.* y lib.content_en; si falta, se usa el español.
+  function noticeText(n, key) { return (lang === "en" && n.en && n.en[key]) || n[key]; }
+
   function renderNotice(n) {
+    var box = clear("sec-notice");
     if (!n) return;
-    var box = el("div", { "class": "notice" }, [
-      el("h3", { text: "⚰️ Anna's Archive ha cerrado — " + (n.date || "") }),
-      n.summary && el("p", { text: n.summary }),
-      n.scam_warning && el("p", { text: "🚨 " + n.scam_warning }),
-      n.lapsed_domains_warning && el("p", { text: "⚠️ " + n.lapsed_domains_warning })
+    var card = el("div", { "class": "notice" }, [
+      el("h3", { text: t("closed", { d: n.date || "" }) }),
+      noticeText(n, "summary") && el("p", { text: noticeText(n, "summary") }),
+      noticeText(n, "scam_warning") && el("p", { text: "🚨 " + noticeText(n, "scam_warning") }),
+      noticeText(n, "lapsed_domains_warning") && el("p", { text: "⚠️ " + noticeText(n, "lapsed_domains_warning") })
     ]);
     if (Array.isArray(n.sources) && n.sources.length) {
-      var src = el("p", { "class": "src" }, [el("span", { text: "Fuentes:" })]);
+      var src = el("p", { "class": "src" }, [el("span", { text: t("sources") })]);
       n.sources.forEach(function (s) { src.appendChild(link(s, hostOf(s).replace(/^www\./, ""))); });
-      box.appendChild(src);
+      card.appendChild(src);
     }
-    document.getElementById("sec-notice").appendChild(box);
+    box.appendChild(card);
   }
 
   function renderDomains(r) {
-    var grid = document.getElementById("sec-domains");
+    var grid = clear("sec-domains");
     var annas = (r.active_auto || []).filter(safeUrl);
     var annasCard = el("div", { "class": "card " + (annas.length ? "ok-top" : "warn") },
                        [el("h3", { text: "Anna's Archive" })]);
-    if (annas.length) annasCard.appendChild(domainList(annas, "ok", "activo"));
-    else annasCard.appendChild(el("p", { "class": "empty",
-      text: "Ningún dominio funciona. Los que aún responden solo muestran un aviso de cierre o una página aparcada con anuncios, y no se enlazan." }));
+    if (annas.length) annasCard.appendChild(domainList(annas, "ok", t("active")));
+    else annasCard.appendChild(el("p", { "class": "empty", text: t("no_annas") }));
     grid.appendChild(annasCard);
 
     var rel = r.related_services || {};
     var manual = r.manual_verify || [];
     if ((rel.libgen || []).filter(safeUrl).length) {
       grid.appendChild(el("div", { "class": "card ok-top" },
-        [el("h3", { text: "Libgen" }), domainList(rel.libgen, "ok", "activo")]));
+        [el("h3", { text: "Libgen" }), domainList(rel.libgen, "ok", t("active"))]));
     }
     var zl = (rel.zlibrary || []).filter(safeUrl);
     if (zl.length) {
@@ -194,64 +267,85 @@
       var card = el("div", { "class": "card cf-top" }, [el("h3", { text: "Z-Library" })]);
       var auto = zl.filter(function (u) { return !isManual(u); });
       var cf = zl.filter(isManual);
-      if (auto.length) card.appendChild(domainList(auto, "ok", "activo"));
+      if (auto.length) card.appendChild(domainList(auto, "ok", t("active")));
       if (cf.length) {
-        card.appendChild(domainList(cf, "cf", "Cloudflare"));
-        card.appendChild(el("p", { "class": "note",
-          text: "Los marcados como Cloudflare no se pueden verificar automáticamente: ábrelos en el navegador." }));
+        card.appendChild(domainList(cf, "cf", t("cf")));
+        card.appendChild(el("p", { "class": "note", text: t("cf_note") }));
       }
       grid.appendChild(card);
     }
-    document.getElementById("reach-note").textContent =
-      "Verificados desde servidores de GitHub (EE. UU.). Tu proveedor o tu país pueden bloquear alguno: prueba otro. " +
-      "Nunca sigas una \"verificación\" que te pida pegar un comando en PowerShell o en la terminal.";
   }
 
   function renderTrackers(list) {
-    var box = document.getElementById("sec-trackers");
+    var box = clear("sec-trackers");
     (list || []).forEach(function (u) { box.appendChild(link(u, hostOf(u))); });
   }
 
   function renderLibraries(libs) {
-    var grid = document.getElementById("sec-libraries");
+    var grid = clear("sec-libraries");
     (libs || []).forEach(function (lib) {
       var links = el("div", { "class": "links" });
       (lib.urls || []).forEach(function (u) { links.appendChild(link(u, hostOf(u).replace(/^www\./, ""))); });
+      var text = (lang === "en" && lib.content_en) || lib.content || "";
       grid.appendChild(el("div", { "class": "card ok-top" },
-        [el("h3", { text: lib.name || "" }), el("p", { text: lib.content || "" }), links]));
+        [el("h3", { text: lib.name || "" }), el("p", { text: text }), links]));
     });
   }
 
   function renderIpfs(cid) {
     var v1 = v0ToV1(cid);
+    var box = clear("ipfs-links");
     if (!v1) return;
     document.getElementById("ipfs-cid").textContent = cid;
-    var box = document.getElementById("ipfs-links");
-    box.appendChild(link("https://" + v1 + ".ipfs.inbrowser.link/", "inbrowser.link (recomendado)"));
+    box.appendChild(link("https://" + v1 + ".ipfs.inbrowser.link/", t("recommended")));
     box.appendChild(link("https://ipfs.io/ipfs/" + cid, "ipfs.io"));
     box.appendChild(link("https://dweb.link/ipfs/" + cid, "dweb.link"));
   }
 
+  var data = null, cid = "";
+  function render() {
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+    var btn = document.getElementById("lang-toggle");
+    btn.textContent = t("toggle");
+    btn.setAttribute("aria-label", t("toggle_label"));
+    btn.title = t("toggle_label");
+    if (!data) { document.getElementById("generated").textContent = t("loading"); return; }
+    document.getElementById("generated").textContent = data.timestamp
+      ? t("generated", { t: data.timestamp.slice(0, 16).replace("T", " ") }) : t("every12");
+    renderNotice(data.annas_archive_notice);
+    renderDomains(data);
+    renderTrackers(data.status_trackers);
+    renderLibraries(data.legal_libraries);
+    renderIpfs(cid);
+  }
+
+  document.getElementById("lang-toggle").addEventListener("click", function () {
+    lang = lang === "es" ? "en" : "es";
+    try { localStorage.setItem("hub-lang", lang); } catch (e) {}
+    render();
+  });
+
+  render();
   var status = document.getElementById("status");
   fetch("data/current_report.json", { cache: "no-store" })
     .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
     .then(function (r) {
-      document.getElementById("generated").textContent = r.timestamp
-        ? "Generado el " + r.timestamp.slice(0, 16).replace("T", " ") + " (UTC) · se actualiza cada 12 h"
-        : "Se actualiza cada 12 h";
-      renderNotice(r.annas_archive_notice);
-      renderDomains(r);
-      renderTrackers(r.status_trackers);
-      renderLibraries(r.legal_libraries);
-      document.getElementById("report").hidden = false;
+      data = r;
       return fetch("data/ipfs_hash.txt", { cache: "no-store" })
         .then(function (res) { return res.ok ? res.text() : ""; })
-        .then(function (t) { renderIpfs(t.trim()); });
+        .catch(function () { return ""; });
+    })
+    .then(function (txt) {
+      cid = (txt || "").trim();
+      render();
+      document.getElementById("report").hidden = false;
     })
     .catch(function (e) {
       document.getElementById("generated").textContent = "";
-      status.textContent = "No se pudo leer el reporte (" + e.message + "). ";
-      status.appendChild(link(location.href.replace(/[^/]*$/, "") + "data/current_report.json", "Abrir el JSON original"));
+      status.textContent = t("error", { e: e.message });
+      status.appendChild(link(location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "") + "data/current_report.json", t("open_raw")));
     });
 })();
 </script>

@@ -84,6 +84,17 @@ ANNAS_ARCHIVE_NOTICE = {
                     "donaciones) debe considerarse un fraude.",
     "lapsed_domains_warning": "Algunos dominios antiguos de Anna's Archive muestran ahora una página "
                               "aparcada con publicidad ('Click here to enter'). No hagas clic.",
+    # Versión en inglés de los textos (report.html elige según el idioma del navegador)
+    "en": {
+        "summary": "Anna's Archive went offline after its volunteer team lost access to its servers, "
+                   "which they attribute to a suspected enforcement action. Its goodbye note says this "
+                   "will likely be the end of Anna's Archive, and no return date has been announced.",
+        "scam_warning": "Until a signed announcement appears, anyone claiming to speak for Anna's "
+                        "Archive (a 'new official domain', a relaunch, a donation request) should be "
+                        "treated as a fraud.",
+        "lapsed_domains_warning": "Some old Anna's Archive domains now show a parked page with ads "
+                                  "('Click here to enter'). Do not click through.",
+    },
     "sources": [
         "https://en.wikipedia.org/wiki/Anna's_Archive",
         "https://cybernews.com/privacy/annas-archive-shutdown/",
@@ -98,22 +109,30 @@ STATUS_TRACKERS = ["https://open-slum.org", "https://open-slum.pages.dev"]
 # Bibliotecas gratuitas y legales con descarga completa (al menos del dominio público).
 # Se excluyen a propósito servicios solo de préstamo (eBiblio, Libby).
 LEGAL_LIBRARIES = [
+    # "content" en español; "content_en" en inglés (report.html elige según el idioma)
     {"name": "Internet Archive / Open Library",
      "urls": ["https://archive.org/details/texts", "https://openlibrary.org/"],
-     "content": "Millions of books: free downloads for the public domain, digital lending for the rest"},
+     "content": "Millones de libros: descarga libre si son de dominio público, préstamo digital para el resto",
+     "content_en": "Millions of books: free downloads for the public domain, digital lending for the rest"},
     {"name": "Project Gutenberg", "urls": ["https://www.gutenberg.org/"],
-     "content": "70,000+ public-domain ebooks"},
+     "content": "Más de 70.000 ebooks de dominio público",
+     "content_en": "70,000+ public-domain ebooks"},
     {"name": "Standard Ebooks", "urls": ["https://standardebooks.org/"],
-     "content": "Carefully edited public-domain ebooks"},
+     "content": "Ebooks de dominio público cuidadosamente editados",
+     "content_en": "Carefully edited public-domain ebooks"},
     {"name": "Wikisource", "urls": ["https://wikisource.org/"],
-     "content": "Public-domain texts in many languages"},
+     "content": "Textos de dominio público en muchos idiomas",
+     "content_en": "Public-domain texts in many languages"},
     {"name": "HathiTrust", "urls": ["https://www.hathitrust.org/"],
-     "content": "Digitized academic library collections, full text for the public domain"},
+     "content": "Fondos digitalizados de bibliotecas universitarias, texto completo si son de dominio público",
+     "content_en": "Digitized academic library collections, full text for the public domain"},
     {"name": "DOAB / OAPEN", "urls": ["https://www.doabooks.org/", "https://library.oapen.org/"],
-     "content": "Peer-reviewed open-access academic books"},
+     "content": "Libros académicos de acceso abierto revisados por pares",
+     "content_en": "Peer-reviewed open-access academic books"},
     {"name": "arXiv / Unpaywall / CORE",
      "urls": ["https://arxiv.org/", "https://unpaywall.org/", "https://core.ac.uk/"],
-     "content": "Open-access papers and preprints, and legal free versions of paywalled papers"},
+     "content": "Artículos y preprints de acceso abierto, y versiones gratuitas legales de artículos de pago",
+     "content_en": "Open-access papers and preprints, and legal free versions of paywalled papers"},
 ]
 
 # URLs de open-slum para rastrear
