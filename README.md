@@ -47,7 +47,6 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 | [HathiTrust](https://www.hathitrust.org) | Digitized academic library collections, full text for the public domain |
 | [DOAB](https://www.doabooks.org) / [OAPEN](https://library.oapen.org) | Peer-reviewed open-access academic books |
 | [arXiv](https://arxiv.org) / [Unpaywall](https://unpaywall.org) / [CORE](https://core.ac.uk) | Open-access papers and preprints, and legal free versions of paywalled papers |
-| [Libby](https://libbyapp.com) | Ebooks and audiobooks with a public library card |
 
 ---
 

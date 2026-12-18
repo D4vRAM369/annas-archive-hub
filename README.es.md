@@ -45,7 +45,6 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 | [HathiTrust](https://www.hathitrust.org) | Fondos digitalizados de bibliotecas universitarias, texto completo si son de dominio público |
 | [DOAB](https://www.doabooks.org) / [OAPEN](https://library.oapen.org) | Libros académicos de acceso abierto revisados por pares |
 | [arXiv](https://arxiv.org) / [Unpaywall](https://unpaywall.org) / [CORE](https://core.ac.uk) | Artículos y preprints de acceso abierto, y versiones gratuitas legales de artículos de pago |
-| eBiblio (España) / [Libby](https://libbyapp.com) | Ebooks y audiolibros con el carné de tu biblioteca pública |
 
 ---
 
