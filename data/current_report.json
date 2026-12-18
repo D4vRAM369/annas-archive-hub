@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T17:52:28.509564",
+  "timestamp": "2026-12-18T17:56:55.623404",
   "annas_archive_notice": {
     "status": "shut_down",
     "date": "2026-12-16",
@@ -16,9 +16,9 @@
   "active_auto": [],
   "related_services": {
     "libgen": [
-      "https://libgen.bz/",
       "https://libgen.gl/",
       "https://libgen.vg/",
+      "https://libgen.bz/",
       "https://libgen.la/"
     ],
     "zlibrary": [
