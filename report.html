@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna's Archive Hub — Último reporte</title>
+<style>
+  :root {
+    --bg: #0d1117; --bg2: #161b22; --bg3: #1c2128; --border: #30363d;
+    --green: #3fb950; --green-dim: #1a4a25; --amber: #d29922; --amber-dim: #3d2e0a;
+    --blue: #58a6ff; --red: #f85149; --red-dim: #3b1219;
+    --text: #e6edf3; --text-dim: #8b949e;
+    --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px;
+         line-height: 1.6; padding: 32px 24px; max-width: 960px; margin: 0 auto; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 32px; }
+  h1 { font-size: 22px; letter-spacing: -0.5px; }
+  .meta { color: var(--text-dim); font-family: var(--mono); font-size: 12px; margin-top: 4px; }
+  .meta.links { margin-top: 6px; }
+  h2 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+       color: var(--text-dim); border-left: 3px solid var(--green); padding-left: 10px; margin: 0 0 14px; }
+  section { margin-bottom: 36px; }
+  .notice { background: var(--red-dim); border: 1px solid var(--red); border-left: 4px solid var(--red); padding: 18px 20px; }
+  .notice h3 { font-family: var(--mono); font-size: 14px; color: var(--red); margin-bottom: 8px; }
+  .notice p { margin-bottom: 8px; font-size: 13px; }
+  .notice .src { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-bottom: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); padding: 16px; }
+  .card h3 { font-family: var(--mono); font-size: 12px; margin-bottom: 10px; }
+  .card p { font-size: 12px; color: var(--text-dim); }
+  .links, .notice .src { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .card .links { margin-top: 8px; font-size: 12px; }
+  ul.domains { list-style: none; }
+  ul.domains li { word-break: break-all; display: flex; align-items: center; gap: 10px; padding: 6px 0;
+                  border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 13px; }
+  ul.domains li:last-child { border-bottom: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .dot.cf { background: var(--amber); }
+  .tag { margin-left: auto; font-size: 10px; color: var(--text-dim); white-space: nowrap; word-break: normal; }
+  .empty { color: var(--text-dim); font-size: 12px; }
+  .warn { border-top: 2px solid var(--red); }
+  .ok-top { border-top: 2px solid var(--green); }
+  .cf-top { border-top: 2px solid var(--amber); }
+  .cid { font-family: var(--mono); font-size: 12px; color: var(--green); word-break: break-all; margin: 6px 0 10px; }
+  .note { font-size: 12px; color: var(--text-dim); margin-top: 10px; }
+  #status { color: var(--text-dim); font-family: var(--mono); font-size: 12px; }
+  footer { border-top: 1px solid var(--border); padding-top: 16px; font-family: var(--mono);
+           font-size: 11px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📡 Anna's Archive Hub — último reporte</h1>
+  <div class="meta" id="generated">Cargando reporte…</div>
+  <div class="meta links">
+    <a href="data/current_report.json">JSON original</a>
+    <a href="anna-hub-infographic.html">Infografía: cómo funciona</a>
+    <a href="https://github.com/D4vRAM369/annas-archive-hub">Repositorio</a>
+  </div>
+</header>
+
+<noscript><p class="note">Esta página necesita JavaScript para leer el reporte. Puedes abrir el <a href="data/current_report.json">JSON original</a>.</p></noscript>
+<p id="status"></p>
+
+<main id="report" hidden>
+  <section id="sec-notice"></section>
+
+  <section>
+    <h2>Dominios verificados</h2>
+    <div class="grid" id="sec-domains"></div>
+    <p class="note" id="reach-note"></p>
+  </section>
+
+  <section>
+    <h2>Rastreadores de estado</h2>
+    <div class="card"><p>Páginas de la comunidad que indican qué mirrors funcionan.</p>
+      <div class="links" id="sec-trackers"></div></div>
+  </section>
+
+  <section>
+    <h2>Bibliotecas gratuitas y legales</h2>
+    <div class="grid" id="sec-libraries"></div>
+  </section>
+
+  <section>
+    <h2>Copia en IPFS (respaldo)</h2>
+    <div class="card">
+      <p>Este mismo reporte, publicado de forma inmutable en IPFS. Cambia cada 12 h.</p>
+      <div class="cid" id="ipfs-cid">—</div>
+      <div class="links" id="ipfs-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer>anna-archive-hub · esta página lee <code>data/current_report.json</code> en cada visita</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Los dominios vienen en parte de crawlers: solo se enlaza https:// a un host válido.
+  function safeUrl(u) {
+    try {
+      var url = new URL(u);
+      return url.protocol === "https:" && /^[a-z0-9.-]+$/i.test(url.hostname) ? url.href : null;
+    } catch (e) { return null; }
+  }
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function link(href, text) {
+    var safe = safeUrl(href);
+    return safe ? el("a", { href: safe, rel: "noopener noreferrer", text: text || safe })
+                : el("span", { text: text || String(href) });
+  }
+  function hostOf(u) { try { return new URL(u).hostname; } catch (e) { return String(u); } }
+
+  function domainList(urls, cls, tag) {
+    var ul = el("ul", { "class": "domains" });
+    urls.filter(safeUrl).forEach(function (u) {
+      ul.appendChild(el("li", {}, [el("span", { "class": "dot " + cls }), link(u, hostOf(u)),
+                                   el("span", { "class": "tag", text: tag })]));
+    });
+    return ul;
+  }
+
+  // CIDv0 (Qm…) -> CIDv1 base32 para el gateway de subdominio inbrowser.link
+  var B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  var B32 = "abcdefghijklmnopqrstuvwxyz234567";
+  function v0ToV1(cid) {
+    if (!/^Qm[1-9A-HJ-NP-Za-km-z]{44}$/.test(cid)) return null;
+    var n = 0n;
+    for (var i = 0; i < cid.length; i++) n = n * 58n + BigInt(B58.indexOf(cid[i]));
+    var bytes = [];
+    for (var j = 0; j < 34; j++) { bytes.unshift(Number(n & 255n)); n >>= 8n; }
+    bytes = [0x01, 0x70].concat(bytes);
+    var out = "", buf = 0, bits = 0;
+    bytes.forEach(function (b) {
+      buf = (buf << 8) | b; bits += 8;
+      while (bits >= 5) { out += B32[(buf >> (bits - 5)) & 31]; bits -= 5; }
+    });
+    if (bits > 0) out += B32[(buf << (5 - bits)) & 31];
+    return "b" + out;
+  }
+  window.v0ToV1 = v0ToV1;
+
+  function renderNotice(n) {
+    if (!n) return;
+    var box = el("div", { "class": "notice" }, [
+      el("h3", { text: "⚰️ Anna's Archive ha cerrado — " + (n.date || "") }),
+      n.summary && el("p", { text: n.summary }),
+      n.scam_warning && el("p", { text: "🚨 " + n.scam_warning }),
+      n.lapsed_domains_warning && el("p", { text: "⚠️ " + n.lapsed_domains_warning })
+    ]);
+    if (Array.isArray(n.sources) && n.sources.length) {
+      var src = el("p", { "class": "src" }, [el("span", { text: "Fuentes:" })]);
+      n.sources.forEach(function (s) { src.appendChild(link(s, hostOf(s).replace(/^www\./, ""))); });
+      box.appendChild(src);
+    }
+    document.getElementById("sec-notice").appendChild(box);
+  }
+
+  function renderDomains(r) {
+    var grid = document.getElementById("sec-domains");
+    var annas = (r.active_auto || []).filter(safeUrl);
+    var annasCard = el("div", { "class": "card " + (annas.length ? "ok-top" : "warn") },
+                       [el("h3", { text: "Anna's Archive" })]);
+    if (annas.length) annasCard.appendChild(domainList(annas, "ok", "activo"));
+    else annasCard.appendChild(el("p", { "class": "empty",
+      text: "Ningún dominio funciona. Los que aún responden solo muestran un aviso de cierre o una página aparcada con anuncios, y no se enlazan." }));
+    grid.appendChild(annasCard);
+
+    var rel = r.related_services || {};
+    var manual = r.manual_verify || [];
+    if ((rel.libgen || []).filter(safeUrl).length) {
+      grid.appendChild(el("div", { "class": "card ok-top" },
+        [el("h3", { text: "Libgen" }), domainList(rel.libgen, "ok", "activo")]));
+    }
+    var zl = (rel.zlibrary || []).filter(safeUrl);
+    if (zl.length) {
+      var isManual = function (u) { return manual.indexOf(hostOf(u)) !== -1; };
+      var card = el("div", { "class": "card cf-top" }, [el("h3", { text: "Z-Library" })]);
+      var auto = zl.filter(function (u) { return !isManual(u); });
+      var cf = zl.filter(isManual);
+      if (auto.length) card.appendChild(domainList(auto, "ok", "activo"));
+      if (cf.length) {
+        card.appendChild(domainList(cf, "cf", "Cloudflare"));
+        card.appendChild(el("p", { "class": "note",
+          text: "Los marcados como Cloudflare no se pueden verificar automáticamente: ábrelos en el navegador." }));
+      }
+      grid.appendChild(card);
+    }
+    document.getElementById("reach-note").textContent =
+      "Verificados desde servidores de GitHub (EE. UU.). Tu proveedor o tu país pueden bloquear alguno: prueba otro. " +
+      "Nunca sigas una \"verificación\" que te pida pegar un comando en PowerShell o en la terminal.";
+  }
+
+  function renderTrackers(list) {
+    var box = document.getElementById("sec-trackers");
+    (list || []).forEach(function (u) { box.appendChild(link(u, hostOf(u))); });
+  }
+
+  function renderLibraries(libs) {
+    var grid = document.getElementById("sec-libraries");
+    (libs || []).forEach(function (lib) {
+      var links = el("div", { "class": "links" });
+      (lib.urls || []).forEach(function (u) { links.appendChild(link(u, hostOf(u).replace(/^www\./, ""))); });
+      grid.appendChild(el("div", { "class": "card ok-top" },
+        [el("h3", { text: lib.name || "" }), el("p", { text: lib.content || "" }), links]));
+    });
+  }
+
+  function renderIpfs(cid) {
+    var v1 = v0ToV1(cid);
+    if (!v1) return;
+    document.getElementById("ipfs-cid").textContent = cid;
+    var box = document.getElementById("ipfs-links");
+    box.appendChild(link("https://" + v1 + ".ipfs.inbrowser.link/", "inbrowser.link (recomendado)"));
+    box.appendChild(link("https://ipfs.io/ipfs/" + cid, "ipfs.io"));
+    box.appendChild(link("https://dweb.link/ipfs/" + cid, "dweb.link"));
+  }
+
+  var status = document.getElementById("status");
+  fetch("data/current_report.json", { cache: "no-store" })
+    .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+    .then(function (r) {
+      document.getElementById("generated").textContent = r.timestamp
+        ? "Generado el " + r.timestamp.slice(0, 16).replace("T", " ") + " (UTC) · se actualiza cada 12 h"
+        : "Se actualiza cada 12 h";
+      renderNotice(r.annas_archive_notice);
+      renderDomains(r);
+      renderTrackers(r.status_trackers);
+      renderLibraries(r.legal_libraries);
+      document.getElementById("report").hidden = false;
+      return fetch("data/ipfs_hash.txt", { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.text() : ""; })
+        .then(function (t) { renderIpfs(t.trim()); });
+    })
+    .catch(function (e) {
+      document.getElementById("generated").textContent = "";
+      status.textContent = "No se pudo leer el reporte (" + e.message + "). ";
+      status.appendChild(link(location.href.replace(/[^/]*$/, "") + "data/current_report.json", "Abrir el JSON original"));
+    });
+})();
+</script>
+</body>
+</html>

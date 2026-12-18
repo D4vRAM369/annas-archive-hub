@@ -82,6 +82,7 @@ def render_domains(by_service, manual, lang, shutdown=None):
     t = _T[lang]
     shutdown = shutdown or {}
     host = lambda u: u.replace("https://", "").rstrip("/")
+    link = lambda h: f"[{h}](https://{h}/)"  # clicable en GitHub y en GitHub Pages
 
     def table(title, service, urls):
         active = sorted({host(u) for u in urls})
@@ -89,14 +90,14 @@ def render_domains(by_service, manual, lang, shutdown=None):
             if shutdown.get(service):
                 return f"### {title}\n\n{t['dead']}\n\n"
             return ""  # sin filas no hay tabla (la nota de manual_verify sigue abajo)
-        rows = "".join(f"| {h} | {t['ok']} |\n" for h in active)
+        rows = "".join(f"| {link(h)} | {t['ok']} |\n" for h in active)
         return f"### {title}\n\n| {t['d']} | {t['s']} |\n|--------|--------|\n{rows}\n"
 
     zl = list(by_service.get("zlibrary", []))
     out = table("Anna's Archive", "annas_archive", by_service.get("annas_archive", []))
     out += table(t["libgen"], "libgen", by_service.get("libgen", []))
     out += table(t["zl"], "zlibrary", zl)
-    return out + t["man"].format(m=", ".join(manual)) + "\n" + t["geo"] + "\n"
+    return out + t["man"].format(m=", ".join(link(d) for d in manual)) + "\n" + t["geo"] + "\n"
 
 
 def update_readme_domains(by_service, manual, shutdown=None):
