@@ -50,13 +50,13 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Último Reporte (IPFS — Inmutable)
 
-**CID actual:** `QmSszpAgZ32Qf6wivi2DZiRxEtshfZ92FN7KwEZxVGAnPx`
+**CID actual:** `Qmb14RGCLH4DuW4EvWM7Kk9QcfaxSBN5uUTJiYraZJBdSH`
 
 | Gateway | Enlace |
 |---------|--------|
-| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmSszpAgZ32Qf6wivi2DZiRxEtshfZ92FN7KwEZxVGAnPx) |
-| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmSszpAgZ32Qf6wivi2DZiRxEtshfZ92FN7KwEZxVGAnPx) |
-| inbrowser.link (recommended) | [Abrir reporte](https://bafybeicdoz6cuo5gjrypvkthauuveafb2g2nz7rqgnyddmlck4k2dvs2d4.ipfs.inbrowser.link/) |
+| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/Qmb14RGCLH4DuW4EvWM7Kk9QcfaxSBN5uUTJiYraZJBdSH) |
+| dweb.link | [Abrir reporte](https://dweb.link/ipfs/Qmb14RGCLH4DuW4EvWM7Kk9QcfaxSBN5uUTJiYraZJBdSH) |
+| inbrowser.link (recommended) | [Abrir reporte](https://bafybeif4empviojs4ndgjm5ymnitd4thta76jpvnt56ng2nd3emv5eyufi.ipfs.inbrowser.link/) |
 
 > 🔗 **Enlace permanente, siempre actualizado (sin IPFS):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
