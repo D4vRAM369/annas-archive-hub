@@ -70,11 +70,52 @@ BLOCKED_DOMAINS = [
     "z-lib.qa",
 ]
 
-# URLs de open-slum para rastrear
-OPEN_SLUM_URLS = [
-    "https://open-slum.org",
-    "https://open-slum.pages.dev"
+# ── Apartados fijos del reporte publicado en IPFS ────────────────────────────
+# Viajan en current_report.json, así que siguen accesibles aunque caiga GitHub.
+ANNAS_ARCHIVE_NOTICE = {
+    "status": "shut_down",
+    "date": "2026-12-16",
+    "summary": "Anna's Archive went offline after its volunteer team lost access to its servers "
+               "(suspected enforcement action). Its goodbye note says this will likely be the end "
+               "of Anna's Archive; no return date has been announced.",
+    "scam_warning": "Until a signed announcement appears, treat anyone claiming to speak for "
+                    "Anna's Archive (new 'official' domain, relaunch, donation request) as a fraud.",
+    "lapsed_domains_warning": "Some old Anna's Archive domains now show a parked page with ads "
+                              "('Click here to enter'). Do not click through.",
+    "sources": [
+        "https://en.wikipedia.org/wiki/Anna's_Archive",
+        "https://cybernews.com/privacy/annas-archive-shutdown/",
+        "https://thebookseller.com/news/pirate-site-annas-archive-shut-down",
+        "https://betanews.com/article/annas-archive-shuts-down-server-lockout/",
+    ],
+}
+
+# Páginas de la comunidad que indican qué mirrors funcionan
+STATUS_TRACKERS = ["https://open-slum.org", "https://open-slum.pages.dev"]
+
+# Bibliotecas gratuitas y legales con descarga completa (al menos del dominio público).
+# Se excluyen a propósito servicios solo de préstamo (eBiblio, Libby).
+LEGAL_LIBRARIES = [
+    {"name": "Internet Archive / Open Library",
+     "urls": ["https://archive.org/details/texts", "https://openlibrary.org/"],
+     "content": "Millions of books: free downloads for the public domain, digital lending for the rest"},
+    {"name": "Project Gutenberg", "urls": ["https://www.gutenberg.org/"],
+     "content": "70,000+ public-domain ebooks"},
+    {"name": "Standard Ebooks", "urls": ["https://standardebooks.org/"],
+     "content": "Carefully edited public-domain ebooks"},
+    {"name": "Wikisource", "urls": ["https://wikisource.org/"],
+     "content": "Public-domain texts in many languages"},
+    {"name": "HathiTrust", "urls": ["https://www.hathitrust.org/"],
+     "content": "Digitized academic library collections, full text for the public domain"},
+    {"name": "DOAB / OAPEN", "urls": ["https://www.doabooks.org/", "https://library.oapen.org/"],
+     "content": "Peer-reviewed open-access academic books"},
+    {"name": "arXiv / Unpaywall / CORE",
+     "urls": ["https://arxiv.org/", "https://unpaywall.org/", "https://core.ac.uk/"],
+     "content": "Open-access papers and preprints, and legal free versions of paywalled papers"},
 ]
+
+# URLs de open-slum para rastrear
+OPEN_SLUM_URLS = STATUS_TRACKERS
 # Umbral de votos para verificar un dominio
 VOTE_THRESHOLD = 3
 # Archivos de datos

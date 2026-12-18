@@ -23,7 +23,9 @@ from datetime import datetime
 
 import requests as http
 
-from config.settings import DATA_DIR, IPFS_GATEWAY, IPFS_HASH_FILE
+from config.settings import (
+    ANNAS_ARCHIVE_NOTICE, DATA_DIR, IPFS_GATEWAY, IPFS_HASH_FILE, LEGAL_LIBRARIES, STATUS_TRACKERS,
+)
 
 # Gateways públicos donde el CID será accesible una vez pinneado en Pinata
 PUBLIC_GATEWAYS = [
@@ -139,6 +141,7 @@ class IPFSPublisher:
     def _write_report(self, active_domains, manual_domains, by_service=None, shutdown=None):
         report = {
             "timestamp": datetime.now().isoformat(),
+            "annas_archive_notice": ANNAS_ARCHIVE_NOTICE,
             # active_auto = SOLO Anna's Archive verificado (host o contenido).
             # Otros servicios van aparte para no confundir al lector.
             "active_auto": (by_service or {}).get("annas_archive", active_domains if by_service is None else []),
@@ -151,6 +154,8 @@ class IPFSPublisher:
             "reachability_note": "Dominios verificados desde servidores de GitHub (EE.UU.). "
                                  "Pueden estar bloqueados por tu ISP/país (p. ej. España): prueba otro.",
             "note": "manual_verify requiere abrir en navegador (protección Cloudflare)",
+            "status_trackers": STATUS_TRACKERS,
+            "legal_libraries": LEGAL_LIBRARIES,
         }
         os.makedirs(DATA_DIR, exist_ok=True)
         with open(self.report_file, "w") as f:
