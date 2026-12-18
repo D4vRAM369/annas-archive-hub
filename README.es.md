@@ -50,13 +50,13 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Último Reporte (IPFS — Inmutable)
 
-**CID actual:** `QmXM6W81dLHihgbYgQeym2iy7vbam92tiUaV9CZrTbs8Qf`
+**CID actual:** `QmdDRyYy4b3npQYWUicHBEsv57fdgKCDecZESu7JzZoumu`
 
 | Gateway | Enlace |
 |---------|--------|
-| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmXM6W81dLHihgbYgQeym2iy7vbam92tiUaV9CZrTbs8Qf) |
-| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmXM6W81dLHihgbYgQeym2iy7vbam92tiUaV9CZrTbs8Qf) |
-| inbrowser.link (recommended) | [Abrir reporte](https://bafybeief2zmnidkfgckmrxzqkdtga56czqutbcy6c77qi5gy2hz2275qza.ipfs.inbrowser.link/) |
+| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmdDRyYy4b3npQYWUicHBEsv57fdgKCDecZESu7JzZoumu) |
+| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmdDRyYy4b3npQYWUicHBEsv57fdgKCDecZESu7JzZoumu) |
+| inbrowser.link (recommended) | [Abrir reporte](https://bafybeig5axlrnlmrgxkziorwzs73hxyfg5tu6ukxcxwva5gj7g4a5z4grq.ipfs.inbrowser.link/) |
 
 > 🌐 **Reporte web legible, con enlaces clicables:** [https://d4vram369.github.io/annas-archive-hub/report.html](https://d4vram369.github.io/annas-archive-hub/report.html)
 >
@@ -77,12 +77,12 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 | Dominio | Estado |
 |--------|--------|
-| libgen.bz | ✅ Activo |
-| libgen.gl | ✅ Activo |
-| libgen.la | ✅ Activo |
-| libgen.vg | ✅ Activo |
+| [libgen.bz](https://libgen.bz/) | ✅ Activo |
+| [libgen.gl](https://libgen.gl/) | ✅ Activo |
+| [libgen.la](https://libgen.la/) | ✅ Activo |
+| [libgen.vg](https://libgen.vg/) | ✅ Activo |
 
-> ⚠️ Los espejos de Z-Library z-lib.gl, go-to-library.sk, z-lib.gd, z-library.sk, 1lib.sk requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).
+> ⚠️ Los espejos de Z-Library [z-lib.gl](https://z-lib.gl/), [go-to-library.sk](https://go-to-library.sk/), [z-lib.gd](https://z-lib.gd/), [z-library.sk](https://z-library.sk/), [1lib.sk](https://1lib.sk/) requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).
 > 🌍 Los dominios se verifican desde servidores de GitHub (EE.UU.). Tu ISP/país puede bloquear alguno (p. ej. `.gd`/`.li` en España): prueba otro.
 <!-- DOMAINS:END -->
 
