@@ -52,13 +52,13 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Latest Report (IPFS — Immutable)
 
-**Current CID:** `QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf`
+**Current CID:** `QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF`
 
 | Gateway | Link |
 |---------|------|
-| ipfs.io | [Open report](https://ipfs.io/ipfs/QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf) |
-| dweb.link | [Open report](https://dweb.link/ipfs/QmfN2jS2HH7EwC7xMD7eSti4a3DKBF3JvN5xZaCkm2wVAf) |
-| inbrowser.link (recommended) | [Open report](https://bafybeih46euo3tr3ulbnzevadqf4rqqjptgg5nkh7p7xaqddve32zrtima.ipfs.inbrowser.link/) |
+| ipfs.io | [Open report](https://ipfs.io/ipfs/QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF) |
+| dweb.link | [Open report](https://dweb.link/ipfs/QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF) |
+| inbrowser.link (recommended) | [Open report](https://bafybeiacc5da247r7c5idl3rny6jkefxaerhjlhko6l3tw2stq6xf3en5q.ipfs.inbrowser.link/) |
 
 > 🔗 **Permanent link, always current (no IPFS needed):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
@@ -79,6 +79,7 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 |--------|--------|
 | libgen.bz | ✅ Active |
 | libgen.gl | ✅ Active |
+| libgen.la | ✅ Active |
 | libgen.vg | ✅ Active |
 
 > ⚠️ Z-Library mirrors z-lib.gl, go-to-library.sk, z-lib.gd, z-library.sk, 1lib.sk require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).
