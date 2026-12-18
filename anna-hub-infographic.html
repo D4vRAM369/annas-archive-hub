@@ -378,6 +378,14 @@
   .sub-h { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; color: var(--text-dim); text-transform: uppercase; margin: 12px 0 4px; }
   .sub-h:first-of-type { margin-top: 0; }
 
+  /* ── Selector de idioma ── */
+  #lang-toggle {
+    align-self: flex-start;
+    background: var(--bg2); color: var(--text); border: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px; padding: 4px 10px; cursor: pointer;
+  }
+  #lang-toggle:hover { border-color: var(--blue); }
+
   /* responsive */
   @media (max-width: 700px) {
     .pipeline { grid-template-columns: 1fr 1fr; }
@@ -404,57 +412,58 @@
 ╚══╝╚╝╚═╝╚═══╝╚══╝</div>
   <div class="titles">
     <h1>Anna's Archive Hub</h1>
-    <div class="subtitle">// cómo funcionan la rotación de dominios y el auto-descubrimiento</div>
+    <div class="subtitle" data-i18n="k1">// cómo funcionan la rotación de dominios y el auto-descubrimiento</div>
   </div>
+  <button id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
 </header>
 
 <!-- ── AVISO: CIERRE DE ANNA'S ARCHIVE ── -->
 <section class="shutdown-notice" role="alert">
-  <h2>⚰️ ANNA'S ARCHIVE HA CERRADO — 16 de diciembre de 2026</h2>
-  <p>Anna's Archive quedó fuera de línea después de que su equipo de voluntarios perdiera el acceso a sus servidores, algo que atribuyen a una posible acción judicial o policial. Su nota de despedida dice que <em>"probablemente este sea el final de Anna's Archive"</em>, y no hay fecha anunciada de vuelta. Según los operadores, la mayor parte de la colección está respaldada por voluntarios.</p>
+  <h2 data-i18n="k2">⚰️ ANNA'S ARCHIVE HA CERRADO — 16 de diciembre de 2026</h2>
+  <p data-i18n="k3">Anna's Archive quedó fuera de línea después de que su equipo de voluntarios perdiera el acceso a sus servidores, algo que atribuyen a una posible acción judicial o policial. Su nota de despedida dice que <em>"probablemente este sea el final de Anna's Archive"</em>, y no hay fecha anunciada de vuelta. Según los operadores, la mayor parte de la colección está respaldada por voluntarios.</p>
   <ul>
-    <li>🚨 <strong>Estafas:</strong> mientras no aparezca un anuncio firmado, cualquiera que diga hablar en nombre de Anna's Archive (un "nuevo dominio oficial", un relanzamiento, una petición de donaciones) es un fraude.</li>
-    <li>⚠️ <strong>Dominios caducados:</strong> algunos dominios antiguos muestran ahora una página aparcada con publicidad ("Click here to enter"). No hagas clic. El hub los detecta y no los lista.</li>
-    <li>📚 <strong>Dónde buscar ahora:</strong> mira el <a href="#alternativas">apartado 07</a>.</li>
+    <li data-i18n="k4">🚨 <strong>Estafas:</strong> mientras no aparezca un anuncio firmado, cualquiera que diga hablar en nombre de Anna's Archive (un "nuevo dominio oficial", un relanzamiento, una petición de donaciones) es un fraude.</li>
+    <li data-i18n="k5">⚠️ <strong>Dominios caducados:</strong> algunos dominios antiguos muestran ahora una página aparcada con publicidad ("Click here to enter"). No hagas clic. El hub los detecta y no los lista.</li>
+    <li data-i18n="k6">📚 <strong>Dónde buscar ahora:</strong> mira el <a href="#alternativas">apartado 07</a>.</li>
   </ul>
-  <p class="sources">Fuentes: <a href="https://en.wikipedia.org/wiki/Anna's_Archive">Wikipedia</a> · <a href="https://cybernews.com/privacy/annas-archive-shutdown/">Cybernews</a> · <a href="https://thebookseller.com/news/pirate-site-annas-archive-shut-down">The Bookseller</a> · <a href="https://betanews.com/article/annas-archive-shuts-down-server-lockout/">BetaNews</a></p>
+  <p class="sources"><span data-i18n="k7">Fuentes:</span> <a href="https://en.wikipedia.org/wiki/Anna's_Archive">Wikipedia</a> · <a href="https://cybernews.com/privacy/annas-archive-shutdown/">Cybernews</a> · <a href="https://thebookseller.com/news/pirate-site-annas-archive-shut-down">The Bookseller</a> · <a href="https://betanews.com/article/annas-archive-shuts-down-server-lockout/">BetaNews</a></p>
 </section>
 
 <!-- ── 1. PIPELINE OVERVIEW ── -->
-<div class="section-title">01 — pipeline completo</div>
+<div class="section-title" data-i18n="k8">01 — pipeline completo</div>
 <div class="pipeline">
   <div class="pipeline-step">
-    <div class="step-num">PASO 1</div>
+    <div class="step-num" data-i18n="k9">PASO 1</div>
     <span class="step-icon">🕷️</span>
-    <div class="step-title">Rastreo</div>
-    <div class="step-desc">open-slum.org se monitorea automáticamente. Se extraen todos los dominios candidatos de su página.</div>
+    <div class="step-title" data-i18n="k13">Rastreo</div>
+    <div class="step-desc" data-i18n="k14">open-slum.org se monitorea automáticamente. Se extraen todos los dominios candidatos de su página.</div>
     <span class="step-tag tag-amber">open-slum.org</span>
   </div>
   <div class="pipeline-step">
-    <div class="step-num">PASO 2</div>
+    <div class="step-num" data-i18n="k10">PASO 2</div>
     <span class="step-icon">🔬</span>
-    <div class="step-title">Verificación</div>
-    <div class="step-desc">Cada dominio se prueba con curl_cffi (impersonando Chrome). Se distingue activo / Cloudflare / caído.</div>
+    <div class="step-title" data-i18n="k15">Verificación</div>
+    <div class="step-desc" data-i18n="k16">Cada dominio se prueba con curl_cffi (impersonando Chrome). Se distingue activo / Cloudflare / caído.</div>
     <span class="step-tag tag-green">auto + manual</span>
   </div>
   <div class="pipeline-step">
-    <div class="step-num">PASO 3</div>
+    <div class="step-num" data-i18n="k11">PASO 3</div>
     <span class="step-icon">🗳️</span>
-    <div class="step-title">Votación</div>
-    <div class="step-desc">La comunidad vota dominios dudosos. Al llegar a 3 votos, el dominio se marca como verificado.</div>
-    <span class="step-tag tag-blue">umbral: 3 votos</span>
+    <div class="step-title" data-i18n="k17">Votación</div>
+    <div class="step-desc" data-i18n="k18">La comunidad vota dominios dudosos. Al llegar a 3 votos, el dominio se marca como verificado.</div>
+    <span class="step-tag tag-blue" data-i18n="k19">umbral: 3 votos</span>
   </div>
   <div class="pipeline-step">
-    <div class="step-num">PASO 4</div>
+    <div class="step-num" data-i18n="k12">PASO 4</div>
     <span class="step-icon">📡</span>
     <div class="step-title">IPFS</div>
-    <div class="step-desc">El reporte se publica en IPFS. El hash es inmutable. Funciona sin servidor propio.</div>
-    <span class="step-tag tag-amber">hash permanente</span>
+    <div class="step-desc" data-i18n="k20">El reporte se publica en IPFS. El hash es inmutable. Funciona sin servidor propio.</div>
+    <span class="step-tag tag-amber" data-i18n="k21">hash permanente</span>
   </div>
 </div>
 
 <!-- ── 2. FLOW GRAPH ── -->
-<div class="section-title">02 — grafo de flujo: cómo rotan los dominios</div>
+<div class="section-title" data-i18n="k22">02 — grafo de flujo: cómo rotan los dominios</div>
 <div class="graph-container">
   <svg class="graph-svg" viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -476,13 +485,13 @@
     <!-- open-slum -->
     <rect x="10" y="190" width="130" height="52" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
     <text x="75" y="210" text-anchor="middle" fill="#d29922" font-family="monospace" font-size="10" font-weight="bold">OPEN-SLUM.ORG</text>
-    <text x="75" y="226" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">monitor de salud</text>
+    <text x="75" y="226" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k23">monitor de salud</text>
     <text x="75" y="238" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">open-slum.pages.dev</text>
 
     <!-- Crawler -->
     <rect x="200" y="190" width="120" height="52" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
     <text x="260" y="210" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="10" font-weight="bold">CRAWLER</text>
-    <text x="260" y="226" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">extrae candidatos</text>
+    <text x="260" y="226" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k24">extrae candidatos</text>
     <text x="260" y="238" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">regex + hrefs</text>
 
     <!-- DomainTester -->
@@ -493,50 +502,50 @@
 
     <!-- ACTIVO -->
     <rect x="570" y="60" width="110" height="58" fill="#1a4a25" stroke="#3fb950" stroke-width="1.5"/>
-    <text x="625" y="80" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="10" font-weight="bold">✅ ACTIVO</text>
+    <text x="625" y="80" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="10" font-weight="bold" data-i18n="k25">✅ ACTIVO</text>
     <text x="625" y="96" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">HTTP 2xx/3xx</text>
-    <text x="625" y="108" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">+ buscador real</text>
+    <text x="625" y="108" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k26">+ buscador real</text>
 
     <!-- CLOUDFLARE -->
     <rect x="570" y="160" width="110" height="58" fill="#3d2e0a" stroke="#d29922" stroke-width="1.5"/>
     <text x="625" y="180" text-anchor="middle" fill="#d29922" font-family="monospace" font-size="10" font-weight="bold">⚠️ CLOUDFLARE</text>
-    <text x="625" y="196" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">verificación manual</text>
-    <text x="625" y="208" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">en navegador</text>
+    <text x="625" y="196" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k27">verificación manual</text>
+    <text x="625" y="208" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k28">en navegador</text>
 
     <!-- CAÍDO -->
     <rect x="570" y="260" width="110" height="58" fill="#3b1219" stroke="#f85149" stroke-width="1.5"/>
-    <text x="625" y="280" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="10" font-weight="bold">❌ CAÍDO</text>
+    <text x="625" y="280" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="10" font-weight="bold" data-i18n="k29">❌ CAÍDO</text>
     <text x="625" y="296" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">timeout / error</text>
-    <text x="625" y="308" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">se descarta</text>
+    <text x="625" y="308" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k30">se descarta</text>
 
     <!-- NO FUNCIONA: responde pero no es la biblioteca (cierre / dominio aparcado) -->
     <rect x="570" y="336" width="110" height="58" fill="#3b1219" stroke="#f85149" stroke-width="1.5" stroke-dasharray="5,3"/>
-    <text x="625" y="356" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="10" font-weight="bold">⛔ NO FUNCIONA</text>
-    <text x="625" y="372" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">aviso de cierre /</text>
-    <text x="625" y="384" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">dominio aparcado</text>
+    <text x="625" y="356" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="10" font-weight="bold" data-i18n="k31">⛔ NO FUNCIONA</text>
+    <text x="625" y="372" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k32">aviso de cierre /</text>
+    <text x="625" y="384" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k33">dominio aparcado</text>
 
     <!-- Voter -->
     <rect x="375" y="280" width="140" height="52" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
     <text x="445" y="300" text-anchor="middle" fill="#bc8cff" font-family="monospace" font-size="10" font-weight="bold">VOTER</text>
-    <text x="445" y="316" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">propuesta → votación</text>
-    <text x="445" y="328" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">umbral: 3 votos</text>
+    <text x="445" y="316" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k34">propuesta → votación</text>
+    <text x="445" y="328" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k19">umbral: 3 votos</text>
 
     <!-- IPFS Publisher -->
     <rect x="740" y="120" width="140" height="52" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
     <text x="810" y="140" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="10" font-weight="bold">IPFS PUBLISHER</text>
     <text x="810" y="156" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">current_report.json</text>
-    <text x="810" y="168" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">hash inmutable</text>
+    <text x="810" y="168" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k35">hash inmutable</text>
 
     <!-- Hash distribuido -->
     <rect x="740" y="230" width="140" height="52" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
-    <text x="810" y="250" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="10" font-weight="bold">DISTRIBUICIÓN</text>
-    <text x="810" y="266" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">QR / pendrive</text>
+    <text x="810" y="250" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="10" font-weight="bold" data-i18n="k36">DISTRIBUICIÓN</text>
+    <text x="810" y="266" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k37">QR / pendrive</text>
     <text x="810" y="278" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">GitHub / cron</text>
 
     <!-- CRON -->
     <rect x="375" y="400" width="140" height="44" fill="#161b22" stroke="#30363d" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="445" y="420" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="10">⏱ CRON (cada 12h)</text>
-    <text x="445" y="436" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">automatización opcional</text>
+    <text x="445" y="420" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="10" data-i18n="k38">⏱ CRON (cada 12h)</text>
+    <text x="445" y="436" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k39">automatización opcional</text>
 
     <!-- ── EDGES ── -->
     <!-- open-slum → crawler -->
@@ -556,18 +565,18 @@
 
     <!-- domain tester → NO FUNCIONA -->
     <line x1="515" y1="180" x2="568" y2="352" stroke="#f85149" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#arrow-red)"/>
-    <text x="625" y="408" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="9">↑ 200 sin buscador</text>
+    <text x="625" y="408" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="9" data-i18n="k40">↑ 200 sin buscador</text>
 
     <!-- crawler → voter (nuevos candidatos propuestos) -->
     <line x1="320" y1="225" x2="373" y2="295" stroke="#bc8cff" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
-    <text x="338" y="268" fill="#bc8cff" font-family="monospace" font-size="9">propone</text>
+    <text x="338" y="268" fill="#bc8cff" font-family="monospace" font-size="9" data-i18n="k41">propone</text>
 
     <!-- CLOUDFLARE → voter -->
     <line x1="625" y1="208" x2="517" y2="285" stroke="#d29922" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
 
     <!-- voter → domain tester (verificados) -->
     <path d="M445,280 L445,240 L375,200" stroke="#bc8cff" stroke-width="1" stroke-dasharray="3,2" fill="none" marker-end="url(#arrow)"/>
-    <text x="390" y="255" fill="#bc8cff" font-family="monospace" font-size="9">verificados</text>
+    <text x="390" y="255" fill="#bc8cff" font-family="monospace" font-size="9" data-i18n="k42">verificados</text>
 
     <!-- ACTIVO → IPFS -->
     <line x1="680" y1="90" x2="738" y2="140" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrow-green)"/>
@@ -577,221 +586,358 @@
 
     <!-- cron → crawler (loop) -->
     <path d="M375,422 L200,422 L200,244" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow)"/>
-    <text x="215" y="418" fill="#8b949e" font-family="monospace" font-size="9">re-ejecuta</text>
+    <text x="215" y="418" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k43">re-ejecuta</text>
 
     <!-- Labels en ejes -->
-    <text x="165" y="208" fill="#8b949e" font-family="monospace" font-size="9">extrae</text>
-    <text x="328" y="180" fill="#8b949e" font-family="monospace" font-size="9">prueba</text>
+    <text x="165" y="208" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k44">extrae</text>
+    <text x="328" y="180" fill="#8b949e" font-family="monospace" font-size="9" data-i18n="k45">prueba</text>
     <text x="527" y="128" fill="#3fb950" font-family="monospace" font-size="9">200 ok</text>
     <text x="527" y="172" fill="#d29922" font-family="monospace" font-size="9">503/cf</text>
     <text x="527" y="230" fill="#f85149" font-family="monospace" font-size="9">timeout</text>
-    <text x="695" y="118" fill="#3fb950" font-family="monospace" font-size="9">publica</text>
+    <text x="695" y="118" fill="#3fb950" font-family="monospace" font-size="9" data-i18n="k46">publica</text>
   </svg>
 </div>
 
 <!-- ── 3. ROTACIÓN DE DOMINIOS ── -->
-<div class="section-title">03 — cómo rota un dominio: ciclo de vida</div>
+<div class="section-title" data-i18n="k47">03 — cómo rota un dominio: ciclo de vida</div>
 <div class="timeline">
   <div class="tl-item blue">
-    <div class="tl-time">FASE 0 — descubrimiento</div>
-    <div class="tl-title">open-slum detecta un nuevo dominio</div>
-    <div class="tl-desc">El monitor de salud de open-slum.org añade el dominio a su lista. El crawler lo detecta en la siguiente ejecución (cada 12h con cron, o manualmente).</div>
+    <div class="tl-time" data-i18n="k48">FASE 0 — descubrimiento</div>
+    <div class="tl-title" data-i18n="k49">open-slum detecta un nuevo dominio</div>
+    <div class="tl-desc" data-i18n="k50">El monitor de salud de open-slum.org añade el dominio a su lista. El crawler lo detecta en la siguiente ejecución (cada 12h con cron, o manualmente).</div>
   </div>
   <div class="tl-item green">
-    <div class="tl-time">FASE 1 — verificación automática</div>
-    <div class="tl-title">DomainTester confirma que responde</div>
-    <div class="tl-desc">curl_cffi impersona Chrome 120 y hace GET al dominio. Si devuelve HTTP 2xx/3xx <strong>y</strong> la página tiene el buscador real (enlaces a <code>/search</code> o <code>/md5/</code>) → se añade al reporte como <code>active_auto</code>.</div>
+    <div class="tl-time" data-i18n="k51">FASE 1 — verificación automática</div>
+    <div class="tl-title" data-i18n="k52">DomainTester confirma que responde</div>
+    <div class="tl-desc" data-i18n="k53">curl_cffi impersona Chrome 120 y hace GET al dominio. Si devuelve HTTP 2xx/3xx <strong>y</strong> la página tiene el buscador real (enlaces a <code>/search</code> o <code>/md5/</code>) → se añade al reporte como <code>active_auto</code>.</div>
   </div>
   <div class="tl-item amber">
-    <div class="tl-time">FASE 2 — zona gris (Cloudflare)</div>
-    <div class="tl-title">El dominio devuelve 503 o página de verificación</div>
-    <div class="tl-desc">Se mueve a <code>manual_verify</code>. Cualquier usuario puede abrirlo en el navegador y votarlo. Con 3 votos → pasa a verificado.</div>
+    <div class="tl-time" data-i18n="k54">FASE 2 — zona gris (Cloudflare)</div>
+    <div class="tl-title" data-i18n="k55">El dominio devuelve 503 o página de verificación</div>
+    <div class="tl-desc" data-i18n="k56">Se mueve a <code>manual_verify</code>. Cualquier usuario puede abrirlo en el navegador y votarlo. Con 3 votos → pasa a verificado.</div>
   </div>
   <div class="tl-item green">
-    <div class="tl-time">FASE 3 — activo y publicado</div>
-    <div class="tl-title">El dominio aparece en el reporte IPFS</div>
-    <div class="tl-desc">El reporte <code>current_report.json</code> se sube a IPFS. El hash se guarda en <code>ipfs_hash.txt</code> y se comparte por QR / pendrive / GitHub.</div>
+    <div class="tl-time" data-i18n="k57">FASE 3 — activo y publicado</div>
+    <div class="tl-title" data-i18n="k58">El dominio aparece en el reporte IPFS</div>
+    <div class="tl-desc" data-i18n="k59">El reporte <code>current_report.json</code> se sube a IPFS. El hash se guarda en <code>ipfs_hash.txt</code> y se comparte por QR / pendrive / GitHub.</div>
   </div>
   <div class="tl-item red">
-    <div class="tl-time">FASE 4 — caída del dominio</div>
-    <div class="tl-title">El dominio deja de responder</div>
-    <div class="tl-desc">En la siguiente ejecución del cron, el tester marca el dominio como inactivo. Se excluye del reporte. El nuevo hash IPFS ya no lo incluye.</div>
+    <div class="tl-time" data-i18n="k60">FASE 4 — caída del dominio</div>
+    <div class="tl-title" data-i18n="k61">El dominio deja de responder</div>
+    <div class="tl-desc" data-i18n="k62">En la siguiente ejecución del cron, el tester marca el dominio como inactivo. Se excluye del reporte. El nuevo hash IPFS ya no lo incluye.</div>
   </div>
   <div class="tl-item red">
-    <div class="tl-time">FASE 4b — responde, pero ya no es la biblioteca</div>
-    <div class="tl-title">Aviso de cierre o dominio aparcado con anuncios</div>
-    <div class="tl-desc">Es lo que pasó tras el cierre de Anna's Archive: varios dominios siguen devolviendo HTTP 200, pero con una despedida o con una página de publicidad. Como no hay buscador, el tester los manda a <code>not_working</code>. No se listan en el README, para no enviar a nadie a anuncios.</div>
+    <div class="tl-time" data-i18n="k63">FASE 4b — responde, pero ya no es la biblioteca</div>
+    <div class="tl-title" data-i18n="k64">Aviso de cierre o dominio aparcado con anuncios</div>
+    <div class="tl-desc" data-i18n="k65">Es lo que pasó tras el cierre de Anna's Archive: varios dominios siguen devolviendo HTTP 200, pero con una despedida o con una página de publicidad. Como no hay buscador, el tester los manda a <code>not_working</code>. No se listan en el README, para no enviar a nadie a anuncios.</div>
   </div>
   <div class="tl-item blue">
-    <div class="tl-time">FASE 5 — reemplazo preventivo</div>
-    <div class="tl-title">Nuevos dominios ya están en cola antes de la caída</div>
-    <div class="tl-desc">El crawler ejecuta constantemente. Cuando open-slum añade un nuevo dominio (anticipándose a una caída), el sistema ya lo tiene verificado y en el reporte para el momento en que el anterior falle.</div>
+    <div class="tl-time" data-i18n="k66">FASE 5 — reemplazo preventivo</div>
+    <div class="tl-title" data-i18n="k67">Nuevos dominios ya están en cola antes de la caída</div>
+    <div class="tl-desc" data-i18n="k68">El crawler ejecuta constantemente. Cuando open-slum añade un nuevo dominio (anticipándose a una caída), el sistema ya lo tiene verificado y en el reporte para el momento en que el anterior falle.</div>
   </div>
 </div>
 
 <!-- ── 4. ESTADO ACTUAL DE DOMINIOS ── -->
-<div class="section-title">04 — estado actual de dominios</div>
+<div class="section-title" data-i18n="k69">04 — estado actual de dominios</div>
 <div class="rotation-grid">
   <div class="rotation-card">
-    <h3 style="color: var(--red)">⛔ ANNA'S ARCHIVE — CERRADO</h3>
+    <h3 style="color: var(--red)" data-i18n="k70">⛔ ANNA'S ARCHIVE — CERRADO</h3>
     <div class="domain-row">
       <span class="status-dot dot-red"></span>
-      <span class="domain-name">ningún dominio funciona</span>
-      <span class="domain-status">desde 16-12-2026</span>
+      <span class="domain-name" data-i18n="k71">ningún dominio funciona</span>
+      <span class="domain-status" data-i18n="k72">desde 16-12-2026</span>
     </div>
-    <p class="card-note">Los dominios que aún responden solo muestran un aviso de cierre o una página aparcada con anuncios. El hub los descarta (<code>not_working</code>) y no los enlaza.</p>
+    <p class="card-note" data-i18n="k73">Los dominios que aún responden solo muestran un aviso de cierre o una página aparcada con anuncios. El hub los descarta (<code>not_working</code>) y no los enlaza.</p>
   </div>
   <div class="rotation-card">
-    <h3 style="color: var(--green)">✅ SERVICIOS RELACIONADOS</h3>
-    <div class="sub-h">Libgen · auto-verificados</div>
+    <h3 style="color: var(--green)" data-i18n="k74">✅ SERVICIOS RELACIONADOS</h3>
+    <div class="sub-h" data-i18n="k75">Libgen · auto-verificados</div>
     <div class="domain-row"><span class="status-dot dot-green"></span><span class="domain-name">libgen.bz</span><span class="domain-status">HTTP 200 · auto</span></div>
     <div class="domain-row"><span class="status-dot dot-green"></span><span class="domain-name">libgen.gl</span><span class="domain-status">HTTP 200 · auto</span></div>
     <div class="domain-row"><span class="status-dot dot-green"></span><span class="domain-name">libgen.vg</span><span class="domain-status">HTTP 200 · auto</span></div>
-    <div class="sub-h">Z-Library · verificación manual (Cloudflare)</div>
-    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">z-lib.gl</span><span class="domain-status">CF · navegador</span></div>
-    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">go-to-library.sk</span><span class="domain-status">CF · navegador</span></div>
-    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">z-lib.gd</span><span class="domain-status">CF · navegador</span></div>
-    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">z-library.sk</span><span class="domain-status">CF · navegador</span></div>
-    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">1lib.sk</span><span class="domain-status">CF · navegador</span></div>
+    <div class="sub-h" data-i18n="k76">Z-Library · verificación manual (Cloudflare)</div>
+    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">z-lib.gl</span><span class="domain-status" data-i18n="k77">CF · navegador</span></div>
+    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">go-to-library.sk</span><span class="domain-status" data-i18n="k77">CF · navegador</span></div>
+    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">z-lib.gd</span><span class="domain-status" data-i18n="k77">CF · navegador</span></div>
+    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">z-library.sk</span><span class="domain-status" data-i18n="k77">CF · navegador</span></div>
+    <div class="domain-row"><span class="status-dot dot-amber"></span><span class="domain-name">1lib.sk</span><span class="domain-status" data-i18n="k77">CF · navegador</span></div>
   </div>
 </div>
-<p class="card-note" style="margin: -36px 0 48px">Foto fija del 18-12-2026. El estado en vivo, actualizado cada 12 h, está en el <a href="https://github.com/D4vRAM369/annas-archive-hub#readme">README</a> y en el <a href="https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json">reporte</a>.</p>
+<p class="card-note" style="margin: -36px 0 48px" data-i18n="k78">Foto fija del 18-12-2026. El estado en vivo, actualizado cada 12 h, está en el <a href="https://github.com/D4vRAM369/annas-archive-hub#readme">README</a> y en el <a href="https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json">reporte</a>.</p>
 
 <!-- ── 5. IPFS ── -->
-<div class="section-title">05 — por qué IPFS hace el sistema resiliente</div>
+<div class="section-title" data-i18n="k79">05 — por qué IPFS hace el sistema resiliente</div>
 <div class="ipfs-grid">
   <div class="ipfs-explain">
     <div class="ipfs-prop">
       <span class="prop-icon">🔒</span>
       <div class="prop-text">
-        <h4>Inmutabilidad</h4>
-        <p>El hash identifica el contenido, no una URL. Si el contenido no cambia, el hash no cambia. Nadie puede modificar el reporte sin que el hash cambie.</p>
+        <h4 data-i18n="k80">Inmutabilidad</h4>
+        <p data-i18n="k81">El hash identifica el contenido, no una URL. Si el contenido no cambia, el hash no cambia. Nadie puede modificar el reporte sin que el hash cambie.</p>
       </div>
     </div>
     <div class="ipfs-prop">
       <span class="prop-icon">🌐</span>
       <div class="prop-text">
-        <h4>Sin servidor propio</h4>
-        <p>Cualquier nodo IPFS de la red puede servir el archivo. No necesitas VPS ni hosting. El sistema funciona aunque tu ordenador esté apagado.</p>
+        <h4 data-i18n="k82">Sin servidor propio</h4>
+        <p data-i18n="k83">Cualquier nodo IPFS de la red puede servir el archivo. No necesitas VPS ni hosting. El sistema funciona aunque tu ordenador esté apagado.</p>
       </div>
     </div>
     <div class="ipfs-prop">
       <span class="prop-icon">📦</span>
       <div class="prop-text">
-        <h4>Distribución offline</h4>
-        <p>El QR apunta al hash IPFS. Cualquiera con el QR puede acceder al reporte desde un gateway público (ipfs.io, dweb.link) sin instalar nada.</p>
+        <h4 data-i18n="k84">Distribución offline</h4>
+        <p data-i18n="k85">El QR apunta al hash IPFS. Cualquiera con el QR puede acceder al reporte desde un gateway público (ipfs.io, dweb.link) sin instalar nada.</p>
       </div>
     </div>
     <div class="ipfs-prop">
       <span class="prop-icon">🔄</span>
       <div class="prop-text">
-        <h4>Historial perpetuo</h4>
-        <p>Cada publicación genera un hash diferente. El hash anterior sigue siendo accesible. Puedes comparar qué dominios estaban activos en cada fecha.</p>
+        <h4 data-i18n="k86">Historial perpetuo</h4>
+        <p data-i18n="k87">Cada publicación genera un hash diferente. El hash anterior sigue siendo accesible. Puedes comparar qué dominios estaban activos en cada fecha.</p>
       </div>
     </div>
   </div>
   <div class="ipfs-hash">
-    <div class="hash-label">último reporte</div>
-    <a class="report-link" id="report-web" href="https://d4vram369.github.io/annas-archive-hub/report.html">🌐 Ver el reporte (web) →</a>
-    <p class="card-note" id="report-date">Siempre el más reciente. No necesita IPFS.</p>
+    <div class="hash-label" data-i18n="k88">último reporte</div>
+    <a class="report-link" id="report-web" href="https://d4vram369.github.io/annas-archive-hub/report.html" data-i18n="k89">🌐 Ver el reporte (web) →</a>
+    <p class="card-note" id="report-date" data-i18n="k90">Siempre el más reciente. No necesita IPFS.</p>
     <br>
-    <div class="hash-label">copia en IPFS (respaldo)</div>
+    <div class="hash-label" data-i18n="k91">copia en IPFS (respaldo)</div>
     <div class="gw-links">
-      <a id="gw-inbrowser" href="https://bafybeiacc5da247r7c5idl3rny6jkefxaerhjlhko6l3tw2stq6xf3en5q.ipfs.inbrowser.link/">inbrowser.link (recomendado) →</a>
+      <a id="gw-inbrowser" href="https://bafybeiacc5da247r7c5idl3rny6jkefxaerhjlhko6l3tw2stq6xf3en5q.ipfs.inbrowser.link/" data-i18n="k92">inbrowser.link (recomendado) →</a>
       <a id="gw-ipfsio" href="https://ipfs.io/ipfs/QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF">ipfs.io →</a>
       <a id="gw-dweb" href="https://dweb.link/ipfs/QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF">dweb.link →</a>
     </div>
     <br>
     <div class="hash-label">CID</div>
     <div class="hash-value" id="cid-value">QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF</div>
-    <p class="card-note" id="cid-note">Cambia cada 12 h; si esta página no puede leer el vigente, se muestra el del 18-12-2026. El vigente está en <a href="https://d4vram369.github.io/annas-archive-hub/data/ipfs_hash.txt">ipfs_hash.txt</a>. Además de los dominios, el reporte incluye el aviso de cierre y las bibliotecas legales.</p>
+    <p class="card-note" id="cid-note" data-i18n="k93">Cambia cada 12 h; si esta página no puede leer el vigente, se muestra el del 18-12-2026. El vigente está en <a href="https://d4vram369.github.io/annas-archive-hub/data/ipfs_hash.txt">ipfs_hash.txt</a>. Además de los dominios, el reporte incluye el aviso de cierre y las bibliotecas legales.</p>
   </div>
 </div>
 
 <!-- ── 6. CÓMO EJECUTARLO ── -->
-<div class="section-title">06 — cómo ejecutarlo tú mismo</div>
+<div class="section-title" data-i18n="k94">06 — cómo ejecutarlo tú mismo</div>
 <div class="code-block">
-<span class="comment"># Instalar dependencias</span>
+<span class="comment" data-i18n="k95"># Instalar dependencias</span>
 pip install curl_cffi cloudscraper requests qrcode[pil]
 
-<span class="comment"># Modo interactivo (menú completo)</span>
+<span class="comment" data-i18n="k96"># Modo interactivo (menú completo)</span>
 python main.py
 
-<span class="comment"># Modo automático (ideal para cron)</span>
+<span class="comment" data-i18n="k97"># Modo automático (ideal para cron)</span>
 python run.py
 
-<span class="comment"># Automatizar con cron (cada 12 horas)</span>
+<span class="comment" data-i18n="k98"># Automatizar con cron (cada 12 horas)</span>
 crontab -e
-<span class="str">0 */12 * * * cd /ruta/al/proyecto &amp;&amp; python run.py >> logs/cron.log 2>&1</span>
+<span class="str" data-i18n="k99">0 */12 * * * cd /ruta/al/proyecto &amp;&amp; python run.py >> logs/cron.log 2>&1</span>
 
-<span class="comment"># Ver el último reporte en IPFS (necesita daemon corriendo)</span>
+<span class="comment" data-i18n="k100"># Ver el último reporte en IPFS (necesita daemon corriendo)</span>
 ipfs cat <span class="str">$(curl -s https://d4vram369.github.io/annas-archive-hub/data/ipfs_hash.txt)</span>
 
-<span class="comment"># O sin IPFS: el mismo reporte en la web, siempre actualizado</span>
+<span class="comment" data-i18n="k101"># O sin IPFS: el mismo reporte en la web, siempre actualizado</span>
 <span class="str">curl -s https://d4vram369.github.io/annas-archive-hub/data/current_report.json</span>
 </div>
 
 <!-- ── 7. DÓNDE BUSCAR AHORA ── -->
-<div class="section-title" id="alternativas">07 — dónde buscar ahora</div>
+<div class="section-title" id="alternativas" data-i18n="k102">07 — dónde buscar ahora</div>
 <div class="alt-grid">
   <div class="alt-card tracked">
-    <h4>Z-Library y Libgen</h4>
-    <p>Siguen rastreados por este hub. Sus dominios cambian a menudo: los vigentes están en la tabla del README y en el reporte IPFS (<code>related_services</code>).</p>
+    <h4 data-i18n="k103">Z-Library y Libgen</h4>
+    <p data-i18n="k104">Siguen rastreados por este hub. Sus dominios cambian a menudo: los vigentes están en la tabla del README y en el reporte IPFS (<code>related_services</code>).</p>
   </div>
   <div class="alt-card tracked">
-    <h4>Rastreadores de estado</h4>
-    <p>Páginas de la comunidad que indican qué mirrors funcionan.</p>
+    <h4 data-i18n="k105">Rastreadores de estado</h4>
+    <p data-i18n="k106">Páginas de la comunidad que indican qué mirrors funcionan.</p>
     <p class="card-note"><a href="https://open-slum.org">open-slum.org</a> · <a href="https://open-slum.pages.dev">open-slum.pages.dev</a></p>
   </div>
   <div class="alt-card">
     <h4>Internet Archive / Open Library</h4>
-    <p>Millones de libros: descarga libre si son de dominio público, préstamo digital para el resto</p>
+    <p data-i18n="k107">Millones de libros: descarga libre si son de dominio público, préstamo digital para el resto</p>
     <p class="card-note"><a href="https://archive.org/details/texts">archive.org</a> · <a href="https://openlibrary.org/">openlibrary.org</a></p>
   </div>
   <div class="alt-card">
     <h4>Project Gutenberg</h4>
-    <p>Más de 70.000 ebooks de dominio público</p>
+    <p data-i18n="k108">Más de 70.000 ebooks de dominio público</p>
     <p class="card-note"><a href="https://www.gutenberg.org/">gutenberg.org</a></p>
   </div>
   <div class="alt-card">
     <h4>Standard Ebooks</h4>
-    <p>Ebooks de dominio público cuidadosamente editados</p>
+    <p data-i18n="k109">Ebooks de dominio público cuidadosamente editados</p>
     <p class="card-note"><a href="https://standardebooks.org/">standardebooks.org</a></p>
   </div>
   <div class="alt-card">
     <h4>Wikisource</h4>
-    <p>Textos de dominio público en muchos idiomas</p>
+    <p data-i18n="k110">Textos de dominio público en muchos idiomas</p>
     <p class="card-note"><a href="https://wikisource.org/">wikisource.org</a></p>
   </div>
   <div class="alt-card">
     <h4>HathiTrust</h4>
-    <p>Fondos digitalizados de bibliotecas universitarias, texto completo si son de dominio público</p>
+    <p data-i18n="k111">Fondos digitalizados de bibliotecas universitarias, texto completo si son de dominio público</p>
     <p class="card-note"><a href="https://www.hathitrust.org/">hathitrust.org</a></p>
   </div>
   <div class="alt-card">
     <h4>DOAB / OAPEN</h4>
-    <p>Libros académicos de acceso abierto revisados por pares</p>
+    <p data-i18n="k112">Libros académicos de acceso abierto revisados por pares</p>
     <p class="card-note"><a href="https://www.doabooks.org/">doabooks.org</a> · <a href="https://library.oapen.org/">library.oapen.org</a></p>
   </div>
   <div class="alt-card">
     <h4>arXiv / Unpaywall / CORE</h4>
-    <p>Artículos y preprints de acceso abierto, y versiones gratuitas legales de artículos de pago</p>
+    <p data-i18n="k113">Artículos y preprints de acceso abierto, y versiones gratuitas legales de artículos de pago</p>
     <p class="card-note"><a href="https://arxiv.org/">arxiv.org</a> · <a href="https://unpaywall.org/">unpaywall.org</a> · <a href="https://core.ac.uk/">core.ac.uk</a></p>
   </div>
 </div>
-<p class="card-note" style="margin: -36px 0 48px">Bibliotecas gratuitas y legales que permiten descargar libros completos, al menos los de dominio público. Se excluyen a propósito los servicios que solo prestan (eBiblio, Libby).</p>
+<p class="card-note" style="margin: -36px 0 48px" data-i18n="k114">Bibliotecas gratuitas y legales que permiten descargar libros completos, al menos los de dominio público. Se excluyen a propósito los servicios que solo prestan (eBiblio, Libby).</p>
 
 <!-- ── FOOTER ── -->
 <footer class="footer">
-  <span>anna-archive-hub · actualizado 2026-12-18 (cierre de Anna's Archive)</span>
+  <span data-i18n="k115">anna-archive-hub · actualizado 2026-12-18 (cierre de Anna's Archive)</span>
   <span>pipeline: open-slum → curl_cffi → voter → ipfs</span>
 </footer>
 
 <script>
-// Lee el CID vigente (data/ipfs_hash.txt, que GitHub Pages redespliega con cada
-// actualización del bot) y rehace los enlaces. Si falla (p. ej. abierta en local),
-// se quedan los enlaces estáticos del HTML.
 (function () {
+  "use strict";
+
+  // ── Idioma: ?lang= > elección guardada > idioma del navegador/sistema ──
+  // El HTML está en español; EN guarda el inglés de cada elemento marcado con data-i18n.
+  var EN = {
+"k1": "// how domain rotation and auto-discovery work",
+"k2": "⚰️ ANNA'S ARCHIVE HAS SHUT DOWN — December 16, 2026",
+"k3": "Anna's Archive went offline after its volunteer team lost access to its servers, which they attribute to a suspected enforcement action. Its goodbye note says that <em>\"this will likely be the end of Anna's Archive\"</em>, and no return date has been announced. According to the operators, most of the collection has been backed up by volunteers.",
+"k4": "🚨 <strong>Scams:</strong> until a signed announcement appears, anyone claiming to speak for Anna's Archive (a \"new official domain\", a relaunch, a donation request) is a fraud.",
+"k5": "⚠️ <strong>Lapsed domains:</strong> some old domains now show a parked page with ads (\"Click here to enter\"). Don't click through. The hub detects them and doesn't list them.",
+"k6": "📚 <strong>Where to look now:</strong> see <a href=\"#alternativas\">section 07</a>.",
+"k7": "Sources:",
+"k8": "01 — full pipeline",
+"k9": "STEP 1",
+"k10": "STEP 2",
+"k11": "STEP 3",
+"k12": "STEP 4",
+"k13": "Crawling",
+"k14": "open-slum.org is monitored automatically. Every candidate domain on its page is extracted.",
+"k15": "Verification",
+"k16": "Each domain is tested with curl_cffi (impersonating Chrome). It tells apart active / Cloudflare / down.",
+"k17": "Voting",
+"k18": "The community votes on doubtful domains. At 3 votes, the domain is marked as verified.",
+"k19": "threshold: 3 votes",
+"k20": "The report is published on IPFS. The hash is immutable. No server of your own needed.",
+"k21": "permanent hash",
+"k22": "02 — flow graph: how domains rotate",
+"k23": "health monitor",
+"k24": "extracts candidates",
+"k25": "✅ ACTIVE",
+"k26": "+ real search box",
+"k27": "manual check",
+"k28": "in a browser",
+"k29": "❌ DOWN",
+"k30": "discarded",
+"k31": "⛔ NOT WORKING",
+"k32": "shutdown notice /",
+"k33": "parked domain",
+"k34": "proposal → vote",
+"k35": "immutable hash",
+"k36": "DISTRIBUTION",
+"k37": "QR / USB stick",
+"k38": "⏱ CRON (every 12h)",
+"k39": "optional automation",
+"k40": "↑ 200, no search box",
+"k41": "proposes",
+"k42": "verified",
+"k43": "re-runs",
+"k44": "extracts",
+"k45": "tests",
+"k46": "publishes",
+"k47": "03 — how a domain rotates: lifecycle",
+"k48": "PHASE 0 — discovery",
+"k49": "open-slum spots a new domain",
+"k50": "open-slum.org's health monitor adds the domain to its list. The crawler picks it up on the next run (every 12h via cron, or manually).",
+"k51": "PHASE 1 — automatic verification",
+"k52": "DomainTester confirms it answers",
+"k53": "curl_cffi impersonates Chrome 120 and sends a GET to the domain. If it returns HTTP 2xx/3xx <strong>and</strong> the page has the real search box (links to <code>/search</code> or <code>/md5/</code>) → it is added to the report as <code>active_auto</code>.",
+"k54": "PHASE 2 — grey zone (Cloudflare)",
+"k55": "The domain returns 503 or a verification page",
+"k56": "It moves to <code>manual_verify</code>. Anyone can open it in a browser and vote for it. At 3 votes → it becomes verified.",
+"k57": "PHASE 3 — active and published",
+"k58": "The domain appears in the IPFS report",
+"k59": "The <code>current_report.json</code> report is uploaded to IPFS. The hash is saved in <code>ipfs_hash.txt</code> and shared via QR / USB stick / GitHub.",
+"k60": "PHASE 4 — the domain goes down",
+"k61": "The domain stops answering",
+"k62": "On the next cron run, the tester marks the domain as inactive. It is left out of the report. The new IPFS hash no longer includes it.",
+"k63": "PHASE 4b — it answers, but it's no longer the library",
+"k64": "Shutdown notice or parked domain with ads",
+"k65": "This is what happened after Anna's Archive shut down: several domains still return HTTP 200, but with a goodbye note or an ad page. Since there is no search box, the tester sends them to <code>not_working</code>. They are not listed in the README, so nobody is sent to ads.",
+"k66": "PHASE 5 — pre-emptive replacement",
+"k67": "New domains are already queued before the outage",
+"k68": "The crawler runs constantly. When open-slum adds a new domain (ahead of an outage), the system has already verified it and put it in the report by the time the old one fails.",
+"k69": "04 — current domain status",
+"k70": "⛔ ANNA'S ARCHIVE — SHUT DOWN",
+"k71": "no working domain",
+"k72": "since 2026-12-16",
+"k73": "The domains that still answer only show a shutdown notice or a parked page with ads. The hub discards them (<code>not_working</code>) and doesn't link them.",
+"k74": "✅ RELATED SERVICES",
+"k75": "Libgen · auto-verified",
+"k76": "Z-Library · manual check (Cloudflare)",
+"k77": "CF · browser",
+"k78": "Snapshot from 2026-12-18. The live status, updated every 12 h, is in the <a href=\"https://github.com/D4vRAM369/annas-archive-hub#readme\">README</a> and the <a href=\"https://d4vram369.github.io/annas-archive-hub/report.html\">report</a>.",
+"k79": "05 — why IPFS makes the system resilient",
+"k80": "Immutability",
+"k81": "The hash identifies the content, not a URL. If the content doesn't change, the hash doesn't either. Nobody can modify the report without changing the hash.",
+"k82": "No server of your own",
+"k83": "Any IPFS node on the network can serve the file. No VPS or hosting needed. The system works even with your computer turned off.",
+"k84": "Offline distribution",
+"k85": "The QR code points to the IPFS hash. Anyone with it can open the report from a public gateway (ipfs.io, dweb.link) without installing anything.",
+"k86": "Permanent history",
+"k87": "Each publication produces a different hash. The previous hash stays accessible, so you can compare which domains were active on each date.",
+"k88": "latest report",
+"k89": "🌐 Open the report (web) →",
+"k90": "Always the most recent one. No IPFS needed.",
+"k91": "IPFS copy (backup)",
+"k92": "inbrowser.link (recommended) →",
+"k93": "Changes every 12 h; if this page can't read the current one, the one from 2026-12-18 is shown. The current one is in <a href=\"https://d4vram369.github.io/annas-archive-hub/data/ipfs_hash.txt\">ipfs_hash.txt</a>. Besides the domains, the report includes the shutdown notice and the legal libraries.",
+"k94": "06 — how to run it yourself",
+"k95": "# Install dependencies",
+"k96": "# Interactive mode (full menu)",
+"k97": "# Automatic mode (ideal for cron)",
+"k98": "# Automate with cron (every 12 hours)",
+"k99": "0 */12 * * * cd /path/to/project &amp;&amp; python run.py >> logs/cron.log 2>&1",
+"k100": "# View the latest report on IPFS (needs a running daemon)",
+"k101": "# Or without IPFS: the same report on the web, always up to date",
+"k102": "07 — where to look now",
+"k103": "Z-Library and Libgen",
+"k104": "Still tracked by this hub. Their domains change often: the current ones are in the README table and in the IPFS report (<code>related_services</code>).",
+"k105": "Status trackers",
+"k106": "Community pages that list which mirrors are up.",
+"k107": "Millions of books: free downloads for the public domain, digital lending for the rest",
+"k108": "70,000+ public-domain ebooks",
+"k109": "Carefully edited public-domain ebooks",
+"k110": "Public-domain texts in many languages",
+"k111": "Digitized academic library collections, full text for the public domain",
+"k112": "Peer-reviewed open-access academic books",
+"k113": "Open-access papers and preprints, and legal free versions of paywalled papers",
+"k114": "Free and legal libraries that let you download full books, at least public-domain ones. Lending-only services (eBiblio, Libby) are left out on purpose.",
+"k115": "anna-archive-hub · updated 2026-12-18 (Anna's Archive shutdown)"
+};
+  var UI = {
+    es: { title: "Anna's Archive Hub — Cómo funciona", toggle: "EN", toggle_label: "Switch to English",
+          date_live: "Generado el {t} (UTC). No necesita IPFS.",
+          cid_live: 'Cambia cada 12 h; este es el vigente, leído de <a href="data/ipfs_hash.txt">ipfs_hash.txt</a>. Además de los dominios, el reporte incluye el aviso de cierre y las bibliotecas legales.' },
+    en: { title: "Anna's Archive Hub — How it works", toggle: "ES", toggle_label: "Cambiar a español",
+          date_live: "Generated {t} (UTC). No IPFS needed.",
+          cid_live: 'Changes every 12 h; this is the current one, read from <a href="data/ipfs_hash.txt">ipfs_hash.txt</a>. Besides the domains, the report includes the shutdown notice and the legal libraries.' }
+  };
+  function detectLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "es" || q === "en") return q;
+    try { var s = localStorage.getItem("hub-lang"); if (s === "es" || s === "en") return s; } catch (e) {}
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    return /^es\b/i.test(prefs[0] || "") ? "es" : "en";   // español si el sistema está en español; si no, inglés
+  }
+  var lang = detectLang();
+  var ES = {};          // español original de cada elemento, para poder volver
+  var live = { ts: null, cid: null };
+
   var B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
   var B32 = "abcdefghijklmnopqrstuvwxyz234567";
   function v0ToV1(cid) {               // QmXXX -> bafyXXX (mismo contenido)
@@ -810,28 +956,53 @@ ipfs cat <span class="str">$(curl -s https://d4vram369.github.io/annas-archive-h
     return "b" + out;
   }
   window.v0ToV1 = v0ToV1;
-  function set(id, href, text) {
-    var el = document.getElementById(id);
-    if (el) { el.href = href; if (text) el.textContent = text; }
+
+  function apply() {
+    document.documentElement.lang = lang;
+    document.title = UI[lang].title;
+    document.querySelectorAll("[data-i18n]").forEach(function (n) {
+      var k = n.getAttribute("data-i18n");
+      var svg = n.namespaceURI === "http://www.w3.org/2000/svg";
+      if (!(k in ES)) ES[k] = svg ? n.textContent : n.innerHTML;
+      var v = lang === "en" && EN[k] ? EN[k] : ES[k];
+      if (svg) n.textContent = v; else n.innerHTML = v;   // textos propios y fijos, no datos externos
+    });
+    var btn = document.getElementById("lang-toggle");
+    btn.textContent = UI[lang].toggle;
+    btn.setAttribute("aria-label", UI[lang].toggle_label);
+    btn.title = UI[lang].toggle_label;
+    if (live.ts) document.getElementById("report-date").textContent = UI[lang].date_live.replace("{t}", live.ts);
+    if (live.cid) document.getElementById("cid-note").innerHTML = UI[lang].cid_live;
   }
+  document.getElementById("lang-toggle").addEventListener("click", function () {
+    lang = lang === "es" ? "en" : "es";
+    try { localStorage.setItem("hub-lang", lang); } catch (e) {}
+    apply();
+  });
+  apply();
+
+  // ── Datos en vivo: CID vigente y hora del reporte (GitHub Pages los redespliega con cada
+  // actualización del bot). Si falla (p. ej. abierta en local), quedan los enlaces estáticos.
+  function set(id, href) { var el = document.getElementById(id); if (el) el.href = href; }
   fetch("data/ipfs_hash.txt", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw 0; return r.text(); })
     .then(function (t) {
       var cid = t.trim(), v1 = v0ToV1(cid);
       if (!v1) return;
+      live.cid = cid;
       document.getElementById("cid-value").textContent = cid;
-      document.getElementById("cid-note").firstChild.textContent = "Cambia cada 12 h; este es el vigente, leído de ";
       set("gw-inbrowser", "https://" + v1 + ".ipfs.inbrowser.link/");
       set("gw-ipfsio", "https://ipfs.io/ipfs/" + cid);
       set("gw-dweb", "https://dweb.link/ipfs/" + cid);
+      apply();
     })
     .catch(function () {});
   fetch("data/current_report.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (rep) {
       if (!rep.timestamp) return;
-      document.getElementById("report-date").textContent =
-        "Generado el " + rep.timestamp.slice(0, 16).replace("T", " ") + " (UTC). No necesita IPFS.";
+      live.ts = rep.timestamp.slice(0, 16).replace("T", " ");
+      apply();
     })
     .catch(function () {});
 })();
