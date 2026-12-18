@@ -10,7 +10,7 @@
 [![IPFS](https://img.shields.io/badge/IPFS-Published-green.svg)](https://ipfs.io)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/D4vRAM369/annas-archive-hub)
 
-[🇪🇸 Versión en español](README.es.md) · [📊 Infographic: how it works (Spanish)](https://d4vram369.github.io/annas-archive-hub/anna-hub-infographic.html)
+[🇪🇸 Versión en español](README.es.md) · [📊 Infographic: how it works](https://d4vram369.github.io/annas-archive-hub/anna-hub-infographic.html)
 
 ---
 
