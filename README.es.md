@@ -8,7 +8,7 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![IPFS](https://img.shields.io/badge/IPFS-Published-green.svg)](https://ipfs.io)
 
-[🇬🇧 English version](README.md)
+[🇬🇧 English version](README.md) · [📊 Infografía: cómo funciona](https://d4vram369.github.io/annas-archive-hub/anna-hub-infographic.html)
 
 ---
 
