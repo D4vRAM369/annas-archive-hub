@@ -74,7 +74,7 @@ class IPFSPublisher:
             self.keep_last = 10
 
     # ── Público ────────────────────────────────────────────────────────────
-    def publish_report(self, active_domains, manual_domains, by_service=None):
+    def publish_report(self, active_domains, manual_domains, by_service=None, shutdown=None):
         """
         Genera el reporte JSON y lo publica en IPFS.
         Devuelve el CID (hash) o None si falla todo.
@@ -82,7 +82,7 @@ class IPFSPublisher:
         devuelve None para que el pipeline pueda decidir qué hacer.
         """
         try:
-            self._write_report(active_domains, manual_domains, by_service)
+            self._write_report(active_domains, manual_domains, by_service, shutdown)
         except Exception as e:
             print(f"  [!] No se pudo escribir el reporte local: {e}")
             return None
@@ -136,7 +136,7 @@ class IPFSPublisher:
                 zl.append(url)
         return related
 
-    def _write_report(self, active_domains, manual_domains, by_service=None):
+    def _write_report(self, active_domains, manual_domains, by_service=None, shutdown=None):
         report = {
             "timestamp": datetime.now().isoformat(),
             # active_auto = SOLO Anna's Archive verificado (host o contenido).
@@ -144,6 +144,9 @@ class IPFSPublisher:
             "active_auto": (by_service or {}).get("annas_archive", active_domains if by_service is None else []),
             "related_services": self._related(by_service, manual_domains),
             "manual_verify": manual_domains,
+            # Responden pero NO como biblioteca: aviso de cierre o dominio aparcado con
+            # publicidad (p. ej. Anna's Archive desde 2026-12-16). No abrirlos.
+            "not_working": {k: list(v) for k, v in (shutdown or {}).items()},
             "gateways": [gw.split("/ipfs/")[0] for gw in PUBLIC_GATEWAYS],
             "reachability_note": "Dominios verificados desde servidores de GitHub (EE.UU.). "
                                  "Pueden estar bloqueados por tu ISP/país (p. ej. España): prueba otro.",

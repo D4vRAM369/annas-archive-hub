@@ -60,39 +60,54 @@ def update_readme(cid):
 
 
 _T = {
-    "en": dict(d="Domain", s="Status", ok="✅ Active", libgen="Libgen (related service)",
+    "en": dict(d="Domain", s="Status", ok="✅ Active", dead="> ⛔ No working domain right now: the ones that still answer only show a shutdown notice or a parked/ad page, so they are not listed. Anna's Archive shut down on December 16, 2026 (see the notice above).", libgen="Libgen (related service)",
                zl="Z-Library (related service)",
                man="> ⚠️ Z-Library mirrors {m} require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).",
                geo="> 🌍 Domains are verified from GitHub servers (USA). Your ISP/country may block some (e.g. `.gd`/`.li` in Spain): try another."),
-    "es": dict(d="Dominio", s="Estado", ok="✅ Activo", libgen="Libgen (servicio relacionado)",
+    "es": dict(d="Dominio", s="Estado", ok="✅ Activo", dead="> ⛔ Ningún dominio funciona ahora mismo: los que aún responden solo muestran un aviso de cierre o una página aparcada con publicidad, así que no se listan. Anna's Archive cerró el 16 de diciembre de 2026 (ver el aviso de arriba).", libgen="Libgen (servicio relacionado)",
                zl="Z-Library (servicio relacionado)",
                man="> ⚠️ Los espejos de Z-Library {m} requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).",
                geo="> 🌍 Los dominios se verifican desde servidores de GitHub (EE.UU.). Tu ISP/país puede bloquear alguno (p. ej. `.gd`/`.li` en España): prueba otro."),
 }
 
 
-def render_domains(by_service, manual, lang):
-    """Markdown de las tablas por servicio. Los z-lib de manual_verify se suman a Z-Library."""
+def render_domains(by_service, manual, lang, shutdown=None):
+    """Markdown de las tablas por servicio. Los z-lib de manual_verify se suman a Z-Library.
+
+    `shutdown` (servicio -> [url]) son dominios que responden pero no como biblioteca
+    (aviso de cierre o dominio aparcado con publicidad). NO se listan: enlazarlos podría
+    mandar al lector a anuncios o algo peor. Si un servicio solo tiene de esos, su tabla
+    se sustituye por un aviso.
+    """
     t = _T[lang]
+    shutdown = shutdown or {}
     host = lambda u: u.replace("https://", "").rstrip("/")
 
-    def table(title, urls):
-        if not urls:
+    def table(title, service, urls):
+        active = sorted({host(u) for u in urls})
+        if not active:
+            if shutdown.get(service):
+                return f"### {title}\n\n{t['dead']}\n\n"
             return ""  # sin filas no hay tabla (la nota de manual_verify sigue abajo)
-        rows = "".join(f"| {host(u)} | {t['ok']} |\n" for u in sorted(set(urls)))
+        rows = "".join(f"| {h} | {t['ok']} |\n" for h in active)
         return f"### {title}\n\n| {t['d']} | {t['s']} |\n|--------|--------|\n{rows}\n"
 
     zl = list(by_service.get("zlibrary", []))
-    out = table("Anna's Archive", by_service.get("annas_archive", []))
-    out += table(t["libgen"], by_service.get("libgen", []))
-    out += table(t["zl"], zl)
+    out = table("Anna's Archive", "annas_archive", by_service.get("annas_archive", []))
+    out += table(t["libgen"], "libgen", by_service.get("libgen", []))
+    out += table(t["zl"], "zlibrary", zl)
     return out + t["man"].format(m=", ".join(manual)) + "\n" + t["geo"] + "\n"
 
 
-def update_readme_domains(by_service, manual):
-    """Reescribe la zona entre <!-- DOMAINS:START/END -->. Sin Anna's encontrado no toca nada."""
-    if not by_service.get("annas_archive"):
-        print("[!] Sin Anna's Archive activos: tablas del README sin cambios")
+def update_readme_domains(by_service, manual, shutdown=None):
+    """Reescribe la zona entre <!-- DOMAINS:START/END -->.
+
+    Si no se obtuvo NINGUNA respuesta de Anna's (ni activa ni aviso de cierre) no toca
+    nada: suele ser un fallo de red del runner, no un cambio real.
+    """
+    shutdown = shutdown or {}
+    if not by_service.get("annas_archive") and not shutdown.get("annas_archive"):
+        print("[!] Sin respuesta de Anna's Archive: tablas del README sin cambios")
         return
     for filename, lang in (("README.md", "en"), ("README.es.md", "es")):
         if not os.path.exists(filename):
@@ -101,7 +116,7 @@ def update_readme_domains(by_service, manual):
             content = f.read()
         new = re.sub(
             r"(<!-- DOMAINS:START -->\n).*?(<!-- DOMAINS:END -->)",
-            lambda m: m.group(1) + render_domains(by_service, manual, lang) + m.group(2),
+            lambda m: m.group(1) + render_domains(by_service, manual, lang, shutdown) + m.group(2),
             content, flags=re.S,
         )
         if new != content:
@@ -157,7 +172,8 @@ def main():
     # 5. Publicar en IPFS
     print("\n[3/5] Publicando en IPFS...")
     try:
-        hash_id = publisher.publish_report(active, MANUAL_VERIFY, tester.by_service)
+        hash_id = publisher.publish_report(active, MANUAL_VERIFY, tester.by_service,
+                                           shutdown=tester.shutdown)
     except Exception as e:
         print(f"[!] Excepción inesperada en publish_report: {e}")
         hash_id = None
@@ -177,7 +193,7 @@ def main():
         # 6. Actualizar README
         print("\n[4/5] Actualizando documentación...")
         update_readme(hash_id)
-        update_readme_domains(tester.by_service, MANUAL_VERIFY)
+        update_readme_domains(tester.by_service, MANUAL_VERIFY, tester.shutdown)
     else:
         print("  [!] Error al publicar en IPFS")
 
