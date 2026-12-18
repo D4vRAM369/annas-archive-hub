@@ -12,6 +12,43 @@
 
 ---
 
+## ⚰️ Aviso: Anna's Archive ha cerrado (16 de diciembre de 2026)
+
+El **16 de diciembre de 2026** Anna's Archive quedó fuera de línea después de que su equipo de voluntarios perdiera el acceso a sus servidores, algo que atribuyen a una posible acción judicial o policial. La nota de despedida que dejaron en los dominios que quedan dice *"Probablemente este sea el final de Anna's Archive"*, y no hay fecha anunciada de vuelta. Llega tras un año de presión legal: el dominio principal `.org` fue suspendido en enero de 2026, después cayeron más dominios y se dictaron grandes sentencias en rebeldía contra el proyecto.
+
+- 🗄️ **Los datos:** los operadores dicen que la mayor parte de la colección la respaldaron voluntarios y "un pequeño número de empresas".
+- 🚨 **Estafas:** el equipo avisa de que, **mientras no aparezca un anuncio firmado**, cualquiera que diga hablar en nombre de Anna's Archive (un "nuevo dominio oficial", un "relanzamiento", una petición de donaciones) debe considerarse un **fraude**.
+- ⚠️ **Sobre la tabla de "Activos" de abajo:** el verificador solo comprueba que un dominio responde por HTTP. Un dominio que solo muestra la página de despedida sigue contando como "activo", así que tómalos como *accesibles*, no como una biblioteca que funcione.
+
+Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews](https://cybernews.com/privacy/annas-archive-shutdown/) · [The Bookseller](https://thebookseller.com/news/pirate-site-annas-archive-shut-down) · [BetaNews](https://betanews.com/article/annas-archive-shuts-down-server-lockout/)
+
+### 📚 Dónde buscar ahora
+
+**Shadow libraries que este hub sigue rastreando.** Sus dominios cambian a menudo, así que **no se fijan aquí a mano**: el bot los verifica cada 12 horas y los publica en la tabla de abajo, en el reporte IPFS y en [`current_report.json`](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json).
+
+| Biblioteca | Qué es | Dónde encontrar el acceso actual |
+|------------|--------|----------------------------------|
+| **Z-Library** | Libros; sigue funcionando en 2026 pese a los decomisos de dominios | Mirrors de Z-Library en la tabla de abajo / reporte IPFS (`related_services.zlibrary`) |
+| **Library Genesis (Libgen)** | Libros, manuales, cómics, artículos | Dominios de Libgen en la tabla de abajo / reporte IPFS (`related_services.libgen`) |
+| **Rastreadores de estado** | Páginas de la comunidad que indican qué mirrors funcionan | [open-slum.org](https://open-slum.org) · [open-slum.pages.dev](https://open-slum.pages.dev) |
+
+> 🧭 **Z-Library en IPFS:** el reporte IPFS de este hub (ver *Último Reporte* arriba) es la copia permanente y resistente a la censura de la lista verificada de mirrors de Z-Library, así que puedes encontrarla aunque caiga GitHub o un dominio. La colección de libros de Z-Library se replicó en IPFS en 2022 (unos 31 TB, mediante el proyecto "Pirate Library Mirror"), pero **hoy no hay un punto de entrada IPFS navegable y verificado**, así que aquí no se enlaza ninguno. Desconfía de las webs que dicen serlo.
+
+**Bibliotecas gratuitas y legales.** Son estables, y muchos libros están ahí de forma legítima:
+
+| Biblioteca | Contenido |
+|------------|-----------|
+| [Internet Archive](https://archive.org/details/texts) / [Open Library](https://openlibrary.org) | Millones de libros: descarga libre si son de dominio público, préstamo digital para el resto |
+| [Proyecto Gutenberg](https://www.gutenberg.org) | Más de 70.000 ebooks de dominio público |
+| [Standard Ebooks](https://standardebooks.org) | Ebooks de dominio público cuidadosamente editados |
+| [Wikisource](https://es.wikisource.org) | Textos de dominio público en muchos idiomas |
+| [HathiTrust](https://www.hathitrust.org) | Fondos digitalizados de bibliotecas universitarias, texto completo si son de dominio público |
+| [DOAB](https://www.doabooks.org) / [OAPEN](https://library.oapen.org) | Libros académicos de acceso abierto revisados por pares |
+| [arXiv](https://arxiv.org) / [Unpaywall](https://unpaywall.org) / [CORE](https://core.ac.uk) | Artículos y preprints de acceso abierto, y versiones gratuitas legales de artículos de pago |
+| eBiblio (España) / [Libby](https://libbyapp.com) | Ebooks y audiolibros con el carné de tu biblioteca pública |
+
+---
+
 ## 📡 Último Reporte (IPFS — Inmutable)
 
 **CID actual:** `QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8`

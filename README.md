@@ -14,6 +14,43 @@
 
 ---
 
+## ⚰️ Notice: Anna's Archive has shut down (December 16, 2026)
+
+On **December 16, 2026** Anna's Archive went offline after its volunteer team lost access to its servers, which they attribute to a suspected enforcement action. The goodbye note left on the remaining domains says *"This will likely be the end of Anna's Archive"*, and there is no announced date for a return. It came after a year of legal pressure: the flagship `.org` domain was suspended in January 2026, more domains followed, and large default judgments were issued against the project.
+
+- 🗄️ **The data:** the operators say most of the collection was backed up by volunteers and "a small number of companies".
+- 🚨 **Scams:** the team warns that, **until a signed announcement appears**, anyone claiming to speak for Anna's Archive (a "new official domain", a "relaunch", a donation request) should be treated as a **fraud**.
+- ⚠️ **About the "Active" table below:** the checker only verifies that a domain answers over HTTP. A domain that only serves the goodbye page still counts as "active", so treat those entries as *reachable*, not as a working library.
+
+Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews](https://cybernews.com/privacy/annas-archive-shutdown/) · [The Bookseller](https://thebookseller.com/news/pirate-site-annas-archive-shut-down) · [BetaNews](https://betanews.com/article/annas-archive-shuts-down-server-lockout/)
+
+### 📚 Where to look now
+
+**Shadow libraries still tracked by this hub.** Their domains change often, so they are **not hardcoded here**: the bot verifies them every 12 hours and publishes them in the table below, in the IPFS report and in [`current_report.json`](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json).
+
+| Library | What it is | Where to find current access |
+|---------|------------|------------------------------|
+| **Z-Library** | Books, still running in 2026 despite domain seizures | Z-Library mirrors in the table below / IPFS report (`related_services.zlibrary`) |
+| **Library Genesis (Libgen)** | Books, textbooks, comics, papers | Libgen domains in the table below / IPFS report (`related_services.libgen`) |
+| **Status trackers** | Community pages that list which mirrors are up | [open-slum.org](https://open-slum.org) · [open-slum.pages.dev](https://open-slum.pages.dev) |
+
+> 🧭 **Z-Library on IPFS:** this hub's IPFS report (see *Latest Report* above) is the permanent, censorship-resistant copy of the verified Z-Library mirror list, so you can still find it if GitHub or a domain goes down. Z-Library's own book collection was mirrored on IPFS in 2022 (about 31 TB, through the "Pirate Library Mirror" project), but there is **no verified, browsable IPFS entry point for it today**, so none is linked here. Be wary of sites that claim to be one.
+
+**Free and legal libraries.** These are stable, and many books exist there legitimately:
+
+| Library | Content |
+|---------|---------|
+| [Internet Archive](https://archive.org/details/texts) / [Open Library](https://openlibrary.org) | Millions of books: free downloads for the public domain, digital lending for the rest |
+| [Project Gutenberg](https://www.gutenberg.org) | 70,000+ public-domain ebooks |
+| [Standard Ebooks](https://standardebooks.org) | Carefully edited public-domain ebooks |
+| [Wikisource](https://wikisource.org) | Public-domain texts in many languages |
+| [HathiTrust](https://www.hathitrust.org) | Digitized academic library collections, full text for the public domain |
+| [DOAB](https://www.doabooks.org) / [OAPEN](https://library.oapen.org) | Peer-reviewed open-access academic books |
+| [arXiv](https://arxiv.org) / [Unpaywall](https://unpaywall.org) / [CORE](https://core.ac.uk) | Open-access papers and preprints, and legal free versions of paywalled papers |
+| [Libby](https://libbyapp.com) | Ebooks and audiobooks with a public library card |
+
+---
+
 ## 📡 Latest Report (IPFS — Immutable)
 
 **Current CID:** `QmZYmBGwixzpknpRM3N77i2oF4nJMkJT8istCFCVm7c2y8`
