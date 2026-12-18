@@ -238,6 +238,19 @@
     word-break: break-all;
     line-height: 1.6;
   }
+  .report-link {
+    display: block;
+    background: var(--green-dim);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+  .report-link:hover { text-decoration: none; filter: brightness(1.2); }
+  .gw-links a { display: block; font-size: 12px; padding: 3px 0; word-break: break-all; }
   .ipfs-prop {
     display: flex;
     gap: 10px;
@@ -678,15 +691,20 @@
     </div>
   </div>
   <div class="ipfs-hash">
-    <div class="hash-label">hash publicado (18-12-2026)</div>
-    <div class="hash-value">QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF</div>
-    <p class="card-note">Cambia cada 12 h. El vigente está en <a href="https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/ipfs_hash.txt">ipfs_hash.txt</a>. Además de los dominios, el reporte incluye el aviso de cierre y las bibliotecas legales.</p>
+    <div class="hash-label">último reporte</div>
+    <a class="report-link" id="report-web" href="https://d4vram369.github.io/annas-archive-hub/data/current_report.json">🌐 Ver el reporte (web) →</a>
+    <p class="card-note" id="report-date">Siempre el más reciente. No necesita IPFS.</p>
     <br>
-    <div class="hash-label">acceso vía gateway</div>
-    <div class="hash-value" style="color: var(--blue)">https://ipfs.io/ipfs/<br>QmNUp7E...</div>
+    <div class="hash-label">copia en IPFS (respaldo)</div>
+    <div class="gw-links">
+      <a id="gw-inbrowser" href="https://bafybeiacc5da247r7c5idl3rny6jkefxaerhjlhko6l3tw2stq6xf3en5q.ipfs.inbrowser.link/">inbrowser.link (recomendado) →</a>
+      <a id="gw-ipfsio" href="https://ipfs.io/ipfs/QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF">ipfs.io →</a>
+      <a id="gw-dweb" href="https://dweb.link/ipfs/QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF">dweb.link →</a>
+    </div>
     <br>
-    <div class="hash-label">acceso local</div>
-    <div class="hash-value" style="color: var(--text-dim)">http://localhost:8080<br>/ipfs/QmNUp7E...</div>
+    <div class="hash-label">CID</div>
+    <div class="hash-value" id="cid-value">QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF</div>
+    <p class="card-note" id="cid-note">Cambia cada 12 h; si esta página no puede leer el vigente, se muestra el del 18-12-2026. El vigente está en <a href="https://d4vram369.github.io/annas-archive-hub/data/ipfs_hash.txt">ipfs_hash.txt</a>. Además de los dominios, el reporte incluye el aviso de cierre y las bibliotecas legales.</p>
   </div>
 </div>
 
@@ -707,10 +725,10 @@ crontab -e
 <span class="str">0 */12 * * * cd /ruta/al/proyecto &amp;&amp; python run.py >> logs/cron.log 2>&1</span>
 
 <span class="comment"># Ver el último reporte en IPFS (necesita daemon corriendo)</span>
-ipfs cat <span class="str">QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF</span>
+ipfs cat <span class="str">$(curl -s https://d4vram369.github.io/annas-archive-hub/data/ipfs_hash.txt)</span>
 
-<span class="comment"># O abrirlo en cualquier gateway público (sin instalar nada)</span>
-<span class="str">https://ipfs.io/ipfs/QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF</span>
+<span class="comment"># O sin IPFS: el mismo reporte en la web, siempre actualizado</span>
+<span class="str">curl -s https://d4vram369.github.io/annas-archive-hub/data/current_report.json</span>
 </div>
 
 <!-- ── 7. DÓNDE BUSCAR AHORA ── -->
@@ -769,5 +787,54 @@ ipfs cat <span class="str">QmNUp7ESfjk6P5BtGN2bQfjxELcQn5tL9bzpha3vHLrLrF</span>
   <span>pipeline: open-slum → curl_cffi → voter → ipfs</span>
 </footer>
 
+<script>
+// Lee el CID vigente (data/ipfs_hash.txt, que GitHub Pages redespliega con cada
+// actualización del bot) y rehace los enlaces. Si falla (p. ej. abierta en local),
+// se quedan los enlaces estáticos del HTML.
+(function () {
+  var B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  var B32 = "abcdefghijklmnopqrstuvwxyz234567";
+  function v0ToV1(cid) {               // QmXXX -> bafyXXX (mismo contenido)
+    if (!/^Qm[1-9A-HJ-NP-Za-km-z]{44}$/.test(cid)) return null;
+    var n = 0n;
+    for (var i = 0; i < cid.length; i++) n = n * 58n + BigInt(B58.indexOf(cid[i]));
+    var bytes = [];
+    for (var j = 0; j < 34; j++) { bytes.unshift(Number(n & 255n)); n >>= 8n; }
+    bytes = [0x01, 0x70].concat(bytes);
+    var out = "", buf = 0, bits = 0;
+    bytes.forEach(function (b) {
+      buf = (buf << 8) | b; bits += 8;
+      while (bits >= 5) { out += B32[(buf >> (bits - 5)) & 31]; bits -= 5; }
+    });
+    if (bits > 0) out += B32[(buf << (5 - bits)) & 31];
+    return "b" + out;
+  }
+  window.v0ToV1 = v0ToV1;
+  function set(id, href, text) {
+    var el = document.getElementById(id);
+    if (el) { el.href = href; if (text) el.textContent = text; }
+  }
+  fetch("data/ipfs_hash.txt", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (t) {
+      var cid = t.trim(), v1 = v0ToV1(cid);
+      if (!v1) return;
+      document.getElementById("cid-value").textContent = cid;
+      document.getElementById("cid-note").firstChild.textContent = "Cambia cada 12 h; este es el vigente, leído de ";
+      set("gw-inbrowser", "https://" + v1 + ".ipfs.inbrowser.link/");
+      set("gw-ipfsio", "https://ipfs.io/ipfs/" + cid);
+      set("gw-dweb", "https://dweb.link/ipfs/" + cid);
+    })
+    .catch(function () {});
+  fetch("data/current_report.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (rep) {
+      if (!rep.timestamp) return;
+      document.getElementById("report-date").textContent =
+        "Generado el " + rep.timestamp.slice(0, 16).replace("T", " ") + " (UTC). No necesita IPFS.";
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
