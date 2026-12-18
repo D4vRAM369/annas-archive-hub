@@ -141,3 +141,20 @@ def test_readme_untouched_without_any_annas_response(tmp_path, monkeypatch):
     (tmp_path / "README.md").write_text(original, encoding="utf-8")
     run.update_readme_domains({"libgen": ["https://libgen.la/"]}, [], {})
     assert (tmp_path / "README.md").read_text(encoding="utf-8") == original
+
+
+def test_report_includes_notice_and_legal_libraries(tmp_path):
+    import json
+    from core.ipfs_publisher import IPFSPublisher
+    pub = IPFSPublisher()
+    pub.report_file = str(tmp_path / "report.json")
+    pub._write_report([], ["z-lib.gl"], {"libgen": ["https://libgen.la/"]},
+                      {"annas_archive": ["https://annas-archive.li/"]})
+    r = json.loads(open(pub.report_file, encoding="utf-8").read())
+    assert r["annas_archive_notice"]["status"] == "shut_down"
+    assert r["annas_archive_notice"]["date"] == "2026-12-16"
+    names = [lib["name"] for lib in r["legal_libraries"]]
+    assert "Project Gutenberg" in names and len(names) == 7
+    assert all(u.startswith("https://") for lib in r["legal_libraries"] for u in lib["urls"])
+    assert r["status_trackers"] == ["https://open-slum.org", "https://open-slum.pages.dev"]
+    assert r["not_working"] == {"annas_archive": ["https://annas-archive.li/"]}
