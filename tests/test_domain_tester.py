@@ -114,13 +114,13 @@ def test_render_hides_not_working_domains_and_shows_notice():
                              {"annas_archive": ["https://annas-archive.li/"]})
     assert "### Anna's Archive" in out and "Ningún dominio funciona" in out
     assert "annas-archive.li" not in out  # no se enlaza un dominio aparcado
-    assert "| libgen.la | ✅ Activo |" in out
+    assert "| [libgen.la](https://libgen.la/) | ✅ Activo |" in out
 
 def test_render_ignores_not_working_when_service_has_active():
     import run
     out = run.render_domains({"annas_archive": ["https://annas-archive.gl/"]}, [], "en",
                              {"annas_archive": ["https://annas-archive.li/"]})
-    assert "| annas-archive.gl | ✅ Active |" in out
+    assert "| [annas-archive.gl](https://annas-archive.gl/) | ✅ Active |" in out
     assert "annas-archive.li" not in out and "No working domain" not in out
 
 def test_readme_updates_when_annas_only_has_shutdown(tmp_path, monkeypatch):
@@ -158,3 +158,10 @@ def test_report_includes_notice_and_legal_libraries(tmp_path):
     assert all(u.startswith("https://") for lib in r["legal_libraries"] for u in lib["urls"])
     assert r["status_trackers"] == ["https://open-slum.org", "https://open-slum.pages.dev"]
     assert r["not_working"] == {"annas_archive": ["https://annas-archive.li/"]}
+
+
+def test_render_domains_are_markdown_links():
+    import run
+    out = run.render_domains({"libgen": ["https://libgen.bz/"]}, ["z-lib.gl", "1lib.sk"], "en")
+    assert "| [libgen.bz](https://libgen.bz/) |" in out
+    assert "[z-lib.gl](https://z-lib.gl/), [1lib.sk](https://1lib.sk/)" in out

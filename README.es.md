@@ -58,6 +58,8 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 | dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmP8Mbtzm7a4xVbmsk3gcwNBQs5cKtk3DsWvwEz4YarEBm) |
 | inbrowser.link (recommended) | [Abrir reporte](https://bafybeialwvp4x4p2ygs7uyl3ey72yxrqkygkpso3pgfd3vewumca3sgktq.ipfs.inbrowser.link/) |
 
+> 🌐 **Reporte web legible, con enlaces clicables:** [https://d4vram369.github.io/annas-archive-hub/report.html](https://d4vram369.github.io/annas-archive-hub/report.html)
+>
 > 🔗 **Enlace permanente, siempre actualizado (sin IPFS):** [https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json](https://raw.githubusercontent.com/D4vRAM369/annas-archive-hub/main/data/current_report.json)
 >
 > El CID se actualiza automáticamente cada 12 horas. Los CIDs anteriores permanecen accesibles para siempre.
