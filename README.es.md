@@ -50,13 +50,13 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Último Reporte (IPFS — Inmutable)
 
-**CID actual:** `QmRcCpjjrzrPamYfN4YkeFeJVZqx4hMhJpyXRv4heMMMFs`
+**CID actual:** `QmP7twNRXAsVkhb1UCWJc6Mao96JNfSF2yg8z7QhM8Q4XQ`
 
 | Gateway | Enlace |
 |---------|--------|
-| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmRcCpjjrzrPamYfN4YkeFeJVZqx4hMhJpyXRv4heMMMFs) |
-| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmRcCpjjrzrPamYfN4YkeFeJVZqx4hMhJpyXRv4heMMMFs) |
-| inbrowser.link (recommended) | [Abrir reporte](https://bafybeibqr4k26c4v4vn46vypgtkqh25jfxzi3mkiw7zje25b5k2mnjzbfy.ipfs.inbrowser.link/) |
+| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmP7twNRXAsVkhb1UCWJc6Mao96JNfSF2yg8z7QhM8Q4XQ) |
+| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmP7twNRXAsVkhb1UCWJc6Mao96JNfSF2yg8z7QhM8Q4XQ) |
+| inbrowser.link (recommended) | [Abrir reporte](https://bafybeials44y45ixfi3nvp7enucascd3nuphhtyyxrfykjjb3ulyadmdk4.ipfs.inbrowser.link/) |
 
 > 🌐 **Reporte web legible, con enlaces clicables:** [https://d4vram369.github.io/annas-archive-hub/report.html](https://d4vram369.github.io/annas-archive-hub/report.html)
 >
@@ -81,6 +81,12 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 | [libgen.gl](https://libgen.gl/) | ✅ Activo |
 | [libgen.la](https://libgen.la/) | ✅ Activo |
 | [libgen.vg](https://libgen.vg/) | ✅ Activo |
+
+### Z-Library (servicio relacionado)
+
+| Dominio | Estado |
+|--------|--------|
+| [welib.gl](https://welib.gl/) | ✅ Activo |
 
 > ⚠️ Los espejos de Z-Library [z-lib.gl](https://z-lib.gl/), [go-to-library.sk](https://go-to-library.sk/), [z-lib.gd](https://z-lib.gd/), [z-library.sk](https://z-library.sk/), [1lib.sk](https://1lib.sk/) requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).
 > 🌍 Los dominios se verifican desde servidores de GitHub (EE.UU.). Tu ISP/país puede bloquear alguno (p. ej. `.gd`/`.li` en España): prueba otro.
