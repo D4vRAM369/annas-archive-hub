@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T05:05:54.751270",
+  "timestamp": "2026-12-24T18:22:39.212716",
   "annas_archive_notice": {
     "status": "shut_down",
     "date": "2026-12-16",
@@ -21,10 +21,10 @@
   "active_auto": [],
   "related_services": {
     "libgen": [
+      "https://libgen.bz/",
       "https://libgen.gl/",
       "https://libgen.la/",
-      "https://libgen.vg/",
-      "https://libgen.bz/"
+      "https://libgen.vg/"
     ],
     "zlibrary": [
       "https://z-lib.gl/",
@@ -43,6 +43,9 @@
   ],
   "not_working": {
     "annas_archive": [
+      "https://annas-archive.gd/",
+      "https://annas-archive.gl/",
+      "https://annas-archive.pk/",
       "https://annas-archive.li/"
     ]
   },
