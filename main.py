@@ -24,8 +24,8 @@ def print_header():
     print("╚════════════════════════════════════════════════════════════════════════════╝")
 
 def main():
-    tester = DomainTester()
     voter = Voter()
+    tester = DomainTester(trusted=voter.get_verified())
     publisher = IPFSPublisher()
     
     while True:

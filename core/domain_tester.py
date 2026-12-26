@@ -4,10 +4,13 @@ Incluye rastreador de open-slum.org para descubrir nuevos dominios automáticame
 """
 
 import re
+import time
 from urllib.parse import urlparse
 
 from curl_cffi import requests
-from config.settings import TIMEOUT, BROWSER_IMPERSONATION, BLOCKED_DOMAINS
+from config.settings import (
+    AUTO_VERIFIABLE, BLOCKED_DOMAINS, BROWSER_IMPERSONATION, MANUAL_VERIFY, TIMEOUT,
+)
 
 
 _BLOCKED_DOMAINS = [
@@ -60,6 +63,26 @@ def classify(final_url, text):
     return None
 
 
+# classify() dice a qué servicio SE PARECE un sitio; esto dice si nos fiamos para publicarlo.
+# Se exige el nombre exacto justo antes del TLD: "libgen.la" sí, "libgen-login.sk" o
+# "libgen.evil.sk" no. Los mirrors nuevos con otro TLD se siguen descubriendo solos.
+# Z-Library es la más suplantada (zlibrary.sk era ClickFix y tenía el nombre exacto): salvo
+# welib, solo valen los hosts de config/settings.py o los aprobados a mano en domains.json.
+_TRUSTED_NAMES = {
+    "annas_archive": r"annas?-?archive",
+    "libgen": r"libgen|librarygenesis",
+    "zlibrary": r"welib",
+}
+
+
+def is_trusted_host(service, host, approved=()):
+    """True si el host puede publicarse sin revisión humana."""
+    host = (host or "").lower().rstrip(".")
+    if host in (*AUTO_VERIFIABLE, *MANUAL_VERIFY, *approved):
+        return True
+    return re.fullmatch(rf"(?:[a-z0-9-]+\.)*(?:{_TRUSTED_NAMES[service]})\.[a-z]+", host) is not None
+
+
 # Señales de que el sitio funciona como biblioteca (no solo que responde).
 # Anna's Archive cerró el 2026-12-16 y sus dominios restantes sirven una página
 # de despedida con HTTP 200: sin esto el verificador los marcaba "activos".
@@ -75,18 +98,18 @@ _SHUTDOWN_PHRASES = (
 )
 # Dominio caducado/aparcado que sirve publicidad (visto en annas-archive.li el
 # 2026-12-18: "Click here to enter" + scripts de una red de anuncios de terceros).
-_PARKED_PHRASES = r"click here to enter|[?&]tr_uuid=|domain (?:is )?for sale|parked"
+_PARKED_PHRASES = r"click here to enter|[?&]tr_uuid=|domain (?:is )?for sale|parked domain|domain (?:is )?parked"
 
 
 def is_shutdown_page(service, text):
-    """True si `service` tiene marcadores de sitio vivo y la página no muestra ninguno.
+    """True si la página responde pero no es una biblioteca que funciona.
 
-    Cubre tanto avisos de cierre como dominios aparcados con publicidad.
-    Servicios sin marcadores definidos (libgen, zlibrary) nunca se descartan aquí.
+    Con marcadores de sitio vivo (Anna's) se exige alguno. Sin ellos (libgen, zlibrary)
+    solo se descartan las páginas con señales claras de dominio aparcado.
     """
     marker = _LIVE_MARKERS.get(service)
     if marker is None:
-        return False
+        return re.search(_PARKED_PHRASES, text or "", re.I) is not None
     return re.search(marker, text or "", re.I) is None
 
 
@@ -105,13 +128,17 @@ class DomainTester:
     Usa impersonación de navegador para evitar bloqueos.
     """
 
-    def __init__(self):
+    def __init__(self, trusted=()):
+        # hosts aprobados a mano (verified en domains.json)
+        self.trusted = set(trusted)
         self.active_domains = []
         self.inactive_domains = []
         # servicio -> [url activa]; solo dominios cuyo contenido/host se reconoce
         self.by_service = {}
         # servicio -> [url]; responden pero no como biblioteca (aviso de cierre, dominio aparcado...)
         self.shutdown = {}
+        # hosts que parecen un servicio conocido pero necesitan revisión humana
+        self.review = []
 
     def test_domain(self, domain, retries=2):
         """
@@ -119,7 +146,7 @@ class DomainTester:
 
         Args:
             domain: El dominio a probar (ej: "annas-archive.gl")
-            retries: Número de reintentos en caso de fallo de red.
+            retries: Número de reintentos ante fallos de red o errores HTTP temporales.
 
         Returns:
             str: La URL activa si funciona, None si no.
@@ -147,6 +174,11 @@ class DomainTester:
                     if service is None:
                         print(f"  ⚠️ {domain} -> {response.status_code} (no reconocido, descartado)")
                         return None
+                    if not is_trusted_host(service, final_host, self.trusted):
+                        print(f"  🔎 {domain} -> {final_host} (parece {service}, pendiente de revisión)")
+                        if final_host not in self.review:
+                            self.review.append(final_host)
+                        return None
                     if is_shutdown_page(service, response.text):
                         reason = shutdown_reason(response.text)
                         print(f"  ⚰️ {domain} -> {response.status_code} ({service}, {reason}: no funciona, descartado)")
@@ -155,6 +187,9 @@ class DomainTester:
                     print(f"  ✅ {domain} -> {response.status_code} ({service})")
                     self.by_service.setdefault(service, []).append(response.url)
                     return response.url  # Puede ser la URL final tras redirección
+                elif attempt < retries and (response.status_code == 429 or response.status_code >= 500):
+                    print(f"  [!] {domain} -> {response.status_code} (temporal), reintentando...")
+                    time.sleep(2 * (attempt + 1))
                 else:
                     print(f"  ❌ {domain} -> {response.status_code} (inactivo)")
                     return None
@@ -180,6 +215,7 @@ class DomainTester:
         self.active_domains = []
         self.by_service = {}
         self.shutdown = {}
+        self.review = []
 
         for domain in domains:
             if is_blocked(domain):

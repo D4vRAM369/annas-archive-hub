@@ -10,7 +10,7 @@ import re
 _KNOWN_PREFIXES = r'(?:annas?-?archive|z-lib(?:rary)?|libgen|librarygenesis|1lib|go-to-library|welib|shadowlib)'
 
 # TLDs que estos servicios suelen usar
-_KNOWN_TLDS = r'(?:gl|gd|pk|sk|vg|la|bz|org|net|se|rs|st)'
+_KNOWN_TLDS = r'(?:gl|gd|pk|sk|vg|la|li|bz|org|net|se|rs|st)'
 
 # Patrón 1: dominios de servicios conocidos (annas-archive.gl, z-lib.gd, etc.)
 _SERVICE_DOMAIN = re.compile(
@@ -20,13 +20,13 @@ _SERVICE_DOMAIN = re.compile(
 
 # Patrón 2: cualquier URL con TLD de biblioteca en contexto relevante
 _URL_WITH_LIB_TLD = re.compile(
-    r'https?://([a-z0-9][a-z0-9\-]{2,63}\.(?:gl|gd|pk|sk|vg|la|bz))[/\s"\']',
+    r'https?://([a-z0-9][a-z0-9\-]{2,63}\.(?:gl|gd|pk|sk|vg|la|li|bz))[/\s"\']',
     re.IGNORECASE
 )
 
 # Patrón 3: dominio suelto con TLD de biblioteca (sin https://)
 _BARE_LIB_TLD = re.compile(
-    r'\b([a-z0-9][a-z0-9\-]{2,30}\.(?:gl|gd|pk|sk|vg|la|bz))\b',
+    r'\b([a-z0-9][a-z0-9\-]{2,30}\.(?:gl|gd|pk|sk|vg|la|li|bz))\b',
     re.IGNORECASE
 )
 

@@ -42,6 +42,8 @@ The verifier is in `core/domain_tester.py`. It uses `curl_cffi` with Chrome impe
 
 Every active domain is **classified** by `classify()` (Anna's Archive, Libgen or Z-Library) using the final host and the page `<title>`; anything not recognized is discarded. If a legitimate mirror doesn't show up, open an Issue with the domain and the `<title>` it displays. Suspicious or malicious domains are added to `BLOCKED_DOMAINS` in `config/settings.py` **with the reason and date**.
 
+A recognized domain is only **published** if its name matches exactly (`libgen.<tld>`, `annas-archive.<tld>`, `welib.<tld>`) or it is listed in `config/settings.py`. Anything else, including new Z-Library domains, is saved in `data/domains.json` as `needs-review` and stays out of the report. After checking it by hand, a maintainer approves it by setting `"verified": true`.
+
 ### Report verified Telegram channels
 If you find a legitimate Telegram channel (not spam, active, shares real domains), open an Issue with the channel name and why you consider it verified.
 
