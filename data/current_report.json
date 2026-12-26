@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T04:51:56.893066",
+  "timestamp": "2026-12-26T17:27:20.030385",
   "annas_archive_notice": {
     "status": "shut_down",
     "date": "2026-12-16",
@@ -40,10 +40,10 @@
   ],
   "not_working": {
     "annas_archive": [
-      "https://annas-archive.pk/",
+      "https://annas-archive.li/",
       "https://annas-archive.gd/",
-      "https://annas-archive.gl/",
-      "https://annas-archive.li/"
+      "https://annas-archive.pk/",
+      "https://annas-archive.gl/"
     ]
   },
   "gateways": [
