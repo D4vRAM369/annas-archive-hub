@@ -34,7 +34,10 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt pytest
+
+      - name: Run tests
+        run: python -m pytest tests -q
 
       - name: Run domain update
         env:
@@ -43,7 +46,19 @@ jobs:
           FILEBASE_TOKEN: ${{ secrets.FILEBASE_TOKEN }}  # opcional: copia de respaldo
         run: python run.py
 
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          # Añadimos solo lo necesario: reportes y base de datos
+          git add data/ README.md README.es.md
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: auto-update domains and CID [skip ci]"
+          git pull --rebase -X theirs
+          git push
+
       - name: Update GitHub repository homepage
+        # Va al final y es opcional: si caduca MY_PAT, los datos ya están guardados
+        continue-on-error: true
         env:
           GH_PAT: ${{ secrets.MY_PAT }}
         run: |
@@ -59,13 +74,3 @@ jobs:
             -H "Accept: application/vnd.github.v3+json" \
             https://api.github.com/repos/${{ github.repository }} \
             -d "{\"homepage\":\"$NEW_URL\"}"
-
-      - name: Commit and push changes
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          # Añadimos solo lo necesario: reportes y base de datos
-          git add data/ README.md README.es.md
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: auto-update domains and CID [skip ci]"
-          git pull --rebase -X theirs
-          git push
