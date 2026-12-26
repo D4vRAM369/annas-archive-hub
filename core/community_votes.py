@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests as http
 
-from config.settings import MIN_VOTER_ACCOUNT_DAYS, VOTE_LABEL, VOTE_THRESHOLD
+from config.settings import MIN_VOTER_ACCOUNT_DAYS, VOTE_LABEL, VOTE_THRESHOLD, VOTES_WEB_URL
 
 # Tope por ejecución: evita que alguien inunde el repo de issues mencionando dominios falsos
 MAX_NEW_ISSUES = 5
@@ -27,6 +27,11 @@ to a vote on its legitimacy and usefulness.
 
 **Dominio / Domain:** `{domain}`
 
+### 🗳️ Votos reales / Real votes: 👍 {up} · 👎 {down}
+
+Contados por el bot el {when}. / Counted by the bot on {when}.
+[Ver recuento en vivo / See live count]({web})
+
 ### 👇 Vota con los botones 👍 y 👎 al final de este mensaje / Vote with the 👍 and 👎 buttons below
 
 | Botón / Button | Significado / Meaning |
@@ -34,8 +39,8 @@ to a vote on its legitimacy and usefulness.
 | 👍 | **A favor / In favour:** legítimo y útil / legitimate and useful |
 | 👎 | **En contra / Against:** falso, peligroso o inútil / fake, dangerous or useless |
 
-El número de cada botón incluye 1 del bot, que no cuenta: solo está para que veas los dos botones. / \
-Each button's number includes 1 from the bot, which does not count: it only keeps both buttons visible.
+Los botones empiezan en 1 porque el bot los pulsa para que se vean; ese voto no cuenta. / \
+The buttons start at 1 because the bot presses them to keep them visible; that vote does not count.
 
 Se aprueba con {n} votos netos y se rechaza con -{n}. / Approved at {n} net votes, rejected at -{n}.
 Solo cuentan cuentas con más de {days} días. / Only accounts older than {days} days count.
@@ -50,8 +55,10 @@ def issue_title(domain):
     return f"Votación de dominio / Domain vote: {domain}"
 
 
-def issue_body(domain):
-    return _BODY.format(domain=domain, n=VOTE_THRESHOLD, days=MIN_VOTER_ACCOUNT_DAYS)
+def issue_body(domain, up=0, down=0):
+    when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    return _BODY.format(domain=domain, n=VOTE_THRESHOLD, days=MIN_VOTER_ACCOUNT_DAYS,
+                        up=up, down=down, when=when, web=VOTES_WEB_URL)
 
 
 def _enabled():
@@ -86,22 +93,23 @@ def _show_buttons(number, present=()):
 
 
 def _read_votes(number, cache):
-    """Devuelve (👍 menos 👎, reacciones del bot). Ignora bots, cuentas recientes y votos dobles."""
+    """Devuelve (👍, 👎, reacciones del bot). Ignora bots, cuentas recientes y votos dobles."""
     choices, from_bot, page = {}, set(), 1
     while True:
         batch = _api("get", f"{_issues_path()}/{number}/reactions", params={"per_page": 100, "page": page})
         for reaction in batch:
             user = reaction.get("user") or {}
-            if user.get("type") == "Bot":
+            # La API etiqueta a github-actions[bot] como "User": manda el sufijo del nombre,
+            # que ninguna persona puede usar en GitHub
+            if user.get("type") == "Bot" or user.get("login", "").endswith("[bot]"):
                 from_bot.add(reaction["content"])
             elif user.get("type") == "User" and reaction["content"] in ("+1", "-1"):
                 choices.setdefault(user["login"], set()).add(int(reaction["content"]))
         if len(batch) < 100:
             break
         page += 1
-    net = sum(next(iter(c)) for login, c in choices.items()
-              if len(c) == 1 and _is_old_enough(login, cache))
-    return net, from_bot
+    valid = [next(iter(c)) for login, c in choices.items() if len(c) == 1 and _is_old_enough(login, cache)]
+    return valid.count(1), valid.count(-1), from_bot
 
 
 def sync_votes(voter):
@@ -114,10 +122,11 @@ def sync_votes(voter):
             continue
         try:
             issue = _api("get", f"{_issues_path()}/{info['issue']}")
-            net, from_bot = _read_votes(info["issue"], cache)
+            up, down, from_bot = _read_votes(info["issue"], cache)
         except Exception as e:  # sin respuesta de GitHub se conserva la decisión anterior
             print(f"  [!] Votos de {domain}: {type(e).__name__}: {str(e)[:80]}")
             continue
+        net = up - down
         if issue["state"] == "closed":
             approved = issue.get("state_reason") == "completed"
             rejected = not approved
@@ -128,8 +137,7 @@ def sync_votes(voter):
         if issue["state"] == "open":
             try:
                 _show_buttons(info["issue"], from_bot)
-                if issue.get("body") != issue_body(domain):
-                    _api("patch", f"{_issues_path()}/{info['issue']}", json={"body": issue_body(domain)})
+                _api("patch", f"{_issues_path()}/{info['issue']}", json={"body": issue_body(domain, up, down)})
             except Exception as e:  # es solo presentación: el recuento ya está hecho
                 print(f"  [!] Botones de {domain}: {type(e).__name__}: {str(e)[:80]}")
     voter.save()

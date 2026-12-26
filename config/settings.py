@@ -151,6 +151,7 @@ VOTE_THRESHOLD = 3
 MIN_VOTER_ACCOUNT_DAYS = 30
 VOTE_LABEL = "domain-vote"
 VOTES_URL = f"https://github.com/D4vRAM369/annas-archive-hub/issues?q=label%3A{VOTE_LABEL}"
+VOTES_WEB_URL = "https://d4vram369.github.io/annas-archive-hub/report.html#community"
 # Archivos de datos
 DATA_DIR = "data"
 DOMAINS_FILE = f"{DATA_DIR}/domains.json"

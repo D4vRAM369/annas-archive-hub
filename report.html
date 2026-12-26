@@ -407,6 +407,9 @@
       domains = d || {};
       render();
       document.getElementById("report").hidden = false;
+      // El reporte estaba oculto al cargar, así que el navegador no pudo saltar a #community
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
       loadLiveVotes();
     })
     .catch(function (e) {
