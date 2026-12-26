@@ -46,7 +46,8 @@
     "timestamp": "2026-04-10T16:36:57.420902",
     "votes": 0,
     "verified": false,
-    "issue": 15
+    "issue": 15,
+    "rejected": false
   },
   "z-library.se": {
     "proposed_by": "auto-crawler",
@@ -83,6 +84,7 @@
     "timestamp": "2026-12-26T18:06:49.791042",
     "votes": 0,
     "verified": false,
-    "issue": 16
+    "issue": 16,
+    "rejected": false
   }
 }
