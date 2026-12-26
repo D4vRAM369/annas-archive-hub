@@ -52,13 +52,13 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Latest Report (IPFS — Immutable)
 
-**Current CID:** `QmUGi6BmsdoUP4sHo37WCEL1ZhZqz5wQRZ7F9RybrocUWB`
+**Current CID:** `QmSc4VK4LA1NqFBJyJnvgwSC6QVaiPgWymnE4jRyHjEApu`
 
 | Gateway | Link |
 |---------|------|
-| ipfs.io | [Open report](https://ipfs.io/ipfs/QmUGi6BmsdoUP4sHo37WCEL1ZhZqz5wQRZ7F9RybrocUWB) |
-| dweb.link | [Open report](https://dweb.link/ipfs/QmUGi6BmsdoUP4sHo37WCEL1ZhZqz5wQRZ7F9RybrocUWB) |
-| inbrowser.link (recommended) | [Open report](https://bafybeicyeoppdyzv6loi3vl4jynvc4btl6jmcucgavy2vgvcm6acxzxj4a.ipfs.inbrowser.link/) |
+| ipfs.io | [Open report](https://ipfs.io/ipfs/QmSc4VK4LA1NqFBJyJnvgwSC6QVaiPgWymnE4jRyHjEApu) |
+| dweb.link | [Open report](https://dweb.link/ipfs/QmSc4VK4LA1NqFBJyJnvgwSC6QVaiPgWymnE4jRyHjEApu) |
+| inbrowser.link (recommended) | [Open report](https://bafybeib7mfmornragbiwa6zo6hm7vsnulodhzmeurngbdlwchhtldeibyy.ipfs.inbrowser.link/) |
 
 > 🌐 **Readable web report, with clickable links:** [https://d4vram369.github.io/annas-archive-hub/report.html](https://d4vram369.github.io/annas-archive-hub/report.html)
 >
@@ -75,11 +75,11 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 > ⛔ No working domain right now: any that still answer only show a shutdown notice or a parked/ad page, so they are not listed. Anna's Archive shut down on December 16, 2026 (see the notice above).
 
-### Libgen (related service)
+### Z-Library (related service)
 
 | Domain | Status |
 |--------|--------|
-| [libgen.la](https://libgen.la/) | ✅ Active |
+| [welib.gl](https://welib.gl/) | ✅ Active |
 
 > ⚠️ Z-Library mirrors [z-lib.gl](https://z-lib.gl/), [go-to-library.sk](https://go-to-library.sk/), [z-lib.gd](https://z-lib.gd/), [z-library.sk](https://z-library.sk/), [1lib.sk](https://1lib.sk/) require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).
 > 🌍 Domains are verified from GitHub servers (USA). Your ISP/country may block some (e.g. `.gd`/`.li` in Spain): try another.
