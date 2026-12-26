@@ -112,8 +112,44 @@ Mastodon      ──┘
 | ✅ Smart verification | curl_cffi with Chrome impersonation to bypass blocks |
 | 🚫 Spam filtering | Blocks fake domains and spam Telegram channels |
 | 📦 IPFS publishing | Immutable report pinned to Pinata — no server needed |
-| 🗳️ Community voting | 🧪 Experimental: doubtful domains are decided by 👍/👎 on [GitHub issues](https://github.com/D4vRAM369/annas-archive-hub/issues?q=label%3Adomain-vote) |
+| 🗳️ Community voting | 🧪 Experimental: doubtful domains are decided by the community with 👍/👎 — [how to vote](#vote) |
 | ⏱️ Auto-scheduled | Runs unattended via cron every 12 hours |
+
+---
+
+<a id="vote"></a>
+
+## 🗳️ Community Voting (experimental)
+
+Some domains look like a known library, but the bot can't tell whether they are legitimate. Those are **not published directly**: the community decides.
+
+**👉 [See the open polls on the web](https://d4vram369.github.io/annas-archive-hub/report.html#community)** · [List of polls on GitHub](https://github.com/D4vRAM369/annas-archive-hub/issues?q=label%3Adomain-vote)
+
+### How to vote
+
+1. Open the ["Community-voted"](https://d4vram369.github.io/annas-archive-hub/report.html#community) section of the web report. Each pending domain shows its current 👍 and 👎 count.
+2. Press **Vote**. The poll for that domain opens; it is a GitHub issue.
+3. Sign in to GitHub and press a button at the end of the message: 👍 if it is legitimate and useful, 👎 if it is fake, dangerous or useless.
+
+To change your vote, remove your reaction and press the other one. If you leave both, your vote doesn't count.
+
+### How it is decided
+
+The bot counts the votes every 12 hours. Net votes = 👍 minus 👎.
+
+| Result | What happens |
+|--------|--------------|
+| **+3 net votes** | Published in a separate section, marked as experimental and only while the site works |
+| **−3 net votes** | Rejected and no longer tested |
+| In between | Stays pending |
+
+- **One vote per account**, and only GitHub accounts older than 30 days count.
+- **The GitHub buttons start at 1** because the bot presses them to keep them visible. That vote doesn't count, and the web page already subtracts it.
+- **The count on the web page is a guide:** it is read live from GitHub and includes recent accounts that the bot later discards.
+- **Pending domains are shown without a link** on the web page, because they could be dangerous.
+- A maintainer can settle a poll by closing the issue.
+
+> 🧪 These links are experimental: there is no promise of stability, and having votes does not guarantee they are safe. If a page asks you to paste a command into a terminal, close it and vote 👎.
 
 ---
 
@@ -165,15 +201,6 @@ python main.py
   9. Crawl social sources         → Reddit, X/Twitter, Telegram, Mastodon
   0. Exit
 ```
-
-### Community voting (experimental)
-
-Domains that look like a known library but can't be trusted automatically are **not published**. The bot opens a GitHub issue for each one, and anyone with a GitHub account older than 30 days can vote with 👍 or 👎:
-
-- **+3 net votes:** published in a separate section, only while the site works.
-- **−3 net votes:** rejected and no longer tested.
-
-> 🧪 These links are experimental: there is no promise of stability, and they are subject to a vote on their legitimacy and usefulness. Having votes does not guarantee they are safe. Votes are counted every 12 h.
 
 ### Option B — Automated pipeline (`run.py`)
 
