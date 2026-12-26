@@ -106,11 +106,11 @@ Mastodon      ──┘
 
 | Función | Descripción |
 |---------|-------------|
-| 🕷️ Rastreador multi-fuente | open-slum.org + Reddit + X/Twitter + Telegram + Mastodon |
+| 🕷️ Rastreador multi-fuente | open-slum.org + Wikipedia + Lemmy + Mastodon + Reddit + X/Twitter + Telegram |
 | ✅ Verificación inteligente | curl_cffi con impersonación de Chrome para evitar bloqueos |
 | 🚫 Filtro anti-spam | Bloquea dominios falsos y canales de Telegram impostores |
 | 📦 Publicación en IPFS | Reporte inmutable pinneado en Pinata — sin servidor propio |
-| 🗳️ Sistema de votación | ⚠️ No disponible actualmente — los dominios se descubren solo mediante los crawlers |
+| 🗳️ Votación de la comunidad | 🧪 Experimental: los dominios dudosos se deciden con 👍/👎 en [issues de GitHub](https://github.com/D4vRAM369/annas-archive-hub/issues?q=label%3Adomain-vote) |
 | ⏱️ Automatización | Se ejecuta solo vía cron cada 12 horas |
 
 ---
@@ -153,10 +153,10 @@ python main.py
 ╚════════════════════════════════════════════════════════════════════════════╝
 
   1. Probar dominios estáticos       → comprueba la lista de dominios fijos
-  2. Probar todos los dominios       → estáticos + dominios votados
+  2. Probar todos los dominios       → estáticos + dominios aprobados
   3. Añadir dominio manualmente      → proponer un nuevo dominio
-  4. Votar por un dominio            → dar un voto a un dominio candidato
-  5. Ver dominios pendientes         → candidatos esperando votos
+  4. Votar por un dominio            → muestra la página de votación en GitHub
+  5. Ver dominios pendientes         → dominios sin decidir
   6. Publicar reporte en IPFS        → pinnear en Pinata / nodo local
   7. Mostrar último hash IPFS        → CID actual + URLs públicas
   8. Rastrear open-slum.org          → descubrir dominios nuevos
@@ -164,7 +164,14 @@ python main.py
   0. Salir
 ```
 
-> ⚠️ **Nota:** El sistema de votación (opciones 3–5) no funciona actualmente. Los dominios nuevos se descubren exclusivamente mediante los crawlers automáticos (opciones 8–9).
+### Votación de la comunidad (experimental)
+
+Los dominios que se parecen a una biblioteca conocida, pero de los que no podemos fiarnos automáticamente, **no se publican**. El bot abre un issue de GitHub para cada uno, y cualquiera con una cuenta de GitHub de más de 30 días puede votar con 👍 o 👎:
+
+- **+3 votos netos:** se publica en una sección aparte, solo mientras la web funcione.
+- **−3 votos netos:** se rechaza y no se vuelve a probar.
+
+> 🧪 Estos enlaces son experimentales: no prometen estabilidad y están sujetos a votación para verificar su legitimidad y utilidad. Que tengan votos no garantiza que sean seguros. Los votos se recuentan cada 12 h.
 
 ### Opción B — Pipeline automático (`run.py`)
 
@@ -223,9 +230,11 @@ anna-archive-hub/
 │   ├── domain_tester.py       # Verificación con curl_cffi
 │   ├── domain_extractor.py    # Extracción regex de texto libre
 │   ├── open_slum_crawler.py   # Rastreador de open-slum.org
-│   ├── social_crawler.py      # Reddit, X, Telegram, Mastodon
+│   ├── wikipedia_crawler.py   # Dominios oficiales de las fichas de Wikipedia
+│   ├── community_votes.py     # Votación mediante issues de GitHub
+│   ├── social_crawler.py      # Reddit, X, Telegram, Mastodon, Lemmy
 │   ├── ipfs_publisher.py      # Publicación IPFS / Pinata
-│   └── voter.py               # Sistema de votación comunitaria
+│   └── voter.py               # Base de datos de dominios candidatos
 ├── data/
 │   ├── current_report.json    # Último reporte generado
 │   └── ipfs_hash.txt          # Último CID publicado

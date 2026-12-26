@@ -14,6 +14,7 @@ concurrency:
 
 permissions:
   contents: write    # Permite al bot hacer push de cambios
+  issues: write      # Votaciones de dominios
   pages: write       # Opcional, por si usas GitHub Pages
   id-token: write    # Opcional
 
@@ -45,6 +46,7 @@ jobs:
           PINATA_API_KEY: ${{ secrets.PINATA_API_KEY }}
           PINATA_API_SECRET: ${{ secrets.PINATA_API_SECRET }}
           FILEBASE_TOKEN: ${{ secrets.FILEBASE_TOKEN }}  # opcional: copia de respaldo
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # votaciones
         run: python run.py
 
       - name: Commit and push changes

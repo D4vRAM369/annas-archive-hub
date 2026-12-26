@@ -450,7 +450,7 @@
     <div class="step-num" data-i18n="k11">PASO 3</div>
     <span class="step-icon">🗳️</span>
     <div class="step-title" data-i18n="k17">Votación</div>
-    <div class="step-desc" data-i18n="k18">La comunidad vota dominios dudosos. Al llegar a 3 votos, el dominio se marca como verificado.</div>
+    <div class="step-desc" data-i18n="k18">La comunidad vota dominios dudosos con 👍/👎 en GitHub. Con 3 votos netos se publica aparte, como experimental.</div>
     <span class="step-tag tag-blue" data-i18n="k19">umbral: 3 votos</span>
   </div>
   <div class="pipeline-step">
@@ -614,7 +614,7 @@
   <div class="tl-item amber">
     <div class="tl-time" data-i18n="k54">FASE 2 — zona gris (Cloudflare)</div>
     <div class="tl-title" data-i18n="k55">El dominio devuelve 503 o página de verificación</div>
-    <div class="tl-desc" data-i18n="k56">Se mueve a <code>manual_verify</code>. Cualquier usuario puede abrirlo en el navegador y votarlo. Con 3 votos → pasa a verificado.</div>
+    <div class="tl-desc" data-i18n="k56">Los espejos conocidos van en <code>manual_verify</code>: el bot no puede comprobarlos y hay que abrirlos en el navegador.</div>
   </div>
   <div class="tl-item green">
     <div class="tl-time" data-i18n="k57">FASE 3 — activo y publicado</div>
@@ -820,7 +820,7 @@ ipfs cat <span class="str">$(curl -s https://d4vram369.github.io/annas-archive-h
 "k15": "Verification",
 "k16": "Each domain is tested with curl_cffi (impersonating Chrome). It tells apart active / Cloudflare / down.",
 "k17": "Voting",
-"k18": "The community votes on doubtful domains. At 3 votes, the domain is marked as verified.",
+"k18": "The community votes on doubtful domains with 👍/👎 on GitHub. At 3 net votes it is listed separately, as experimental.",
 "k19": "threshold: 3 votes",
 "k20": "The report is published on IPFS. The hash is immutable. No server of your own needed.",
 "k21": "permanent hash",
@@ -858,7 +858,7 @@ ipfs cat <span class="str">$(curl -s https://d4vram369.github.io/annas-archive-h
 "k53": "curl_cffi impersonates Chrome 120 and sends a GET to the domain. If it returns HTTP 2xx/3xx <strong>and</strong> the page has the real search box (links to <code>/search</code> or <code>/md5/</code>) → it is added to the report as <code>active_auto</code>.",
 "k54": "PHASE 2 — grey zone (Cloudflare)",
 "k55": "The domain returns 503 or a verification page",
-"k56": "It moves to <code>manual_verify</code>. Anyone can open it in a browser and vote for it. At 3 votes → it becomes verified.",
+"k56": "Known mirrors go in <code>manual_verify</code>: the bot can't check them, so they must be opened in a browser.",
 "k57": "PHASE 3 — active and published",
 "k58": "The domain appears in the IPFS report",
 "k59": "The <code>current_report.json</code> report is uploaded to IPFS. The hash is saved in <code>ipfs_hash.txt</code> and shared via QR / USB stick / GitHub.",

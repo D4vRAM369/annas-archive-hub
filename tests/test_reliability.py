@@ -12,12 +12,12 @@ class Resp:
         self.url, self.text, self.status_code = url, text, status
 
 
-def make_tester(monkeypatch, *responses, trusted=()):
+def make_tester(monkeypatch, *responses, trusted=(), vetted=None):
     """Tester cuyas peticiones devuelven `responses` en orden; anota las esperas."""
     queue, waits = list(responses), []
     monkeypatch.setattr(dt.requests, "get", lambda url, **kw: queue.pop(0))
     monkeypatch.setattr(dt.time, "sleep", waits.append)
-    t = dt.DomainTester(trusted=trusted)
+    t = dt.DomainTester(trusted=trusted, vetted=vetted)
     t.queue, t.waits = queue, waits
     return t
 
@@ -46,9 +46,28 @@ def test_impostor_goes_to_review_not_to_report(monkeypatch):
     assert t.by_service == {} and t.shutdown == {}
     assert t.review == ["libgen-free-login.sk"]
 
-def test_host_approved_by_hand_is_published(monkeypatch):
+def test_approved_host_is_published_apart_as_experimental(monkeypatch):
     t = make_tester(monkeypatch, Resp("https://z-library.example/"), trusted=["z-library.example"])
     assert t.test_multiple(["z-library.example"]) == ["https://z-library.example/"]
+    assert t.community == ["https://z-library.example/"] and t.by_service == {}
+
+def test_exact_name_seen_only_in_open_sources_needs_review(monkeypatch):
+    t = make_tester(monkeypatch, Resp("https://libgen.fun/"), vetted={"libgen.la"})
+    assert t.test_multiple(["libgen.fun"]) == [] and t.review == ["libgen.fun"]
+
+@pytest.mark.parametrize("candidate,final", [
+    ("libgen.la", "https://libgen.la/"),        # ya conocido
+    ("libgen.fun", "https://www.libgen.la/"),   # redirige a uno conocido
+    ("libgen.la", "https://libgen.bz/"),        # uno conocido redirige a otro nombre exacto
+])
+def test_vetted_origin_or_destination_is_published(monkeypatch, candidate, final):
+    t = make_tester(monkeypatch, Resp(final), vetted={"libgen.la"})
+    assert t.test_multiple([candidate]) == [final] and t.by_service == {"libgen": [final]}
+
+def test_same_destination_is_listed_once(monkeypatch):
+    t = make_tester(monkeypatch, *[Resp("https://welib.gl/")] * 2)
+    assert t.test_multiple(["welib.org", "welib.gl"]) == ["https://welib.gl/"]
+    assert t.by_service == {"zlibrary": ["https://welib.gl/"]}
 
 def test_parked_libgen_is_not_active(monkeypatch):
     t = make_tester(monkeypatch, Resp("https://libgen.gl/", "<title>libgen.gl</title><a>Click here to enter</a>"))
@@ -93,7 +112,9 @@ def pipeline(monkeypatch, tmp_path, cid, key="k"):
     class Voter:
         domains = {"libgen.vg": {"verified": False}, "zlibrary.sk": {"verified": False}}
         def get_verified(self): return []
+        def get_rejected(self): return []
         def propose(self, domain, proposed_by): proposed.append((domain, proposed_by))
+        def send_to_review(self, domain): proposed.append((domain, "needs-review"))
 
     class Publisher:
         pinata_key = pinata_secret = key
@@ -108,6 +129,9 @@ def pipeline(monkeypatch, tmp_path, cid, key="k"):
     monkeypatch.setattr(run, "Voter", Voter)
     monkeypatch.setattr(run, "IPFSPublisher", Publisher)
     monkeypatch.setattr(run, "crawl_open_slum", lambda: [])
+    monkeypatch.setattr(run, "crawl_wikipedia", lambda: [])
+    monkeypatch.setattr(run, "sync_votes", lambda voter: None)
+    monkeypatch.setattr(run, "open_vote_issues", lambda voter: None)
     monkeypatch.setattr(run.SocialCrawler, "crawl_all", lambda self: [])
     monkeypatch.setattr(run.DomainTester, "test_multiple", test_multiple)
     run.main()

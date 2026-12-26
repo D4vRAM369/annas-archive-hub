@@ -5,11 +5,11 @@ Módulo para la votación colaborativa de dominios.
 import json
 import os
 from datetime import datetime
-from config.settings import DOMAINS_FILE, VOTE_THRESHOLD
+from config.settings import DOMAINS_FILE
 
 class Voter:
     """
-    Gestiona propuestas y votos locales de dominios candidatos.
+    Guarda los dominios candidatos y su estado. Los votos se cuentan en community_votes.py.
     """
 
     def __init__(self):
@@ -42,23 +42,25 @@ class Voter:
         else:
             print(f"[*] Ya existe: {domain}")
     
-    def vote(self, domain):
-        """Vota por un dominio."""
-        if domain in self.domains:
-            self.domains[domain]["votes"] += 1
-            
-            if self.domains[domain]["votes"] >= VOTE_THRESHOLD:
-                self.domains[domain]["verified"] = True
-                print(f"[+] ¡VERIFICADO! {domain}")
-            
-            self._save_json(DOMAINS_FILE, self.domains)
-            print(f"[+] Voto registrado para {domain}")
-        else:
-            print(f"[!] Dominio no encontrado: {domain}")
-    
+    def send_to_review(self, domain):
+        """Marca un dominio dudoso para que lo decida la votación en GitHub."""
+        if domain not in self.domains:
+            self.propose(domain, proposed_by="needs-review")
+        elif self.domains[domain].get("proposed_by") != "needs-review":
+            self.domains[domain]["proposed_by"] = "needs-review"
+            self.save()
+
+    def save(self):
+        self._save_json(DOMAINS_FILE, self.domains)
+
     def get_pending(self):
-        """Devuelve dominios pendientes de verificación."""
-        return [d for d, info in self.domains.items() if not info.get("verified", False)]
+        """Devuelve dominios sin decidir (ni aprobados ni rechazados)."""
+        return [d for d, info in self.domains.items()
+                if not info.get("verified") and not info.get("rejected")]
+
+    def get_rejected(self):
+        """Devuelve dominios rechazados por votación."""
+        return [d for d, info in self.domains.items() if info.get("rejected")]
     
     def get_verified(self):
         """Devuelve dominios ya verificados."""
