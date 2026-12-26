@@ -120,7 +120,7 @@ def test_opens_one_issue_with_disclaimer_and_no_link(monkeypatch, voter):
     assert len(posted) == 1 and voter.domains["libgen.fun"]["issue"] == 101
     body = posted[0]["body"]
     assert "`libgen.fun`" in body and "https://libgen.fun" not in body
-    assert "Experimental" in body and "PowerShell" in body
+    assert "Experimental" in body and "PowerShell" in body and "👍 0 · 👎 0" in body
 
 def test_new_issue_gets_both_vote_buttons(monkeypatch, voter):
     github(monkeypatch, [])
@@ -131,13 +131,26 @@ def test_old_issue_gets_buttons_and_current_text(monkeypatch, voter):
     github(monkeypatch, [], issue={"state": "open", "body": "texto antiguo"})
     synced(voter)
     assert cv.seeded == [("1", "+1"), ("1", "-1")]
-    assert cv.patched == [cv.issue_body("libgen.fun")]
+    assert len(cv.patched) == 1 and "👍 0 · 👎 0" in cv.patched[0]
 
-def test_issue_already_prepared_is_not_touched(monkeypatch, voter):
-    github(monkeypatch, [vote("bot", "+1", "Bot"), vote("bot", "-1", "Bot"), vote("a", "+1")],
-           issue={"state": "open", "body": cv.issue_body("libgen.fun")})
+def test_issue_shows_real_votes_without_the_bot(monkeypatch, voter):
+    github(monkeypatch, [vote("bot", "+1", "Bot"), vote("bot", "-1", "Bot"), vote("a", "+1"),
+                         vote("b", "+1"), vote("c", "-1"), vote("new", "-1")], created={"new": NEW})
     assert synced(voter) == (1, False, False)
+    assert cv.seeded == []  # los botones ya estaban
+    assert "👍 2 · 👎 1" in cv.patched[0]
+
+def test_closed_issue_is_not_edited(monkeypatch, voter):
+    github(monkeypatch, [], issue={"state": "closed", "state_reason": "completed"})
+    synced(voter)
     assert cv.seeded == [] and cv.patched == []
+
+def test_bot_labelled_as_user_is_recognized_by_login(monkeypatch, voter):
+    # Visto en la API real: github-actions[bot] llega con type "User"
+    github(monkeypatch, [vote("github-actions[bot]", "+1"), vote("a", "+1")],
+           issue={"state": "open"})
+    assert synced(voter) == (1, False, False)
+    assert cv.seeded == [("1", "-1")]  # solo repone el botón que falta
 
 def test_reuses_existing_issue(monkeypatch, voter):
     posted = github(monkeypatch, [], issues=[{"number": 7, "title": cv.issue_title("libgen.fun")}])
