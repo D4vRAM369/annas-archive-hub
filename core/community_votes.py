@@ -27,10 +27,16 @@ to a vote on its legitimacy and usefulness.
 
 **Dominio / Domain:** `{domain}`
 
-- 👍 Legítimo y útil / Legitimate and useful
-- 👎 Falso, peligroso o inútil / Fake, dangerous or useless
+### 👇 Vota con los botones 👍 y 👎 al final de este mensaje / Vote with the 👍 and 👎 buttons below
 
-Vota con una reacción en este mensaje. / Vote with a reaction on this message.
+| Botón / Button | Significado / Meaning |
+|---|---|
+| 👍 | **A favor / In favour:** legítimo y útil / legitimate and useful |
+| 👎 | **En contra / Against:** falso, peligroso o inútil / fake, dangerous or useless |
+
+El número de cada botón incluye 1 del bot, que no cuenta: solo está para que veas los dos botones. / \
+Each button's number includes 1 from the bot, which does not count: it only keeps both buttons visible.
+
 Se aprueba con {n} votos netos y se rechaza con -{n}. / Approved at {n} net votes, rejected at -{n}.
 Solo cuentan cuentas con más de {days} días. / Only accounts older than {days} days count.
 
@@ -42,6 +48,10 @@ terminal, **close it and vote 👎**. Never enter passwords.
 
 def issue_title(domain):
     return f"Votación de dominio / Domain vote: {domain}"
+
+
+def issue_body(domain):
+    return _BODY.format(domain=domain, n=VOTE_THRESHOLD, days=MIN_VOTER_ACCOUNT_DAYS)
 
 
 def _enabled():
@@ -68,20 +78,30 @@ def _is_old_enough(login, cache):
     return cache[login]
 
 
-def _net_votes(number, cache):
-    """👍 menos 👎. Ignora bots, cuentas recientes y a quien vota las dos cosas."""
-    choices, page = {}, 1
+def _show_buttons(number, present=()):
+    """El bot reacciona con 👍 y 👎: sin ninguna reacción, GitHub no enseña esos botones."""
+    for content in ("+1", "-1"):
+        if content not in present:
+            _api("post", f"{_issues_path()}/{number}/reactions", json={"content": content})
+
+
+def _read_votes(number, cache):
+    """Devuelve (👍 menos 👎, reacciones del bot). Ignora bots, cuentas recientes y votos dobles."""
+    choices, from_bot, page = {}, set(), 1
     while True:
         batch = _api("get", f"{_issues_path()}/{number}/reactions", params={"per_page": 100, "page": page})
         for reaction in batch:
             user = reaction.get("user") or {}
-            if user.get("type") == "User" and reaction["content"] in ("+1", "-1"):
+            if user.get("type") == "Bot":
+                from_bot.add(reaction["content"])
+            elif user.get("type") == "User" and reaction["content"] in ("+1", "-1"):
                 choices.setdefault(user["login"], set()).add(int(reaction["content"]))
         if len(batch) < 100:
             break
         page += 1
-    return sum(next(iter(c)) for login, c in choices.items()
-               if len(c) == 1 and _is_old_enough(login, cache))
+    net = sum(next(iter(c)) for login, c in choices.items()
+              if len(c) == 1 and _is_old_enough(login, cache))
+    return net, from_bot
 
 
 def sync_votes(voter):
@@ -94,7 +114,7 @@ def sync_votes(voter):
             continue
         try:
             issue = _api("get", f"{_issues_path()}/{info['issue']}")
-            net = _net_votes(info["issue"], cache)
+            net, from_bot = _read_votes(info["issue"], cache)
         except Exception as e:  # sin respuesta de GitHub se conserva la decisión anterior
             print(f"  [!] Votos de {domain}: {type(e).__name__}: {str(e)[:80]}")
             continue
@@ -105,6 +125,13 @@ def sync_votes(voter):
             approved, rejected = net >= VOTE_THRESHOLD, net <= -VOTE_THRESHOLD
         info.update(votes=net, verified=approved, rejected=rejected)
         print(f"  [🗳️] {domain}: {net:+d} {'aprobado' if approved else 'rechazado' if rejected else 'pendiente'}")
+        if issue["state"] == "open":
+            try:
+                _show_buttons(info["issue"], from_bot)
+                if issue.get("body") != issue_body(domain):
+                    _api("patch", f"{_issues_path()}/{info['issue']}", json={"body": issue_body(domain)})
+            except Exception as e:  # es solo presentación: el recuento ya está hecho
+                print(f"  [!] Botones de {domain}: {type(e).__name__}: {str(e)[:80]}")
     voter.save()
 
 
@@ -127,11 +154,12 @@ def open_vote_issues(voter):
                     continue
                 number = _api("post", _issues_path(), json={
                     "title": issue_title(domain), "labels": [VOTE_LABEL],
-                    "body": _BODY.format(domain=domain, n=VOTE_THRESHOLD, days=MIN_VOTER_ACCOUNT_DAYS),
+                    "body": issue_body(domain),
                 })["number"]
                 created += 1
                 print(f"  [🗳️] Votación abierta para {domain}: #{number}")
             voter.domains[domain]["issue"] = number
+            _show_buttons(number)
     except Exception as e:
         print(f"  [!] No se pudieron abrir votaciones: {type(e).__name__}: {str(e)[:80]}")
     voter.save()
