@@ -52,13 +52,13 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Latest Report (IPFS — Immutable)
 
-**Current CID:** `QmYzyszNDuuceo6zom1zNCQVVspDLsXcdam2ZmKUugjQC7`
+**Current CID:** `QmPL5wLbFQM4iWgWsv2yoFLwseVQSLfzUxh3cJTtKckFsn`
 
 | Gateway | Link |
 |---------|------|
-| ipfs.io | [Open report](https://ipfs.io/ipfs/QmYzyszNDuuceo6zom1zNCQVVspDLsXcdam2ZmKUugjQC7) |
-| dweb.link | [Open report](https://dweb.link/ipfs/QmYzyszNDuuceo6zom1zNCQVVspDLsXcdam2ZmKUugjQC7) |
-| inbrowser.link (recommended) | [Open report](https://bafybeie6m2o3k3ksyoip3lcga4vqvvdolspjadmphbmvatdh5w2zufcdaa.ipfs.inbrowser.link/) |
+| ipfs.io | [Open report](https://ipfs.io/ipfs/QmPL5wLbFQM4iWgWsv2yoFLwseVQSLfzUxh3cJTtKckFsn) |
+| dweb.link | [Open report](https://dweb.link/ipfs/QmPL5wLbFQM4iWgWsv2yoFLwseVQSLfzUxh3cJTtKckFsn) |
+| inbrowser.link (recommended) | [Open report](https://bafybeiaow2q3jjigsj6sa4ov6vq6kecz5v5sewbzwgaxacue5jwknae5me.ipfs.inbrowser.link/) |
 
 > 🌐 **Readable web report, with clickable links:** [https://d4vram369.github.io/annas-archive-hub/report.html](https://d4vram369.github.io/annas-archive-hub/report.html)
 >
@@ -79,10 +79,7 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 | Domain | Status |
 |--------|--------|
-| [libgen.bz](https://libgen.bz/) | ✅ Active |
-| [libgen.gl](https://libgen.gl/) | ✅ Active |
 | [libgen.la](https://libgen.la/) | ✅ Active |
-| [libgen.vg](https://libgen.vg/) | ✅ Active |
 
 > ⚠️ Z-Library mirrors [z-lib.gl](https://z-lib.gl/), [go-to-library.sk](https://go-to-library.sk/), [z-lib.gd](https://z-lib.gd/), [z-library.sk](https://z-library.sk/), [1lib.sk](https://1lib.sk/) require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).
 > 🌍 Domains are verified from GitHub servers (USA). Your ISP/country may block some (e.g. `.gd`/`.li` in Spain): try another.
