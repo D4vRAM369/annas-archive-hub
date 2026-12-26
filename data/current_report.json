@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T17:54:45.884270",
+  "timestamp": "2026-12-26T18:06:51.147882",
   "annas_archive_notice": {
     "status": "shut_down",
     "date": "2026-12-16",
@@ -22,7 +22,6 @@
   "related_services": {
     "zlibrary": [
       "https://welib.gl/",
-      "https://welib.gl/",
       "https://z-lib.gl/",
       "https://go-to-library.sk/",
       "https://z-lib.gd/",
@@ -37,10 +36,17 @@
     "z-library.sk",
     "1lib.sk"
   ],
+  "community_voted": {
+    "disclaimer": {
+      "es": "Enlaces experimentales: no prometen estabilidad y están sujetos a votación para verificar su legitimidad y utilidad. Que tengan votos no garantiza que sean seguros.",
+      "en": "Experimental links: no promise of stability, and subject to a vote on their legitimacy and usefulness. Having votes does not guarantee they are safe."
+    },
+    "urls": []
+  },
   "not_working": {
     "annas_archive": [
-      "https://annas-archive.gl/",
       "https://annas-archive.gd/",
+      "https://annas-archive.gl/",
       "https://annas-archive.li/",
       "https://annas-archive.pk/"
     ]
