@@ -48,7 +48,12 @@ def vote(user, content, kind="User"): return {"user": {"login": user, "type": ki
 def github(monkeypatch, reactions, issue=None, created=None, issues=()):
     """Simula la API de GitHub. Devuelve la lista de issues creados."""
     posted = []
+    cv.seeded, cv.patched = [], []
     def api(method, path, **kw):
+        if method == "patch":
+            cv.patched.append(kw["json"]["body"]); return {}
+        if method == "post" and path.endswith("/reactions"):
+            cv.seeded.append((path.split("/")[-2], kw["json"]["content"])); return {}
         if method == "post":
             posted.append(kw["json"]); return {"number": 100 + len(posted)}
         if path.startswith("/users/"): return {"created_at": (created or {}).get(path[7:], OLD)}
@@ -116,6 +121,23 @@ def test_opens_one_issue_with_disclaimer_and_no_link(monkeypatch, voter):
     body = posted[0]["body"]
     assert "`libgen.fun`" in body and "https://libgen.fun" not in body
     assert "Experimental" in body and "PowerShell" in body
+
+def test_new_issue_gets_both_vote_buttons(monkeypatch, voter):
+    github(monkeypatch, [])
+    cv.open_vote_issues(voter)
+    assert cv.seeded == [("101", "+1"), ("101", "-1")]
+
+def test_old_issue_gets_buttons_and_current_text(monkeypatch, voter):
+    github(monkeypatch, [], issue={"state": "open", "body": "texto antiguo"})
+    synced(voter)
+    assert cv.seeded == [("1", "+1"), ("1", "-1")]
+    assert cv.patched == [cv.issue_body("libgen.fun")]
+
+def test_issue_already_prepared_is_not_touched(monkeypatch, voter):
+    github(monkeypatch, [vote("bot", "+1", "Bot"), vote("bot", "-1", "Bot"), vote("a", "+1")],
+           issue={"state": "open", "body": cv.issue_body("libgen.fun")})
+    assert synced(voter) == (1, False, False)
+    assert cv.seeded == [] and cv.patched == []
 
 def test_reuses_existing_issue(monkeypatch, voter):
     posted = github(monkeypatch, [], issues=[{"number": 7, "title": cv.issue_title("libgen.fun")}])
