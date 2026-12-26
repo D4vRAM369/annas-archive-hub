@@ -110,8 +110,44 @@ Mastodon      ──┘
 | ✅ Verificación inteligente | curl_cffi con impersonación de Chrome para evitar bloqueos |
 | 🚫 Filtro anti-spam | Bloquea dominios falsos y canales de Telegram impostores |
 | 📦 Publicación en IPFS | Reporte inmutable pinneado en Pinata — sin servidor propio |
-| 🗳️ Votación de la comunidad | 🧪 Experimental: los dominios dudosos se deciden con 👍/👎 en [issues de GitHub](https://github.com/D4vRAM369/annas-archive-hub/issues?q=label%3Adomain-vote) |
+| 🗳️ Votación de la comunidad | 🧪 Experimental: los dominios dudosos los decide la comunidad con 👍/👎 — [cómo votar](#votar) |
 | ⏱️ Automatización | Se ejecuta solo vía cron cada 12 horas |
+
+---
+
+<a id="votar"></a>
+
+## 🗳️ Votación de la comunidad (experimental)
+
+Algunos dominios se parecen a una biblioteca conocida, pero el bot no puede saber si son legítimos. Esos **no se publican directamente**: los decide la comunidad.
+
+**👉 [Ver las votaciones abiertas en la web](https://d4vram369.github.io/annas-archive-hub/report.html#community)** · [Lista de votaciones en GitHub](https://github.com/D4vRAM369/annas-archive-hub/issues?q=label%3Adomain-vote)
+
+### Cómo votar
+
+1. Abre la sección [«Votados por la comunidad»](https://d4vram369.github.io/annas-archive-hub/report.html#community) del reporte web. Cada dominio pendiente muestra su recuento actual de 👍 y 👎.
+2. Pulsa **Votar**. Se abre la votación de ese dominio, que es un issue de GitHub.
+3. Inicia sesión en GitHub y pulsa un botón al final del mensaje: 👍 si es legítimo y útil, 👎 si es falso, peligroso o inútil.
+
+Para cambiar tu voto, quita la reacción y pulsa la otra. Si dejas las dos, tu voto no cuenta.
+
+### Cómo se decide
+
+El bot recuenta los votos cada 12 horas. Votos netos = 👍 menos 👎.
+
+| Resultado | Qué ocurre |
+|-----------|------------|
+| **+3 votos netos** | Se publica en una sección aparte, marcada como experimental y solo mientras la web funcione |
+| **−3 votos netos** | Se rechaza y no se vuelve a probar |
+| Entre medias | Sigue pendiente |
+
+- **Un voto por cuenta**, y solo cuentan las cuentas de GitHub con más de 30 días.
+- **Los botones de GitHub empiezan en 1** porque el bot los pulsa para que se vean. Ese voto no cuenta, y la web ya lo resta.
+- **El recuento de la web es orientativo:** se lee en vivo de GitHub e incluye cuentas recientes que el bot descarta después.
+- **Los dominios pendientes aparecen sin enlace** en la web, porque podrían ser peligrosos.
+- Un mantenedor puede decidir una votación cerrando el issue.
+
+> 🧪 Estos enlaces son experimentales: no prometen estabilidad, y que tengan votos no garantiza que sean seguros. Si una página te pide pegar un comando en la terminal, ciérrala y vota 👎.
 
 ---
 
@@ -163,15 +199,6 @@ python main.py
   9. Rastrear fuentes sociales       → Reddit, X/Twitter, Telegram, Mastodon
   0. Salir
 ```
-
-### Votación de la comunidad (experimental)
-
-Los dominios que se parecen a una biblioteca conocida, pero de los que no podemos fiarnos automáticamente, **no se publican**. El bot abre un issue de GitHub para cada uno, y cualquiera con una cuenta de GitHub de más de 30 días puede votar con 👍 o 👎:
-
-- **+3 votos netos:** se publica en una sección aparte, solo mientras la web funcione.
-- **−3 votos netos:** se rechaza y no se vuelve a probar.
-
-> 🧪 Estos enlaces son experimentales: no prometen estabilidad y están sujetos a votación para verificar su legitimidad y utilidad. Que tengan votos no garantiza que sean seguros. Los votos se recuentan cada 12 h.
 
 ### Opción B — Pipeline automático (`run.py`)
 
