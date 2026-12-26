@@ -12,12 +12,14 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from config.settings import AUTO_VERIFIABLE, MANUAL_VERIFY
+from config.settings import AUTO_VERIFIABLE, COMMUNITY_DISCLAIMER, MANUAL_VERIFY, VOTES_URL
+from core.community_votes import open_vote_issues, sync_votes
 from core.domain_tester import DomainTester, is_blocked
 from core.open_slum_crawler import crawl_open_slum
 from core.social_crawler import SocialCrawler
 from core.ipfs_publisher import IPFSPublisher, browser_url
 from core.voter import Voter
+from core.wikipedia_crawler import crawl_wikipedia
 
 
 def update_readme(cid):
@@ -62,16 +64,18 @@ def update_readme(cid):
 _T = {
     "en": dict(d="Domain", s="Status", ok="✅ Active", dead="> ⛔ No working domain right now: any that still answer only show a shutdown notice or a parked/ad page, so they are not listed. Anna's Archive shut down on December 16, 2026 (see the notice above).", libgen="Libgen (related service)",
                zl="Z-Library (related service)",
+               com="Community-voted (experimental)", vote="Vote on pending domains",
                man="> ⚠️ Z-Library mirrors {m} require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).",
                geo="> 🌍 Domains are verified from GitHub servers (USA). Your ISP/country may block some (e.g. `.gd`/`.li` in Spain): try another."),
     "es": dict(d="Dominio", s="Estado", ok="✅ Activo", dead="> ⛔ Ningún dominio funciona ahora mismo: los que aún responden solo muestran un aviso de cierre o una página aparcada con publicidad, así que no se listan. Anna's Archive cerró el 16 de diciembre de 2026 (ver el aviso de arriba).", libgen="Libgen (servicio relacionado)",
                zl="Z-Library (servicio relacionado)",
+               com="Votados por la comunidad (experimental)", vote="Votar dominios pendientes",
                man="> ⚠️ Los espejos de Z-Library {m} requieren abrirse en el navegador por protección Cloudflare (van como `manual_verify` en el reporte).",
                geo="> 🌍 Los dominios se verifican desde servidores de GitHub (EE.UU.). Tu ISP/país puede bloquear alguno (p. ej. `.gd`/`.li` en España): prueba otro."),
 }
 
 
-def render_domains(by_service, manual, lang, shutdown=None):
+def render_domains(by_service, manual, lang, shutdown=None, community=None):
     """Markdown de las tablas por servicio. Los z-lib de manual_verify se suman a Z-Library.
 
     `shutdown` (servicio -> [url]) son dominios que responden pero no como biblioteca
@@ -98,10 +102,13 @@ def render_domains(by_service, manual, lang, shutdown=None):
     out = table("Anna's Archive", "annas_archive", by_service.get("annas_archive", []))
     out += table(t["libgen"], "libgen", by_service.get("libgen", []))
     out += table(t["zl"], "zlibrary", zl)
+    if community:
+        out += table(t["com"], "community", community)
+        out += f"> 🧪 {COMMUNITY_DISCLAIMER[lang]} [{t['vote']}]({VOTES_URL})\n\n"
     return out + t["man"].format(m=", ".join(link(d) for d in manual)) + "\n" + t["geo"] + "\n"
 
 
-def update_readme_domains(by_service, manual, shutdown=None):
+def update_readme_domains(by_service, manual, shutdown=None, community=None):
     """Reescribe la zona entre <!-- DOMAINS:START/END -->.
 
     Si no respondió NINGÚN servicio no toca nada: suele ser un fallo de red del runner,
@@ -118,7 +125,7 @@ def update_readme_domains(by_service, manual, shutdown=None):
             content = f.read()
         new = re.sub(
             r"(<!-- DOMAINS:START -->\n).*?(<!-- DOMAINS:END -->)",
-            lambda m: m.group(1) + render_domains(by_service, manual, lang, shutdown) + m.group(2),
+            lambda m: m.group(1) + render_domains(by_service, manual, lang, shutdown, community) + m.group(2),
             content, flags=re.S,
         )
         if new != content:
@@ -134,12 +141,15 @@ def main():
     print(f"Timestamp: {datetime.now()}\n")
 
     voter = Voter()
-    tester = DomainTester(trusted=voter.get_verified())
     publisher = IPFSPublisher()
+
+    # Los votos se recuentan antes de probar: lo aprobado se publica en esta misma ejecución
+    sync_votes(voter)
 
     # 1. Rastrear candidatos
     print("[1/5] Rastreando candidatos...")
     slum_domains = crawl_open_slum()
+    wiki_domains = crawl_wikipedia()
     sc = SocialCrawler()
     social_domains = sc.crawl_all()
 
@@ -148,10 +158,15 @@ def main():
     known_domains = list(voter.domains)
     print(f"  [+] Dominios conocidos en DB: {len(known_domains)}")
 
+    # Origen fiable: fuentes vigiladas y lo que ya conocíamos, salvo lo pendiente de votación
+    vetted = {*slum_domains, *wiki_domains, *AUTO_VERIFIABLE, *MANUAL_VERIFY,
+              *(d for d, info in voter.domains.items() if info.get("proposed_by") != "needs-review")}
+    tester = DomainTester(trusted=voter.get_verified(), vetted=vetted)
+
     # 3. Consolidar y Probar
     # Combinamos: estáticos + conocidos en DB + nuevos candidatos de crawlers
     all_candidates = list(dict.fromkeys(
-        slum_domains + social_domains + list(AUTO_VERIFIABLE) + known_domains
+        slum_domains + wiki_domains + social_domains + list(AUTO_VERIFIABLE) + known_domains
     ))
 
     # Filtrar bloqueados ANTES de testear: ni siquiera queremos gastar una
@@ -159,7 +174,8 @@ def main():
     blocked_found = [d for d in all_candidates if is_blocked(d)]
     if blocked_found:
         print(f"  [!] Ignorando {len(blocked_found)} dominio(s) bloqueado(s): {blocked_found}")
-    all_candidates = [d for d in all_candidates if not is_blocked(d)]
+    rejected = set(voter.get_rejected())
+    all_candidates = [d for d in all_candidates if not is_blocked(d) and d not in rejected]
 
     print(f"\n[2/5] Probando {len(all_candidates)} dominios...")
     active = tester.test_multiple(all_candidates)
@@ -172,18 +188,19 @@ def main():
         if domain not in AUTO_VERIFIABLE and domain not in known_domains:
             voter.propose(domain, proposed_by="auto-crawler")
 
-    # Sospechosos: se guardan sin publicar. Para aprobar uno: "verified": true en domains.json
+    # Dudosos: no se publican. Se abre una votación en GitHub para que decida la comunidad
     if tester.review:
         print(f"  [🔎] Pendientes de revisión: {tester.review}")
     for host in tester.review:
-        if host not in known_domains:
-            voter.propose(host, proposed_by="needs-review")
+        if host not in rejected:
+            voter.send_to_review(host)
+    open_vote_issues(voter)
 
     # 5. Publicar en IPFS
     print("\n[3/5] Publicando en IPFS...")
     try:
         hash_id = publisher.publish_report(active, MANUAL_VERIFY, tester.by_service,
-                                           shutdown=tester.shutdown)
+                                           shutdown=tester.shutdown, community=tester.community)
     except Exception as e:
         print(f"[!] Excepción inesperada en publish_report: {e}")
         hash_id = None
@@ -210,7 +227,7 @@ def main():
         # 6. Actualizar README
         print("\n[4/5] Actualizando documentación...")
         update_readme(hash_id)
-        update_readme_domains(tester.by_service, MANUAL_VERIFY, tester.shutdown)
+        update_readme_domains(tester.by_service, MANUAL_VERIFY, tester.shutdown, tester.community)
     else:
         print("  [!] Error al publicar en IPFS")
 
@@ -220,7 +237,7 @@ def main():
     with open("logs/update.log", "a") as f:
         f.write(
             f"{datetime.now()} | cid={hash_id} | activos={len(active)}"
-            f" | slum={len(slum_domains)} | social={len(social_domains)}\n"
+            f" | slum={len(slum_domains)} | wiki={len(wiki_domains)} | social={len(social_domains)}\n"
         )
 
     print("\n✅ Ejecución completada")

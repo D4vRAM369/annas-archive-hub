@@ -24,7 +24,7 @@ from datetime import datetime
 import requests as http
 
 from config.settings import (
-    ANNAS_ARCHIVE_NOTICE, DATA_DIR, IPFS_GATEWAY, IPFS_HASH_FILE, LEGAL_LIBRARIES, STATUS_TRACKERS,
+    ANNAS_ARCHIVE_NOTICE, COMMUNITY_DISCLAIMER, DATA_DIR, IPFS_GATEWAY, IPFS_HASH_FILE, LEGAL_LIBRARIES, STATUS_TRACKERS,
 )
 
 # Gateways públicos donde el CID será accesible una vez pinneado en Pinata
@@ -76,7 +76,7 @@ class IPFSPublisher:
             self.keep_last = 10
 
     # ── Público ────────────────────────────────────────────────────────────
-    def publish_report(self, active_domains, manual_domains, by_service=None, shutdown=None):
+    def publish_report(self, active_domains, manual_domains, by_service=None, shutdown=None, community=None):
         """
         Genera el reporte JSON y lo publica en IPFS.
         Devuelve el CID (hash) o None si falla todo.
@@ -84,7 +84,7 @@ class IPFSPublisher:
         devuelve None para que el pipeline pueda decidir qué hacer.
         """
         try:
-            self._write_report(active_domains, manual_domains, by_service, shutdown)
+            self._write_report(active_domains, manual_domains, by_service, shutdown, community)
         except Exception as e:
             print(f"  [!] No se pudo escribir el reporte local: {e}")
             return None
@@ -138,7 +138,7 @@ class IPFSPublisher:
                 zl.append(url)
         return related
 
-    def _write_report(self, active_domains, manual_domains, by_service=None, shutdown=None):
+    def _write_report(self, active_domains, manual_domains, by_service=None, shutdown=None, community=None):
         report = {
             "timestamp": datetime.now().isoformat(),
             "annas_archive_notice": ANNAS_ARCHIVE_NOTICE,
@@ -147,6 +147,8 @@ class IPFSPublisher:
             "active_auto": (by_service or {}).get("annas_archive", active_domains if by_service is None else []),
             "related_services": self._related(by_service, manual_domains),
             "manual_verify": manual_domains,
+            # Aprobados por votación, no verificados por el proyecto: van siempre con su aviso
+            "community_voted": {"disclaimer": COMMUNITY_DISCLAIMER, "urls": list(community or [])},
             # Responden pero NO como biblioteca: aviso de cierre o dominio aparcado con
             # publicidad (p. ej. Anna's Archive desde 2026-12-16). No abrirlos.
             "not_working": {k: list(v) for k, v in (shutdown or {}).items()},

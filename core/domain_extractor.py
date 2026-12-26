@@ -10,7 +10,7 @@ import re
 _KNOWN_PREFIXES = r'(?:annas?-?archive|z-lib(?:rary)?|libgen|librarygenesis|1lib|go-to-library|welib|shadowlib)'
 
 # TLDs que estos servicios suelen usar
-_KNOWN_TLDS = r'(?:gl|gd|pk|sk|vg|la|li|bz|org|net|se|rs|st)'
+_KNOWN_TLDS = r'(?:gl|gd|pk|sk|vg|la|li|bz|org|net|se|rs|st|is|fun|lc|me|to|io|cc)'
 
 # Patrón 1: dominios de servicios conocidos (annas-archive.gl, z-lib.gd, etc.)
 _SERVICE_DOMAIN = re.compile(

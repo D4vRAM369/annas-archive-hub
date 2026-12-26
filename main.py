@@ -4,7 +4,7 @@ Anna's Archive Hub - Punto de entrada principal
 """
 
 import os
-from config.settings import AUTO_VERIFIABLE as STATIC_DOMAINS, MANUAL_VERIFY
+from config.settings import AUTO_VERIFIABLE as STATIC_DOMAINS, MANUAL_VERIFY, VOTES_URL
 from core.domain_tester import DomainTester
 from core.voter import Voter
 from core.ipfs_publisher import IPFSPublisher
@@ -70,20 +70,7 @@ def main():
             input("\nPress Enter / Presiona Enter...")
         
         elif option == "4":
-            pending = voter.get_pending()
-            if not pending:
-                print("\n[!] No pending domains / No hay dominios pendientes.")
-            else:
-                print("\nPending domains / Dominios pendientes:")
-                for i, d in enumerate(pending):
-                    votes = voter.domains.get(d, {}).get("votes", 0)
-                    print(f"  {i+1}. {d} (votos: {votes})")
-                try:
-                    idx = int(input("\nChoose number / Elige número: ")) - 1
-                    if 0 <= idx < len(pending):
-                        voter.vote(pending[idx])
-                except (ValueError, IndexError):
-                    print("  [!] Invalid input / Entrada no válida.")
+            print(f"\nVote on GitHub / Vota en GitHub:\n  {VOTES_URL}")
             input("\nPress Enter / Presiona Enter...")
         
         elif option == "5":
@@ -100,7 +87,7 @@ def main():
         elif option == "6":
             print("\n[*] Publicando en IPFS...")
             active = tester.test_multiple(STATIC_DOMAINS + voter.get_verified())
-            publisher.publish_report(active, MANUAL_VERIFY)
+            publisher.publish_report(active, MANUAL_VERIFY, tester.by_service, tester.shutdown, tester.community)
             input("\nPress Enter / Presiona Enter...")
         
         elif option == "7":

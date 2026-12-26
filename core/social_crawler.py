@@ -6,7 +6,8 @@ Fuentes implementadas:
   - Reddit (JSON API pública, sin autenticación)
   - X/Twitter vía instancias Nitter públicas
   - Telegram canales públicos (vía t.me/s/)
-  - Mastodon (API pública)
+  - Mastodon (hashtags, API pública)
+  - Lemmy (API pública)
 """
 
 import re
@@ -18,7 +19,8 @@ from config.settings import (
     REDDIT_SUBREDDITS, REDDIT_QUERIES,
     NITTER_INSTANCES, NITTER_QUERIES,
     TELEGRAM_CHANNELS, TELEGRAM_SPAM_KEYWORDS,
-    MASTODON_INSTANCES, MASTODON_QUERIES,
+    MASTODON_INSTANCES, MASTODON_TAGS,
+    LEMMY_INSTANCES, LEMMY_QUERIES,
 )
 from core.domain_extractor import extract_domains
 
@@ -149,33 +151,49 @@ def _crawl_telegram() -> list[str]:
 
 
 def _crawl_mastodon() -> list[str]:
-    """
-    Busca en instancias de Mastodon usando su API pública de búsqueda.
-    No requiere autenticación para búsquedas públicas básicas.
-    """
+    """Lee los hashtags públicos de Mastodon. No requiere autenticación."""
     candidates = []
 
     for instance in MASTODON_INSTANCES:
-        for query in MASTODON_QUERIES:
-            url = f"{instance}/api/v2/search"
-            params = {"q": query, "type": "statuses", "limit": 40}
+        for tag in MASTODON_TAGS:
             try:
-                r = requests.get(url, params=params, timeout=10)
+                r = requests.get(f"{instance}/api/v1/timelines/tag/{tag}", params={"limit": 40}, timeout=10)
                 if r.status_code != 200:
+                    print(f"  [!] Mastodon {instance} #{tag}: HTTP {r.status_code}")
                     continue
-
-                statuses = r.json().get("statuses", [])
-                for status in statuses:
-                    raw = status.get("content", "")
-                    clean = re.sub(r'<[^>]+>', ' ', raw)
+                for status in r.json():
+                    clean = re.sub(r'<[^>]+>', ' ', status.get("content", ""))
                     candidates.extend(extract_domains(clean))
-
-            except (ValueError, KeyError) as e:
-                print(f"  [!] Mastodon {instance} - respuesta malformada: {e}")
             except Exception as e:
-                print(f"  [!] Mastodon {instance}: {type(e).__name__}: {str(e)[:80]}")
+                print(f"  [!] Mastodon {instance} #{tag}: {type(e).__name__}: {str(e)[:80]}")
 
     print(f"  [Mastodon] {len(candidates)} candidatos crudos")
+    return candidates
+
+
+def _crawl_lemmy() -> list[str]:
+    """Busca publicaciones y comentarios recientes en Lemmy (API pública)."""
+    candidates = []
+
+    for query in LEMMY_QUERIES:
+        for instance in LEMMY_INSTANCES:
+            try:
+                r = requests.get(f"{instance}/api/v3/search", timeout=12,
+                                 params={"q": query, "type_": "All", "sort": "New", "limit": 50})
+                if r.status_code != 200:
+                    print(f"  [!] Lemmy {instance}: HTTP {r.status_code}")
+                    continue
+                data = r.json()
+                posts = [p["post"] for p in data.get("posts", [])]
+                texts = [f"{p.get('name')} {p.get('body')} {p.get('url')} " for p in posts]
+                texts += [c["comment"].get("content", "") for c in data.get("comments", [])]
+                for text in texts:
+                    candidates.extend(extract_domains(text))
+                break  # instancia funcionó, pasar a la siguiente búsqueda
+            except Exception as e:
+                print(f"  [!] Lemmy {instance}: {type(e).__name__}: {str(e)[:80]}")
+
+    print(f"  [Lemmy] {len(candidates)} candidatos crudos")
     return candidates
 
 
@@ -202,6 +220,9 @@ class SocialCrawler:
 
         print("[*] Rastreando Mastodon...")
         all_candidates.extend(_crawl_mastodon())
+
+        print("[*] Rastreando Lemmy...")
+        all_candidates.extend(_crawl_lemmy())
 
         unique = list(dict.fromkeys(c.lower() for c in all_candidates if c))
         print(f"[+] Total candidatos sociales únicos: {len(unique)}")

@@ -86,6 +86,15 @@
     <p class="note" data-i18n="reach">Verificados desde servidores de GitHub (EE. UU.). Tu proveedor o tu país pueden bloquear alguno: prueba otro. Nunca sigas una "verificación" que te pida pegar un comando en PowerShell o en la terminal.</p>
   </section>
 
+  <section id="community">
+    <h2 data-i18n="h_community">Votados por la comunidad (experimental)</h2>
+    <div class="card cf-top">
+      <p id="community-disclaimer"></p>
+      <div id="sec-community"></div>
+      <p class="note" data-i18n="vote_how">Para votar necesitas una cuenta de GitHub con más de 30 días: pulsa «Votar» y reacciona con 👍 o 👎 al mensaje. Los votos se recuentan cada 12 h. Los dominios pendientes no se enlazan porque podrían ser peligrosos.</p>
+    </div>
+  </section>
+
   <section>
     <h2 data-i18n="h_trackers">Rastreadores de estado</h2>
     <div class="card"><p data-i18n="trackers">Páginas de la comunidad que indican qué mirrors funcionan.</p>
@@ -133,6 +142,11 @@
       no_annas: "Ningún dominio funciona. Los que aún responden solo muestran un aviso de cierre o una página aparcada con anuncios, y no se enlazan.",
       active: "activo", cf: "Cloudflare",
       cf_note: "Los marcados como Cloudflare no se pueden verificar automáticamente: ábrelos en el navegador.",
+      h_community: "Votados por la comunidad (experimental)",
+      disclaimer: "Enlaces experimentales: no prometen estabilidad y están sujetos a votación para verificar su legitimidad y utilidad. Que tengan votos no garantiza que sean seguros.",
+      vote_how: "Para votar necesitas una cuenta de GitHub con más de 30 días: pulsa «Votar» y reacciona con 👍 o 👎 al mensaje. Los votos se recuentan cada 12 h. Los dominios pendientes no se enlazan porque podrían ser peligrosos.",
+      approved: "aprobado por votos", votes: "votos netos: {n} de {m}", vote: "Votar",
+      no_pending: "No hay dominios pendientes de votación.",
       recommended: "inbrowser.link (recomendado)",
       error: "No se pudo leer el reporte ({e}). ", open_raw: "Abrir el JSON original",
       toggle: "EN", toggle_label: "Switch to English"
@@ -155,6 +169,11 @@
       no_annas: "No working domain. The ones that still answer only show a shutdown notice or a parked page with ads, and they are not linked.",
       active: "active", cf: "Cloudflare",
       cf_note: "Domains marked Cloudflare can't be checked automatically: open them in your browser.",
+      h_community: "Community-voted (experimental)",
+      disclaimer: "Experimental links: no promise of stability, and subject to a vote on their legitimacy and usefulness. Having votes does not guarantee they are safe.",
+      vote_how: "To vote you need a GitHub account older than 30 days: press \"Vote\" and react with 👍 or 👎 to the message. Votes are counted every 12 h. Pending domains are not linked because they could be dangerous.",
+      approved: "approved by votes", votes: "net votes: {n} of {m}", vote: "Vote",
+      no_pending: "No domains are waiting for votes.",
       recommended: "inbrowser.link (recommended)",
       error: "Could not read the report ({e}). ", open_raw: "Open the raw JSON",
       toggle: "ES", toggle_label: "Cambiar a español"
@@ -276,6 +295,30 @@
     }
   }
 
+  var ISSUES = "https://github.com/D4vRAM369/annas-archive-hub/issues/";
+  var VOTE_THRESHOLD = 3;   // igual que en config/settings.py
+
+  function renderCommunity(r) {
+    var box = clear("sec-community");
+    document.getElementById("community-disclaimer").textContent = "🧪 " + t("disclaimer");
+    var approved = ((r.community_voted || {}).urls || []).filter(safeUrl);
+    if (approved.length) box.appendChild(domainList(approved, "cf", t("approved")));
+
+    var pending = Object.keys(domains).filter(function (d) {
+      var i = domains[d];
+      return i.proposed_by === "needs-review" && Number.isInteger(i.issue) && !i.verified && !i.rejected;
+    });
+    if (!pending.length) { box.appendChild(el("p", { "class": "note", text: t("no_pending") })); return; }
+    var ul = el("ul", { "class": "domains" });
+    pending.sort().forEach(function (d) {
+      // El dominio va como texto, nunca como enlace: aún no sabemos si es seguro
+      ul.appendChild(el("li", {}, [el("span", { text: d }),
+        el("span", { "class": "tag", text: t("votes", { n: domains[d].votes || 0, m: VOTE_THRESHOLD }) }),
+        link(ISSUES + domains[d].issue, t("vote"))]));
+    });
+    box.appendChild(ul);
+  }
+
   function renderTrackers(list) {
     var box = clear("sec-trackers");
     (list || []).forEach(function (u) { box.appendChild(link(u, hostOf(u))); });
@@ -302,7 +345,7 @@
     box.appendChild(link("https://dweb.link/ipfs/" + cid, "dweb.link"));
   }
 
-  var data = null, cid = "";
+  var data = null, cid = "", domains = {};
   function render() {
     document.documentElement.lang = lang;
     document.title = t("title");
@@ -316,6 +359,7 @@
       ? t("generated", { t: data.timestamp.slice(0, 16).replace("T", " ") }) : t("every12");
     renderNotice(data.annas_archive_notice);
     renderDomains(data);
+    renderCommunity(data);
     renderTrackers(data.status_trackers);
     renderLibraries(data.legal_libraries);
     renderIpfs(cid);
@@ -339,6 +383,12 @@
     })
     .then(function (txt) {
       cid = (txt || "").trim();
+      return fetch("data/domains.json", { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : {}; })
+        .catch(function () { return {}; });
+    })
+    .then(function (d) {
+      domains = d || {};
       render();
       document.getElementById("report").hidden = false;
     })

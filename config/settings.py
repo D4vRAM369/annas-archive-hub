@@ -103,6 +103,14 @@ ANNAS_ARCHIVE_NOTICE = {
     ],
 }
 
+# Acompaña siempre a los dominios aprobados por votación
+COMMUNITY_DISCLAIMER = {
+    "es": "Enlaces experimentales: no prometen estabilidad y están sujetos a votación para "
+          "verificar su legitimidad y utilidad. Que tengan votos no garantiza que sean seguros.",
+    "en": "Experimental links: no promise of stability, and subject to a vote on their legitimacy "
+          "and usefulness. Having votes does not guarantee they are safe.",
+}
+
 # Páginas de la comunidad que indican qué mirrors funcionan
 STATUS_TRACKERS = ["https://open-slum.org", "https://open-slum.pages.dev"]
 
@@ -137,12 +145,15 @@ LEGAL_LIBRARIES = [
 
 # URLs de open-slum para rastrear
 OPEN_SLUM_URLS = STATUS_TRACKERS
-# Umbral de votos para verificar un dominio
+# Votación en GitHub: votos netos para aprobar (o, en negativo, rechazar) un dominio
 VOTE_THRESHOLD = 3
+# Antigüedad mínima de la cuenta que vota: dificulta votar con cuentas creadas al momento
+MIN_VOTER_ACCOUNT_DAYS = 30
+VOTE_LABEL = "domain-vote"
+VOTES_URL = f"https://github.com/D4vRAM369/annas-archive-hub/issues?q=label%3A{VOTE_LABEL}"
 # Archivos de datos
 DATA_DIR = "data"
 DOMAINS_FILE = f"{DATA_DIR}/domains.json"
-VOTES_FILE = f"{DATA_DIR}/votes.json"
 IPFS_HASH_FILE = f"{DATA_DIR}/ipfs_hash.txt"
 # IPFS Gateway local
 IPFS_GATEWAY = "http://localhost:8080/ipfs/"
@@ -191,9 +202,11 @@ TELEGRAM_SPAM_KEYWORDS = [
 # Instancias de Mastodon con API pública
 MASTODON_INSTANCES = [
     "https://mastodon.social",
-    "https://infosec.exchange",
 ]
-MASTODON_QUERIES = [
-    "annas-archive",
-    "anna archive mirror",
-]
+# Hashtags sin almohadilla. La búsqueda de texto exige cuenta; los hashtags son públicos.
+MASTODON_TAGS = ["annasarchive", "libgen", "zlibrary"]
+# Instancias de Lemmy: se usa la primera que responda (el contenido está federado)
+LEMMY_INSTANCES = ["https://lemmy.world", "https://lemmy.dbzer0.com"]
+LEMMY_QUERIES = ["libgen", "annas-archive", "z-library"]
+# Artículos de Wikipedia en inglés cuya ficha lista dominios oficiales
+WIKIPEDIA_PAGES = ["Anna's_Archive", "Library_Genesis", "Z-Library"]

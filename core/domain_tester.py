@@ -5,6 +5,7 @@ Incluye rastreador de open-slum.org para descubrir nuevos dominios automáticame
 
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
 from curl_cffi import requests
@@ -67,7 +68,7 @@ def classify(final_url, text):
 # Se exige el nombre exacto justo antes del TLD: "libgen.la" sí, "libgen-login.sk" o
 # "libgen.evil.sk" no. Los mirrors nuevos con otro TLD se siguen descubriendo solos.
 # Z-Library es la más suplantada (zlibrary.sk era ClickFix y tenía el nombre exacto): salvo
-# welib, solo valen los hosts de config/settings.py o los aprobados a mano en domains.json.
+# welib, solo valen los hosts de config/settings.py. El resto lo decide la votación.
 _TRUSTED_NAMES = {
     "annas_archive": r"annas?-?archive",
     "libgen": r"libgen|librarygenesis",
@@ -75,10 +76,10 @@ _TRUSTED_NAMES = {
 }
 
 
-def is_trusted_host(service, host, approved=()):
+def is_trusted_host(service, host):
     """True si el host puede publicarse sin revisión humana."""
     host = (host or "").lower().rstrip(".")
-    if host in (*AUTO_VERIFIABLE, *MANUAL_VERIFY, *approved):
+    if host in (*AUTO_VERIFIABLE, *MANUAL_VERIFY):
         return True
     return re.fullmatch(rf"(?:[a-z0-9-]+\.)*(?:{_TRUSTED_NAMES[service]})\.[a-z]+", host) is not None
 
@@ -128,9 +129,13 @@ class DomainTester:
     Usa impersonación de navegador para evitar bloqueos.
     """
 
-    def __init__(self, trusted=()):
-        # hosts aprobados a mano (verified en domains.json)
+    def __init__(self, trusted=(), vetted=None):
+        # hosts aprobados por votación: se publican aparte, como experimentales
         self.trusted = set(trusted)
+        # Dominios de origen fiable. Si se indica, un nombre exacto visto solo en fuentes
+        # abiertas (donde cualquiera puede escribir) también necesita revisión.
+        self.vetted = vetted
+        self.community = []
         self.active_domains = []
         self.inactive_domains = []
         # servicio -> [url activa]; solo dominios cuyo contenido/host se reconoce
@@ -174,10 +179,12 @@ class DomainTester:
                     if service is None:
                         print(f"  ⚠️ {domain} -> {response.status_code} (no reconocido, descartado)")
                         return None
-                    if not is_trusted_host(service, final_host, self.trusted):
-                        print(f"  🔎 {domain} -> {final_host} (parece {service}, pendiente de revisión)")
-                        if final_host not in self.review:
-                            self.review.append(final_host)
+                    host = final_host.lower().removeprefix("www.")
+                    reliable = is_trusted_host(service, host) and (
+                        self.vetted is None or domain in self.vetted or host in self.vetted)
+                    if not reliable and host not in self.trusted:
+                        print(f"  🔎 {domain} -> {host} (parece {service}, pendiente de revisión)")
+                        self.review.append(host)
                         return None
                     if is_shutdown_page(service, response.text):
                         reason = shutdown_reason(response.text)
@@ -185,7 +192,10 @@ class DomainTester:
                         self.shutdown.setdefault(service, []).append(response.url)
                         return None
                     print(f"  ✅ {domain} -> {response.status_code} ({service})")
-                    self.by_service.setdefault(service, []).append(response.url)
+                    if reliable:
+                        self.by_service.setdefault(service, []).append(response.url)
+                    else:
+                        self.community.append(response.url)
                     return response.url  # Puede ser la URL final tras redirección
                 elif attempt < retries and (response.status_code == 429 or response.status_code >= 500):
                     print(f"  [!] {domain} -> {response.status_code} (temporal), reintentando...")
@@ -216,13 +226,18 @@ class DomainTester:
         self.by_service = {}
         self.shutdown = {}
         self.review = []
+        self.community = []
 
-        for domain in domains:
-            if is_blocked(domain):
-                continue
-            url = self.test_domain(domain)
-            if url:
-                self.active_domains.append(url)
+        # En paralelo: casi todo el tiempo se va esperando a dominios que no contestan
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            urls = pool.map(self.test_domain, [d for d in domains if not is_blocked(d)])
+            self.active_domains = list(dict.fromkeys(u for u in urls if u))
+
+        # Varios dominios pueden acabar en el mismo; y con orden fijo el informe no cambia porque sí
+        self.by_service = {k: sorted(set(v)) for k, v in sorted(self.by_service.items())}
+        self.shutdown = {k: sorted(set(v)) for k, v in sorted(self.shutdown.items())}
+        self.review = sorted(set(self.review))
+        self.community = sorted(set(self.community))
 
         return self.active_domains
     
