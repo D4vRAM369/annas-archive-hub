@@ -7,7 +7,7 @@ import re
 from urllib.parse import urlparse
 
 from curl_cffi import requests
-from config.settings import TIMEOUT, BROWSER_IMPERSONATION
+from config.settings import TIMEOUT, BROWSER_IMPERSONATION, BLOCKED_DOMAINS
 
 
 _BLOCKED_DOMAINS = [
@@ -24,6 +24,13 @@ _BLOCKED_DOMAINS = [
     "ipfs.io",
     "dweb.link",
 ]
+
+
+def is_blocked(host):
+    """True si el host, o un dominio del que cuelga, está bloqueado."""
+    host = (host or "").lower().rstrip(".")
+    return any(host == d or host.endswith("." + d) for d in (*BLOCKED_DOMAINS, *_BLOCKED_DOMAINS))
+
 
 # Huellas por servicio: (regex sobre host final, regex sobre el HTML).
 # Un dominio solo cuenta como Anna's Archive si el host final O el contenido lo confirman.
@@ -131,6 +138,11 @@ class DomainTester:
 
                 # Solo 2xx/3xx = dominio usable
                 if response.status_code < 400:
+                    # El destino manda: un candidato limpio puede redirigir a uno bloqueado
+                    final_host = urlparse(response.url).hostname
+                    if is_blocked(final_host):
+                        print(f"  ⛔ {domain} -> redirige a {final_host} (bloqueado, descartado)")
+                        return None
                     service = classify(response.url, response.text)
                     if service is None:
                         print(f"  ⚠️ {domain} -> {response.status_code} (no reconocido, descartado)")
@@ -170,7 +182,7 @@ class DomainTester:
         self.shutdown = {}
 
         for domain in domains:
-            if domain in _BLOCKED_DOMAINS:
+            if is_blocked(domain):
                 continue
             url = self.test_domain(domain)
             if url:

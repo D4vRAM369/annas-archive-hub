@@ -134,13 +134,45 @@ def test_readme_updates_when_annas_only_has_shutdown(tmp_path, monkeypatch):
     assert "annas-archive.li" not in text
     assert "No working domain" in text
 
-def test_readme_untouched_without_any_annas_response(tmp_path, monkeypatch):
-    import run
+def _readme(tmp_path, monkeypatch, text):
     monkeypatch.chdir(tmp_path)
+    (tmp_path / "README.md").write_text(text, encoding="utf-8")
+    return tmp_path / "README.md"
+
+def test_readme_untouched_when_nothing_responds(tmp_path, monkeypatch):
+    import run
     original = "<!-- DOMAINS:START -->\nold\n<!-- DOMAINS:END -->\n"
-    (tmp_path / "README.md").write_text(original, encoding="utf-8")
-    run.update_readme_domains({"libgen": ["https://libgen.la/"]}, [], {})
-    assert (tmp_path / "README.md").read_text(encoding="utf-8") == original
+    readme = _readme(tmp_path, monkeypatch, original)
+    run.update_readme_domains({}, [], {})
+    assert readme.read_text(encoding="utf-8") == original
+
+def test_readme_updates_libgen_even_if_annas_is_gone(tmp_path, monkeypatch):
+    import run
+    readme = _readme(tmp_path, monkeypatch,
+                     "<!-- DOMAINS:START -->\n| libgen.la | old |\n<!-- DOMAINS:END -->\n")
+    run.update_readme_domains({"libgen": ["https://libgen.bz/"]}, [], {})
+    text = readme.read_text(encoding="utf-8")
+    assert "libgen.bz" in text and "libgen.la" not in text
+    assert "### Anna's Archive" in text and "No working domain" in text
+
+
+# ── Dominios bloqueados: se valida también el destino de la redirección ───────
+def test_is_blocked_matches_host_and_subdomains_only():
+    from core.domain_tester import is_blocked
+    for host in ("zlibrary.sk", "www.zlibrary.sk", "ZLIBRARY.SK", "zlibrary.sk."):
+        assert is_blocked(host)
+    assert not is_blocked("notzlibrary.sk") and not is_blocked("z-library.sk")
+
+def test_redirect_to_blocked_domain_is_discarded(monkeypatch):
+    for final in ("https://zlibrary.sk/", "https://www.zlibrary.sk:443/verify"):
+        t = _tester_with(monkeypatch, {"https://z-lib.example": _Resp(final, "<title>Z-Library</title>")})
+        assert t.test_multiple(["z-lib.example"]) == []
+        assert t.by_service == {} and t.shutdown == {}
+
+def test_blocked_candidate_is_never_requested(monkeypatch):
+    t = _tester_with(monkeypatch, {})
+    monkeypatch.setattr(t, "test_domain", lambda d: (_ for _ in ()).throw(AssertionError(d)))
+    assert t.test_multiple(["www.zlibrary.sk"]) == []
 
 
 def test_report_includes_notice_and_legal_libraries(tmp_path):

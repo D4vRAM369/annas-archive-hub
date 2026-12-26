@@ -12,8 +12,8 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from config.settings import AUTO_VERIFIABLE, MANUAL_VERIFY, BLOCKED_DOMAINS
-from core.domain_tester import DomainTester
+from config.settings import AUTO_VERIFIABLE, MANUAL_VERIFY
+from core.domain_tester import DomainTester, is_blocked
 from core.open_slum_crawler import crawl_open_slum
 from core.social_crawler import SocialCrawler
 from core.ipfs_publisher import IPFSPublisher, browser_url
@@ -60,7 +60,7 @@ def update_readme(cid):
 
 
 _T = {
-    "en": dict(d="Domain", s="Status", ok="✅ Active", dead="> ⛔ No working domain right now: the ones that still answer only show a shutdown notice or a parked/ad page, so they are not listed. Anna's Archive shut down on December 16, 2026 (see the notice above).", libgen="Libgen (related service)",
+    "en": dict(d="Domain", s="Status", ok="✅ Active", dead="> ⛔ No working domain right now: any that still answer only show a shutdown notice or a parked/ad page, so they are not listed. Anna's Archive shut down on December 16, 2026 (see the notice above).", libgen="Libgen (related service)",
                zl="Z-Library (related service)",
                man="> ⚠️ Z-Library mirrors {m} require opening in a browser due to Cloudflare protection (listed as `manual_verify` in the report).",
                geo="> 🌍 Domains are verified from GitHub servers (USA). Your ISP/country may block some (e.g. `.gd`/`.li` in Spain): try another."),
@@ -77,7 +77,8 @@ def render_domains(by_service, manual, lang, shutdown=None):
     `shutdown` (servicio -> [url]) son dominios que responden pero no como biblioteca
     (aviso de cierre o dominio aparcado con publicidad). NO se listan: enlazarlos podría
     mandar al lector a anuncios o algo peor. Si un servicio solo tiene de esos, su tabla
-    se sustituye por un aviso.
+    se sustituye por un aviso. Anna's Archive cerró, así que sin activos muestra siempre
+    el aviso, aunque sus dominios ya ni respondan.
     """
     t = _T[lang]
     shutdown = shutdown or {}
@@ -87,7 +88,7 @@ def render_domains(by_service, manual, lang, shutdown=None):
     def table(title, service, urls):
         active = sorted({host(u) for u in urls})
         if not active:
-            if shutdown.get(service):
+            if service == "annas_archive" or shutdown.get(service):
                 return f"### {title}\n\n{t['dead']}\n\n"
             return ""  # sin filas no hay tabla (la nota de manual_verify sigue abajo)
         rows = "".join(f"| {link(h)} | {t['ok']} |\n" for h in active)
@@ -103,12 +104,12 @@ def render_domains(by_service, manual, lang, shutdown=None):
 def update_readme_domains(by_service, manual, shutdown=None):
     """Reescribe la zona entre <!-- DOMAINS:START/END -->.
 
-    Si no se obtuvo NINGUNA respuesta de Anna's (ni activa ni aviso de cierre) no toca
-    nada: suele ser un fallo de red del runner, no un cambio real.
+    Si no respondió NINGÚN servicio no toca nada: suele ser un fallo de red del runner,
+    no un cambio real. Que falte solo Anna's Archive no impide actualizar los demás.
     """
     shutdown = shutdown or {}
-    if not by_service.get("annas_archive") and not shutdown.get("annas_archive"):
-        print("[!] Sin respuesta de Anna's Archive: tablas del README sin cambios")
+    if not any(by_service.values()) and not any(shutdown.values()):
+        print("[!] Ningún servicio respondió: tablas del README sin cambios")
         return
     for filename, lang in (("README.md", "en"), ("README.es.md", "es")):
         if not os.path.exists(filename):
@@ -154,10 +155,10 @@ def main():
 
     # Filtrar bloqueados ANTES de testear: ni siquiera queremos gastar una
     # petición de red contra un dominio ya confirmado como malicioso o ruido.
-    blocked_found = [d for d in all_candidates if d in BLOCKED_DOMAINS]
+    blocked_found = [d for d in all_candidates if is_blocked(d)]
     if blocked_found:
         print(f"  [!] Ignorando {len(blocked_found)} dominio(s) bloqueado(s): {blocked_found}")
-    all_candidates = [d for d in all_candidates if d not in BLOCKED_DOMAINS]
+    all_candidates = [d for d in all_candidates if not is_blocked(d)]
 
     print(f"\n[2/5] Probando {len(all_candidates)} dominios...")
     active = tester.test_multiple(all_candidates)
