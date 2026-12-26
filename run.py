@@ -134,7 +134,7 @@ def main():
     print(f"Timestamp: {datetime.now()}\n")
 
     voter = Voter()
-    tester = DomainTester()
+    tester = DomainTester(trusted=voter.get_verified())
     publisher = IPFSPublisher()
 
     # 1. Rastrear candidatos
@@ -143,14 +143,15 @@ def main():
     sc = SocialCrawler()
     social_domains = sc.crawl_all()
 
-    # 2. Obtener dominios conocidos de la base de datos
-    verified_domains = voter.get_verified()
-    print(f"  [+] Dominios verificados en DB: {len(verified_domains)}")
+    # 2. Obtener dominios conocidos de la base de datos. Se prueban todos, verificados o no:
+    # así un mirror no desaparece solo porque los crawlers dejen de mencionarlo.
+    known_domains = list(voter.domains)
+    print(f"  [+] Dominios conocidos en DB: {len(known_domains)}")
 
     # 3. Consolidar y Probar
-    # Combinamos: estáticos + verificados en DB + nuevos candidatos de crawlers
+    # Combinamos: estáticos + conocidos en DB + nuevos candidatos de crawlers
     all_candidates = list(dict.fromkeys(
-        slum_domains + social_domains + list(AUTO_VERIFIABLE) + verified_domains
+        slum_domains + social_domains + list(AUTO_VERIFIABLE) + known_domains
     ))
 
     # Filtrar bloqueados ANTES de testear: ni siquiera queremos gastar una
@@ -168,8 +169,15 @@ def main():
     # Si un crawler encontró algo que no teníamos, lo metemos en la DB
     for url in active:
         domain = url.replace("https://", "").split('/')[0]
-        if domain not in AUTO_VERIFIABLE and domain not in verified_domains:
+        if domain not in AUTO_VERIFIABLE and domain not in known_domains:
             voter.propose(domain, proposed_by="auto-crawler")
+
+    # Sospechosos: se guardan sin publicar. Para aprobar uno: "verified": true en domains.json
+    if tester.review:
+        print(f"  [🔎] Pendientes de revisión: {tester.review}")
+    for host in tester.review:
+        if host not in known_domains:
+            voter.propose(host, proposed_by="needs-review")
 
     # 5. Publicar en IPFS
     print("\n[3/5] Publicando en IPFS...")
@@ -179,6 +187,13 @@ def main():
     except Exception as e:
         print(f"[!] Excepción inesperada en publish_report: {e}")
         hash_id = None
+
+    # El workflow lee esto DESPUÉS de guardar los datos, para acabar en rojo y avisar.
+    # Sin credenciales de Pinata publicar es opcional y no cuenta como fallo.
+    publish_failed = hash_id is None and bool(publisher.pinata_key and publisher.pinata_secret)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"publish_failed={str(publish_failed).lower()}\n")
 
     if hash_id is None:
         print("[!] No se obtuvo CID nuevo (Pinata falló y no hay daemon IPFS local).")

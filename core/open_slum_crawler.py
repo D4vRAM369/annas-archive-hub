@@ -18,7 +18,7 @@ _PATTERNS = [
 ]
 
 # Dominios con TLD característicos — sin grupo de captura para obtener dominio completo
-_TLD_PATTERN = r'[a-z0-9\-]+\.(?:gl|gd|pk|vg|sk|la|bz)'
+_TLD_PATTERN = r'[a-z0-9\-]+\.(?:gl|gd|pk|vg|sk|la|li|bz)\b'
 
 
 def crawl_open_slum():
