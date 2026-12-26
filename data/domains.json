@@ -44,7 +44,7 @@
   "z-library.bz": {
     "proposed_by": "needs-review",
     "timestamp": "2026-04-10T16:36:57.420902",
-    "votes": 0,
+    "votes": -1,
     "verified": false,
     "issue": 15,
     "rejected": false
@@ -82,7 +82,7 @@
   "annas-archive.is": {
     "proposed_by": "needs-review",
     "timestamp": "2026-12-26T18:06:49.791042",
-    "votes": 0,
+    "votes": 1,
     "verified": false,
     "issue": 16,
     "rejected": false
