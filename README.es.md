@@ -50,13 +50,13 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Último Reporte (IPFS — Inmutable)
 
-**CID actual:** `QmQoVeeH2BQnVgT7fs7VPYnaKAUB8jXKkmdxTygBqNecGb`
+**CID actual:** `QmeWMukwqnohTm68DypmapAh8BwyyAFByb1sSWti1qgNXS`
 
 | Gateway | Enlace |
 |---------|--------|
-| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmQoVeeH2BQnVgT7fs7VPYnaKAUB8jXKkmdxTygBqNecGb) |
-| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmQoVeeH2BQnVgT7fs7VPYnaKAUB8jXKkmdxTygBqNecGb) |
-| inbrowser.link (recommended) | [Abrir reporte](https://bafybeibes7h5lb2yx7l3s6btxcyn5v3nffk6otwfjepvpxipj4ozawkhrq.ipfs.inbrowser.link/) |
+| ipfs.io | [Abrir reporte](https://ipfs.io/ipfs/QmeWMukwqnohTm68DypmapAh8BwyyAFByb1sSWti1qgNXS) |
+| dweb.link | [Abrir reporte](https://dweb.link/ipfs/QmeWMukwqnohTm68DypmapAh8BwyyAFByb1sSWti1qgNXS) |
+| inbrowser.link (recommended) | [Abrir reporte](https://bafybeihqg7g5tlrufjcxrc7r627fluab7xtjijstqe46gqqosfugni4qwe.ipfs.inbrowser.link/) |
 
 > 🌐 **Reporte web legible, con enlaces clicables:** [https://d4vram369.github.io/annas-archive-hub/report.html](https://d4vram369.github.io/annas-archive-hub/report.html)
 >
@@ -72,6 +72,12 @@ Fuentes: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 ### Anna's Archive
 
 > ⛔ Ningún dominio funciona ahora mismo: los que aún responden solo muestran un aviso de cierre o una página aparcada con publicidad, así que no se listan. Anna's Archive cerró el 16 de diciembre de 2026 (ver el aviso de arriba).
+
+### Libgen (servicio relacionado)
+
+| Dominio | Estado |
+|--------|--------|
+| [libgen.bz](https://libgen.bz/) | ✅ Activo |
 
 ### Z-Library (servicio relacionado)
 
