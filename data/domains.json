@@ -86,5 +86,11 @@
     "verified": false,
     "issue": 16,
     "rejected": false
+  },
+  "libgen.li": {
+    "proposed_by": "auto-crawler",
+    "timestamp": "2026-12-27T17:51:30.224247",
+    "votes": 0,
+    "verified": false
   }
 }
