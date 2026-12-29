@@ -52,13 +52,13 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Anna's_Archive) · [Cybernews
 
 ## 📡 Latest Report (IPFS — Immutable)
 
-**Current CID:** `QmXbATMC6aZ69TEvs1pCWjdfbEZc2RTJs3Kbs7SpaAPFng`
+**Current CID:** `QmfCSettTVMXtp9uT952jnhWhsYiuzQgLSqBqfousrPky2`
 
 | Gateway | Link |
 |---------|------|
-| ipfs.io | [Open report](https://ipfs.io/ipfs/QmXbATMC6aZ69TEvs1pCWjdfbEZc2RTJs3Kbs7SpaAPFng) |
-| dweb.link | [Open report](https://dweb.link/ipfs/QmXbATMC6aZ69TEvs1pCWjdfbEZc2RTJs3Kbs7SpaAPFng) |
-| inbrowser.link (recommended) | [Open report](https://bafybeiejodzhgwwmbe2kyjlpqnybufugmulw45fikvefbcsniitje4f7ge.ipfs.inbrowser.link/) |
+| ipfs.io | [Open report](https://ipfs.io/ipfs/QmfCSettTVMXtp9uT952jnhWhsYiuzQgLSqBqfousrPky2) |
+| dweb.link | [Open report](https://dweb.link/ipfs/QmfCSettTVMXtp9uT952jnhWhsYiuzQgLSqBqfousrPky2) |
+| inbrowser.link (recommended) | [Open report](https://bafybeih2prthk5pj2nfoqj6mvudkzwwv4wabqt6xo3xeezzbpolojibapu.ipfs.inbrowser.link/) |
 
 > 🌐 **Readable web report, with clickable links:** [https://d4vram369.github.io/annas-archive-hub/report.html](https://d4vram369.github.io/annas-archive-hub/report.html)
 >
